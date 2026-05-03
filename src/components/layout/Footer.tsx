@@ -41,13 +41,18 @@ const COLS = [
 
 export function Footer() {
   return (
-    <footer className="bg-ivory">
-      <div className="mx-auto max-w-[1280px] px-6 lg:px-10 pt-32 pb-10">
+    <footer className="relative bg-noir text-bone overflow-hidden">
+      <div className="hairline-gold absolute top-0 left-0 right-0" />
+      <div className="absolute -bottom-40 -right-40 w-[600px] h-[600px] rounded-full opacity-20 blur-3xl pointer-events-none" style={{ background: "radial-gradient(circle, var(--champagne), transparent 70%)" }} />
+      <div className="mx-auto max-w-[1280px] px-6 lg:px-10 pt-32 pb-10 relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-end">
           <div className="lg:col-span-6">
-            <div className="wordmark text-smoke leading-none" style={{ fontSize: "clamp(48px, 9vw, 96px)" }}>
+            <div className="wordmark shimmer-gold leading-none" style={{ fontSize: "clamp(48px, 9vw, 112px)" }}>
               AIRONÉ
             </div>
+            <p className="mt-6 text-bone/50 italic font-display" style={{ fontSize: 18 }}>
+              The art of subtle luxury.
+            </p>
           </div>
           <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-8">
             {COLS.map((col) => (

@@ -6,7 +6,7 @@ import { EditorialHeader } from "@/components/layout/EditorialHeader";
 export const Route = createFileRoute("/journal/$slug")({
   component: () => {
     const { slug } = Route.useParams();
-    const title = slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+    const title = slug.replace(/-/g, " ").replace(/\b\w/g, (c: string) => c.toUpperCase());
     return (
       <div className="bg-bone min-h-screen">
         <Header />

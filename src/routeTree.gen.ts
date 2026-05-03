@@ -9,17 +9,62 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TradeRouteImport } from './routes/trade'
+import { Route as StoryRouteImport } from './routes/story'
+import { Route as StockistsRouteImport } from './routes/stockists'
+import { Route as ScentQuizRouteImport } from './routes/scent-quiz'
+import { Route as SamplesRouteImport } from './routes/samples'
+import { Route as CartRouteImport } from './routes/cart'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
+import { Route as AccountIndexRouteImport } from './routes/account.index'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
+import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as CollectionsScentsRouteImport } from './routes/collections.scents'
 import { Route as CollectionsHomeBodyRouteImport } from './routes/collections.home-body'
 import { Route as CollectionsGiftSetsRouteImport } from './routes/collections.gift-sets'
 import { Route as CollectionsDiffusersRouteImport } from './routes/collections.diffusers'
+import { Route as AccountLoginRouteImport } from './routes/account.login'
 
+const TradeRoute = TradeRouteImport.update({
+  id: '/trade',
+  path: '/trade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoryRoute = StoryRouteImport.update({
+  id: '/story',
+  path: '/story',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StockistsRoute = StockistsRouteImport.update({
+  id: '/stockists',
+  path: '/stockists',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScentQuizRoute = ScentQuizRouteImport.update({
+  id: '/scent-quiz',
+  path: '/scent-quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SamplesRoute = SamplesRouteImport.update({
+  id: '/samples',
+  path: '/samples',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CartRoute = CartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalIndexRoute = JournalIndexRouteImport.update({
+  id: '/journal/',
+  path: '/journal/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CollectionsIndexRoute = CollectionsIndexRouteImport.update({
@@ -27,9 +72,19 @@ const CollectionsIndexRoute = CollectionsIndexRouteImport.update({
   path: '/collections/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountIndexRoute = AccountIndexRouteImport.update({
+  id: '/account/',
+  path: '/account/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProductsSlugRoute = ProductsSlugRouteImport.update({
   id: '/products/$slug',
   path: '/products/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JournalSlugRoute = JournalSlugRouteImport.update({
+  id: '/journal/$slug',
+  path: '/journal/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CollectionsScentsRoute = CollectionsScentsRouteImport.update({
@@ -52,82 +107,206 @@ const CollectionsDiffusersRoute = CollectionsDiffusersRouteImport.update({
   path: '/collections/diffusers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccountLoginRoute = AccountLoginRouteImport.update({
+  id: '/account/login',
+  path: '/account/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cart': typeof CartRoute
+  '/samples': typeof SamplesRoute
+  '/scent-quiz': typeof ScentQuizRoute
+  '/stockists': typeof StockistsRoute
+  '/story': typeof StoryRoute
+  '/trade': typeof TradeRoute
+  '/account/login': typeof AccountLoginRoute
   '/collections/diffusers': typeof CollectionsDiffusersRoute
   '/collections/gift-sets': typeof CollectionsGiftSetsRoute
   '/collections/home-body': typeof CollectionsHomeBodyRoute
   '/collections/scents': typeof CollectionsScentsRoute
+  '/journal/$slug': typeof JournalSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/account/': typeof AccountIndexRoute
   '/collections/': typeof CollectionsIndexRoute
+  '/journal/': typeof JournalIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cart': typeof CartRoute
+  '/samples': typeof SamplesRoute
+  '/scent-quiz': typeof ScentQuizRoute
+  '/stockists': typeof StockistsRoute
+  '/story': typeof StoryRoute
+  '/trade': typeof TradeRoute
+  '/account/login': typeof AccountLoginRoute
   '/collections/diffusers': typeof CollectionsDiffusersRoute
   '/collections/gift-sets': typeof CollectionsGiftSetsRoute
   '/collections/home-body': typeof CollectionsHomeBodyRoute
   '/collections/scents': typeof CollectionsScentsRoute
+  '/journal/$slug': typeof JournalSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/account': typeof AccountIndexRoute
   '/collections': typeof CollectionsIndexRoute
+  '/journal': typeof JournalIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cart': typeof CartRoute
+  '/samples': typeof SamplesRoute
+  '/scent-quiz': typeof ScentQuizRoute
+  '/stockists': typeof StockistsRoute
+  '/story': typeof StoryRoute
+  '/trade': typeof TradeRoute
+  '/account/login': typeof AccountLoginRoute
   '/collections/diffusers': typeof CollectionsDiffusersRoute
   '/collections/gift-sets': typeof CollectionsGiftSetsRoute
   '/collections/home-body': typeof CollectionsHomeBodyRoute
   '/collections/scents': typeof CollectionsScentsRoute
+  '/journal/$slug': typeof JournalSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
+  '/account/': typeof AccountIndexRoute
   '/collections/': typeof CollectionsIndexRoute
+  '/journal/': typeof JournalIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/cart'
+    | '/samples'
+    | '/scent-quiz'
+    | '/stockists'
+    | '/story'
+    | '/trade'
+    | '/account/login'
     | '/collections/diffusers'
     | '/collections/gift-sets'
     | '/collections/home-body'
     | '/collections/scents'
+    | '/journal/$slug'
     | '/products/$slug'
+    | '/account/'
     | '/collections/'
+    | '/journal/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/cart'
+    | '/samples'
+    | '/scent-quiz'
+    | '/stockists'
+    | '/story'
+    | '/trade'
+    | '/account/login'
     | '/collections/diffusers'
     | '/collections/gift-sets'
     | '/collections/home-body'
     | '/collections/scents'
+    | '/journal/$slug'
     | '/products/$slug'
+    | '/account'
     | '/collections'
+    | '/journal'
   id:
     | '__root__'
     | '/'
+    | '/cart'
+    | '/samples'
+    | '/scent-quiz'
+    | '/stockists'
+    | '/story'
+    | '/trade'
+    | '/account/login'
     | '/collections/diffusers'
     | '/collections/gift-sets'
     | '/collections/home-body'
     | '/collections/scents'
+    | '/journal/$slug'
     | '/products/$slug'
+    | '/account/'
     | '/collections/'
+    | '/journal/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CartRoute: typeof CartRoute
+  SamplesRoute: typeof SamplesRoute
+  ScentQuizRoute: typeof ScentQuizRoute
+  StockistsRoute: typeof StockistsRoute
+  StoryRoute: typeof StoryRoute
+  TradeRoute: typeof TradeRoute
+  AccountLoginRoute: typeof AccountLoginRoute
   CollectionsDiffusersRoute: typeof CollectionsDiffusersRoute
   CollectionsGiftSetsRoute: typeof CollectionsGiftSetsRoute
   CollectionsHomeBodyRoute: typeof CollectionsHomeBodyRoute
   CollectionsScentsRoute: typeof CollectionsScentsRoute
+  JournalSlugRoute: typeof JournalSlugRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
+  AccountIndexRoute: typeof AccountIndexRoute
   CollectionsIndexRoute: typeof CollectionsIndexRoute
+  JournalIndexRoute: typeof JournalIndexRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/trade': {
+      id: '/trade'
+      path: '/trade'
+      fullPath: '/trade'
+      preLoaderRoute: typeof TradeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/story': {
+      id: '/story'
+      path: '/story'
+      fullPath: '/story'
+      preLoaderRoute: typeof StoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stockists': {
+      id: '/stockists'
+      path: '/stockists'
+      fullPath: '/stockists'
+      preLoaderRoute: typeof StockistsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scent-quiz': {
+      id: '/scent-quiz'
+      path: '/scent-quiz'
+      fullPath: '/scent-quiz'
+      preLoaderRoute: typeof ScentQuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/samples': {
+      id: '/samples'
+      path: '/samples'
+      fullPath: '/samples'
+      preLoaderRoute: typeof SamplesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cart': {
+      id: '/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof CartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal/': {
+      id: '/journal/'
+      path: '/journal'
+      fullPath: '/journal/'
+      preLoaderRoute: typeof JournalIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/collections/': {
@@ -137,11 +316,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CollectionsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account/': {
+      id: '/account/'
+      path: '/account'
+      fullPath: '/account/'
+      preLoaderRoute: typeof AccountIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/products/$slug': {
       id: '/products/$slug'
       path: '/products/$slug'
       fullPath: '/products/$slug'
       preLoaderRoute: typeof ProductsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/journal/$slug': {
+      id: '/journal/$slug'
+      path: '/journal/$slug'
+      fullPath: '/journal/$slug'
+      preLoaderRoute: typeof JournalSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/collections/scents': {
@@ -172,17 +365,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CollectionsDiffusersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account/login': {
+      id: '/account/login'
+      path: '/account/login'
+      fullPath: '/account/login'
+      preLoaderRoute: typeof AccountLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CartRoute: CartRoute,
+  SamplesRoute: SamplesRoute,
+  ScentQuizRoute: ScentQuizRoute,
+  StockistsRoute: StockistsRoute,
+  StoryRoute: StoryRoute,
+  TradeRoute: TradeRoute,
+  AccountLoginRoute: AccountLoginRoute,
   CollectionsDiffusersRoute: CollectionsDiffusersRoute,
   CollectionsGiftSetsRoute: CollectionsGiftSetsRoute,
   CollectionsHomeBodyRoute: CollectionsHomeBodyRoute,
   CollectionsScentsRoute: CollectionsScentsRoute,
+  JournalSlugRoute: JournalSlugRoute,
   ProductsSlugRoute: ProductsSlugRoute,
+  AccountIndexRoute: AccountIndexRoute,
   CollectionsIndexRoute: CollectionsIndexRoute,
+  JournalIndexRoute: JournalIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

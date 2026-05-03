@@ -6,14 +6,15 @@ export function ProductCard({ product }: { product: Product }) {
     <Link
       to="/products/$slug"
       params={{ slug: product.slug }}
-      className="group block bg-ivory"
+      className="group block bg-ivory relative transition-all duration-500 hover:shadow-elevated"
     >
-      <div className="aspect-square overflow-hidden flex items-center justify-center p-[10%]">
+      <div className="aspect-square overflow-hidden flex items-center justify-center p-[10%] relative" style={{ background: "radial-gradient(ellipse at 50% 60%, var(--ivory) 0%, var(--bone) 100%)" }}>
+        <div className="absolute inset-x-8 bottom-6 h-2 rounded-full opacity-30 blur-md transition-opacity duration-500 group-hover:opacity-60" style={{ background: "var(--gradient-gold)" }} />
         <img
           src={product.image}
           alt={product.name}
           loading="lazy"
-          className="w-full h-full object-contain transition-transform duration-[600ms] ease-out group-hover:scale-[1.03]"
+          className="relative w-full h-full object-contain transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]"
         />
       </div>
       <div className="px-5 pb-6 pt-3 flex items-start justify-between gap-4">

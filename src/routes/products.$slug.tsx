@@ -4,12 +4,12 @@ import { Plus, Minus } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ProductCard } from "@/components/product/ProductCard";
-import { getProduct, products } from "@/lib/mock-data";
+import { getProduct, products, type Product } from "@/lib/mock-data";
 import { useCart } from "@/lib/cart-context";
 import inspirationImg from "@/assets/inspiration.jpg";
 
 export const Route = createFileRoute("/products/$slug")({
-  loader: ({ params }) => {
+  loader: ({ params }): Product => {
     const product = getProduct(params.slug);
     if (!product) throw notFound();
     return product;

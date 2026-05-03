@@ -2,6 +2,12 @@ import product1 from "@/assets/product-1.jpg";
 import product2 from "@/assets/product-2.jpg";
 import product3 from "@/assets/product-3.jpg";
 import product4 from "@/assets/product-4.jpg";
+import diffJd116 from "@/assets/diffuser-jd116.png";
+import diffJ326 from "@/assets/diffuser-j326.png";
+import diffJ316 from "@/assets/diffuser-j316.png";
+import diffJh333l from "@/assets/diffuser-jh333l.png";
+import diffSj300f from "@/assets/diffuser-sj300f.png";
+import diffSj5000 from "@/assets/diffuser-sj5000.png";
 
 export type ScentFamily = "Citrus" | "Woody" | "Floral" | "Green" | "Oriental" | "Gourmand";
 export type ProductCategory = "diffusers" | "scents" | "home-body" | "gift-sets";

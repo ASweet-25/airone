@@ -195,21 +195,24 @@ function HomePage() {
       </section>
 
       {/* 6. Quiz teaser */}
-      <section className="bg-ivory py-24 lg:py-40">
-        <motion.div {...fadeUp} className="text-center px-6">
-          <p className="eyebrow mb-8">Find Your Scent</p>
-          <h2 className="font-display text-ink leading-[1.05] max-w-[900px] mx-auto" style={{ fontSize: "clamp(40px, 6vw, 64px)" }}>
-            What does your space want to feel like?
+      <section className="relative bg-noir py-32 lg:py-48 overflow-hidden">
+        <div className="absolute inset-0 opacity-40 pointer-events-none" style={{ background: "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(184,147,90,0.35), transparent 70%)" }} />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-px" style={{ background: "linear-gradient(90deg, transparent, var(--champagne), transparent)" }} />
+        <motion.div {...fadeUp} className="relative text-center px-6">
+          <p className="mb-8 uppercase" style={{ fontSize: 11, letterSpacing: "0.22em", color: "var(--champagne-light)" }}>◆ Find Your Scent ◆</p>
+          <h2 className="font-display text-bone leading-[1.05] max-w-[900px] mx-auto" style={{ fontSize: "clamp(40px, 6vw, 72px)" }}>
+            What does your space <em className="italic shimmer-gold">want to feel like?</em>
           </h2>
-          <p className="mt-8 text-smoke max-w-[420px] mx-auto" style={{ fontSize: 15, lineHeight: 1.7 }}>
+          <p className="mt-10 text-bone/70 max-w-[460px] mx-auto" style={{ fontSize: 15, lineHeight: 1.7 }}>
             A short series of questions, calibrated by our perfumers, to find the composition that suits you.
           </p>
           <Link
             to="/scent-quiz"
-            className="link-champagne text-ink mt-12 inline-block"
-            style={{ fontSize: 14, letterSpacing: "0.05em" }}
+            className="group mt-14 inline-flex items-center gap-3 px-10 py-4 border border-champagne/60 text-champagne-light hover:bg-gold hover:text-ink hover:border-transparent transition-all duration-500"
+            style={{ fontSize: 12, letterSpacing: "0.22em", textTransform: "uppercase" }}
           >
-            Take the quiz (90 seconds) →
+            Take the quiz · 90 seconds
+            <span className="transition-transform duration-500 group-hover:translate-x-1">→</span>
           </Link>
         </motion.div>
       </section>

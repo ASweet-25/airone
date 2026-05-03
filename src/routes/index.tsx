@@ -43,41 +43,61 @@ function HomePage() {
       <Header transparentOnTop />
 
       {/* 1. Hero */}
-      <section className="grid lg:grid-cols-2 min-h-[calc(100vh-120px)]">
-        <div className="bg-ivory order-2 lg:order-1">
-          <img src={heroImg} alt="Aironé fragrance" className="w-full h-full object-cover" />
+      <section className="relative grid lg:grid-cols-2 min-h-[calc(100vh-120px)] overflow-hidden">
+        <div className="relative bg-ivory order-2 lg:order-1 vignette overflow-hidden">
+          <img src={heroImg} alt="Aironé fragrance" className="w-full h-full object-cover float-slow" />
+          <div className="absolute inset-0 bg-gradient-to-tr from-noir/30 via-transparent to-champagne-light/15 mix-blend-multiply pointer-events-none" />
+          <div className="absolute top-8 right-8 w-24 h-24 rounded-full opacity-60 blur-2xl" style={{ background: "var(--gradient-gold)" }} />
         </div>
-        <div className="bg-bone flex items-center px-6 lg:px-20 py-24 order-1 lg:order-2">
-          <motion.div {...fadeUp} className="max-w-[520px]">
-            <p className="eyebrow mb-10">Spring Edition · 2026</p>
+        <div className="relative flex items-center px-6 lg:px-20 py-24 order-1 lg:order-2" style={{ background: "var(--gradient-bone)" }}>
+          <div className="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full opacity-30 blur-3xl pointer-events-none" style={{ background: "radial-gradient(circle, var(--champagne-light), transparent 70%)" }} />
+          <motion.div {...fadeUp} className="max-w-[520px] relative">
+            <p className="eyebrow mb-10 flex items-center gap-3">
+              <span className="inline-block w-8 h-px bg-gold" />
+              Spring Edition · 2026
+            </p>
             <h1
               className="font-display text-ink leading-[0.92]"
               style={{ fontSize: "clamp(56px, 10vw, 120px)" }}
             >
-              The art of <em className="italic font-normal">subtle</em> luxury.
+              The art of <em className="italic font-normal shimmer-gold">subtle</em> luxury.
             </h1>
             <p className="mt-10 text-smoke max-w-[360px]" style={{ fontSize: 16, lineHeight: 1.7 }}>
               Diffusers, oils, and candles for spaces that speak softly.
             </p>
-            <Link
-              to="/collections"
-              className="link-champagne text-ink mt-12 inline-block"
-              style={{ fontSize: 14, letterSpacing: "0.05em" }}
-            >
-              Shop the collection →
-            </Link>
+            <div className="mt-12 flex items-center gap-8">
+              <Link
+                to="/collections"
+                className="group relative inline-flex items-center gap-3 px-8 py-4 bg-noir text-bone overflow-hidden transition-all duration-500 hover:shadow-gold-glow"
+                style={{ fontSize: 12, letterSpacing: "0.22em", textTransform: "uppercase" }}
+              >
+                <span className="relative z-10">Shop the collection</span>
+                <span className="relative z-10 transition-transform duration-500 group-hover:translate-x-1">→</span>
+                <span className="absolute inset-0 bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <span className="absolute inset-0 group-hover:[mix-blend-mode:multiply]" />
+              </Link>
+              <Link
+                to="/scent-quiz"
+                className="link-champagne text-ink"
+                style={{ fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase" }}
+              >
+                Find your scent
+              </Link>
+            </div>
           </motion.div>
         </div>
       </section>
 
       {/* 2. Values strip */}
-      <section className="bg-ash">
-        <div className="mx-auto max-w-[1280px] px-6 py-5 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-0 text-center text-ink/80 uppercase" style={{ fontSize: 11, letterSpacing: "0.18em" }}>
-          <span>Hand-poured fragrance</span>
-          <span className="hidden sm:inline text-champagne mx-6">·</span>
-          <span>Crafted in small batches</span>
-          <span className="hidden sm:inline text-champagne mx-6">·</span>
-          <span>Considered design</span>
+      <section className="relative bg-noir overflow-hidden">
+        <div className="hairline-gold absolute top-0 left-0 right-0" />
+        <div className="hairline-gold absolute bottom-0 left-0 right-0" />
+        <div className="mx-auto max-w-[1280px] px-6 py-6 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-0 text-center uppercase" style={{ fontSize: 11, letterSpacing: "0.22em" }}>
+          <span className="text-bone/85">Hand-poured fragrance</span>
+          <span className="hidden sm:inline mx-8 text-champagne-light">◆</span>
+          <span className="text-bone/85">Crafted in small batches</span>
+          <span className="hidden sm:inline mx-8 text-champagne-light">◆</span>
+          <span className="text-bone/85">Considered design</span>
         </div>
       </section>
 
@@ -162,33 +182,37 @@ function HomePage() {
             <p className="mt-5 text-smoke" style={{ fontSize: 16, lineHeight: 1.7 }}>
               The result is a fragrance that does not announce itself. It simply changes the air.
             </p>
-            <div className="mt-12 mb-12">
-              <div className="h-px bg-champagne mb-8" />
-              <p className="font-display italic text-ink" style={{ fontSize: 32, lineHeight: 1.3 }}>
-                "What you leave out is what makes it sing."
+            <div className="mt-12 mb-12 relative">
+              <div className="hairline-gold mb-10" />
+              <span className="absolute -left-2 -top-2 font-display text-7xl text-champagne/30 leading-none select-none">"</span>
+              <p className="font-display italic text-ink pl-6" style={{ fontSize: 34, lineHeight: 1.3 }}>
+                What you leave out is what makes it sing.
               </p>
-              <div className="h-px bg-champagne mt-8" />
+              <div className="hairline-gold mt-10" />
             </div>
           </motion.div>
         </div>
       </section>
 
       {/* 6. Quiz teaser */}
-      <section className="bg-ivory py-24 lg:py-40">
-        <motion.div {...fadeUp} className="text-center px-6">
-          <p className="eyebrow mb-8">Find Your Scent</p>
-          <h2 className="font-display text-ink leading-[1.05] max-w-[900px] mx-auto" style={{ fontSize: "clamp(40px, 6vw, 64px)" }}>
-            What does your space want to feel like?
+      <section className="relative bg-noir py-32 lg:py-48 overflow-hidden">
+        <div className="absolute inset-0 opacity-40 pointer-events-none" style={{ background: "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(184,147,90,0.35), transparent 70%)" }} />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-px" style={{ background: "linear-gradient(90deg, transparent, var(--champagne), transparent)" }} />
+        <motion.div {...fadeUp} className="relative text-center px-6">
+          <p className="mb-8 uppercase" style={{ fontSize: 11, letterSpacing: "0.22em", color: "var(--champagne-light)" }}>◆ Find Your Scent ◆</p>
+          <h2 className="font-display text-bone leading-[1.05] max-w-[900px] mx-auto" style={{ fontSize: "clamp(40px, 6vw, 72px)" }}>
+            What does your space <em className="italic shimmer-gold">want to feel like?</em>
           </h2>
-          <p className="mt-8 text-smoke max-w-[420px] mx-auto" style={{ fontSize: 15, lineHeight: 1.7 }}>
+          <p className="mt-10 text-bone/70 max-w-[460px] mx-auto" style={{ fontSize: 15, lineHeight: 1.7 }}>
             A short series of questions, calibrated by our perfumers, to find the composition that suits you.
           </p>
           <Link
             to="/scent-quiz"
-            className="link-champagne text-ink mt-12 inline-block"
-            style={{ fontSize: 14, letterSpacing: "0.05em" }}
+            className="group mt-14 inline-flex items-center gap-3 px-10 py-4 border border-champagne/60 text-champagne-light hover:bg-gold hover:text-ink hover:border-transparent transition-all duration-500"
+            style={{ fontSize: 12, letterSpacing: "0.22em", textTransform: "uppercase" }}
           >
-            Take the quiz (90 seconds) →
+            Take the quiz · 90 seconds
+            <span className="transition-transform duration-500 group-hover:translate-x-1">→</span>
           </Link>
         </motion.div>
       </section>

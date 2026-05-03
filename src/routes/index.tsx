@@ -89,13 +89,15 @@ function HomePage() {
       </section>
 
       {/* 2. Values strip */}
-      <section className="bg-ash">
-        <div className="mx-auto max-w-[1280px] px-6 py-5 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-0 text-center text-ink/80 uppercase" style={{ fontSize: 11, letterSpacing: "0.18em" }}>
-          <span>Hand-poured fragrance</span>
-          <span className="hidden sm:inline text-champagne mx-6">·</span>
-          <span>Crafted in small batches</span>
-          <span className="hidden sm:inline text-champagne mx-6">·</span>
-          <span>Considered design</span>
+      <section className="relative bg-noir overflow-hidden">
+        <div className="hairline-gold absolute top-0 left-0 right-0" />
+        <div className="hairline-gold absolute bottom-0 left-0 right-0" />
+        <div className="mx-auto max-w-[1280px] px-6 py-6 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-0 text-center uppercase" style={{ fontSize: 11, letterSpacing: "0.22em" }}>
+          <span className="text-bone/85">Hand-poured fragrance</span>
+          <span className="hidden sm:inline mx-8 text-champagne-light">◆</span>
+          <span className="text-bone/85">Crafted in small batches</span>
+          <span className="hidden sm:inline mx-8 text-champagne-light">◆</span>
+          <span className="text-bone/85">Considered design</span>
         </div>
       </section>
 

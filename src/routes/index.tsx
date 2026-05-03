@@ -43,29 +43,47 @@ function HomePage() {
       <Header transparentOnTop />
 
       {/* 1. Hero */}
-      <section className="grid lg:grid-cols-2 min-h-[calc(100vh-120px)]">
-        <div className="bg-ivory order-2 lg:order-1">
-          <img src={heroImg} alt="Aironé fragrance" className="w-full h-full object-cover" />
+      <section className="relative grid lg:grid-cols-2 min-h-[calc(100vh-120px)] overflow-hidden">
+        <div className="relative bg-ivory order-2 lg:order-1 vignette overflow-hidden">
+          <img src={heroImg} alt="Aironé fragrance" className="w-full h-full object-cover float-slow" />
+          <div className="absolute inset-0 bg-gradient-to-tr from-noir/30 via-transparent to-champagne-light/15 mix-blend-multiply pointer-events-none" />
+          <div className="absolute top-8 right-8 w-24 h-24 rounded-full opacity-60 blur-2xl" style={{ background: "var(--gradient-gold)" }} />
         </div>
-        <div className="bg-bone flex items-center px-6 lg:px-20 py-24 order-1 lg:order-2">
-          <motion.div {...fadeUp} className="max-w-[520px]">
-            <p className="eyebrow mb-10">Spring Edition · 2026</p>
+        <div className="relative flex items-center px-6 lg:px-20 py-24 order-1 lg:order-2" style={{ background: "var(--gradient-bone)" }}>
+          <div className="absolute -top-40 -right-40 w-[500px] h-[500px] rounded-full opacity-30 blur-3xl pointer-events-none" style={{ background: "radial-gradient(circle, var(--champagne-light), transparent 70%)" }} />
+          <motion.div {...fadeUp} className="max-w-[520px] relative">
+            <p className="eyebrow mb-10 flex items-center gap-3">
+              <span className="inline-block w-8 h-px bg-gold" />
+              Spring Edition · 2026
+            </p>
             <h1
               className="font-display text-ink leading-[0.92]"
               style={{ fontSize: "clamp(56px, 10vw, 120px)" }}
             >
-              The art of <em className="italic font-normal">subtle</em> luxury.
+              The art of <em className="italic font-normal shimmer-gold">subtle</em> luxury.
             </h1>
             <p className="mt-10 text-smoke max-w-[360px]" style={{ fontSize: 16, lineHeight: 1.7 }}>
               Diffusers, oils, and candles for spaces that speak softly.
             </p>
-            <Link
-              to="/collections"
-              className="link-champagne text-ink mt-12 inline-block"
-              style={{ fontSize: 14, letterSpacing: "0.05em" }}
-            >
-              Shop the collection →
-            </Link>
+            <div className="mt-12 flex items-center gap-8">
+              <Link
+                to="/collections"
+                className="group relative inline-flex items-center gap-3 px-8 py-4 bg-noir text-bone overflow-hidden transition-all duration-500 hover:shadow-gold-glow"
+                style={{ fontSize: 12, letterSpacing: "0.22em", textTransform: "uppercase" }}
+              >
+                <span className="relative z-10">Shop the collection</span>
+                <span className="relative z-10 transition-transform duration-500 group-hover:translate-x-1">→</span>
+                <span className="absolute inset-0 bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <span className="absolute inset-0 group-hover:[mix-blend-mode:multiply]" />
+              </Link>
+              <Link
+                to="/scent-quiz"
+                className="link-champagne text-ink"
+                style={{ fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase" }}
+              >
+                Find your scent
+              </Link>
+            </div>
           </motion.div>
         </div>
       </section>

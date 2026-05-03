@@ -1,0 +1,217 @@
+import product1 from "@/assets/product-1.jpg";
+import product2 from "@/assets/product-2.jpg";
+import product3 from "@/assets/product-3.jpg";
+import product4 from "@/assets/product-4.jpg";
+
+export type ScentFamily = "Citrus" | "Woody" | "Floral" | "Green" | "Oriental" | "Gourmand";
+export type ProductCategory = "diffusers" | "scents" | "home-body" | "gift-sets";
+
+export interface Product {
+  slug: string;
+  name: string;
+  category: ProductCategory;
+  type: string;
+  family: ScentFamily[];
+  intensity: number;
+  notes: { top: string[]; heart: string[]; base: string[] };
+  notesShort: string;
+  description: string;
+  longDescription: string;
+  price: number;
+  sizes: { label: string; price: number }[];
+  image: string;
+  gallery: string[];
+}
+
+export const products: Product[] = [
+  {
+    slug: "airone-vetiver-50",
+    name: "Vetiver Quiet",
+    category: "scents",
+    type: "Eau de Parfum",
+    family: ["Woody", "Green"],
+    intensity: 3,
+    notes: {
+      top: ["Bergamot", "Pink Pepper"],
+      heart: ["Iris", "Violet Leaf"],
+      base: ["Vetiver", "Cedarwood", "Vanilla"],
+    },
+    notesShort: "bergamot · vetiver · cedarwood",
+    description: "A composition built on Haitian vetiver and quiet cedar.",
+    longDescription:
+      "Vetiver Quiet is an exercise in restraint. Bergamot opens cool and bright before settling into a heart of iris and violet leaf. The base — Haitian vetiver, Atlas cedar, a whisper of vanilla — lingers like an empty room after rain.",
+    price: 220,
+    sizes: [
+      { label: "50ml", price: 220 },
+      { label: "100ml", price: 320 },
+      { label: "200ml", price: 540 },
+    ],
+    image: product1,
+    gallery: [product1, product2, product3, product4],
+  },
+  {
+    slug: "amber-room-diffuser",
+    name: "Amber Room",
+    category: "diffusers",
+    type: "Reed Diffuser",
+    family: ["Oriental", "Woody"],
+    intensity: 4,
+    notes: {
+      top: ["Saffron", "Cardamom"],
+      heart: ["Amber", "Rose Absolute"],
+      base: ["Sandalwood", "Benzoin"],
+    },
+    notesShort: "saffron · amber · sandalwood",
+    description: "A reed diffuser for rooms that hold conversation.",
+    longDescription: "Amber, sandalwood, and a single thread of saffron. Burns slow, fills wide.",
+    price: 145,
+    sizes: [
+      { label: "200ml", price: 145 },
+      { label: "500ml", price: 280 },
+    ],
+    image: product2,
+    gallery: [product2, product1, product3, product4],
+  },
+  {
+    slug: "linen-light-candle",
+    name: "Linen Light",
+    category: "scents",
+    type: "Hand-poured Candle",
+    family: ["Green", "Floral"],
+    intensity: 2,
+    notes: {
+      top: ["White Tea", "Cucumber"],
+      heart: ["Lily of the Valley", "Linen Accord"],
+      base: ["White Musk", "Soft Wood"],
+    },
+    notesShort: "white tea · linen · soft musk",
+    description: "Air-dried linen and white tea, in soy and coconut wax.",
+    longDescription: "Hand-poured in small batches. 60 hour burn.",
+    price: 95,
+    sizes: [
+      { label: "240g", price: 95 },
+      { label: "1.2kg", price: 280 },
+    ],
+    image: product3,
+    gallery: [product3, product1, product2, product4],
+  },
+  {
+    slug: "ember-oil-roll",
+    name: "Ember Oil",
+    category: "scents",
+    type: "Perfume Oil",
+    family: ["Oriental", "Gourmand"],
+    intensity: 5,
+    notes: {
+      top: ["Black Pepper"],
+      heart: ["Tobacco Leaf", "Tonka"],
+      base: ["Oud", "Leather", "Vanilla"],
+    },
+    notesShort: "tobacco · oud · vanilla",
+    description: "A roll-on oil with the warmth of a closed room in winter.",
+    longDescription: "Concentrated, jojoba-based. Apply to pulse points.",
+    price: 180,
+    sizes: [
+      { label: "10ml", price: 180 },
+      { label: "30ml", price: 420 },
+    ],
+    image: product4,
+    gallery: [product4, product1, product2, product3],
+  },
+  {
+    slug: "stone-hand-cream",
+    name: "Stone Hand Cream",
+    category: "home-body",
+    type: "Hand Cream",
+    family: ["Green"],
+    intensity: 1,
+    notes: {
+      top: ["Mint"],
+      heart: ["Fig Leaf"],
+      base: ["Soft Wood"],
+    },
+    notesShort: "fig leaf · mint · soft wood",
+    description: "Shea and rice bran for working hands.",
+    longDescription: "Absorbs without residue.",
+    price: 38,
+    sizes: [{ label: "75ml", price: 38 }],
+    image: product3,
+    gallery: [product3],
+  },
+  {
+    slug: "cedar-fog-diffuser",
+    name: "Cedar Fog",
+    category: "diffusers",
+    type: "Reed Diffuser",
+    family: ["Woody"],
+    intensity: 3,
+    notes: { top: ["Juniper"], heart: ["Cypress"], base: ["Cedarwood", "Vetiver"] },
+    notesShort: "juniper · cypress · cedar",
+    description: "Cold mountain air, condensed.",
+    longDescription: "Slow-release reeds in amber glass.",
+    price: 145,
+    sizes: [{ label: "200ml", price: 145 }],
+    image: product2,
+    gallery: [product2],
+  },
+  {
+    slug: "jasmine-hour-edp",
+    name: "Jasmine Hour",
+    category: "scents",
+    type: "Eau de Parfum",
+    family: ["Floral"],
+    intensity: 4,
+    notes: { top: ["Neroli"], heart: ["Jasmine Sambac"], base: ["White Musk", "Sandalwood"] },
+    notesShort: "neroli · jasmine · musk",
+    description: "Night-blooming jasmine, picked at dawn.",
+    longDescription: "A soliflore study.",
+    price: 240,
+    sizes: [
+      { label: "50ml", price: 240 },
+      { label: "100ml", price: 360 },
+    ],
+    image: product1,
+    gallery: [product1],
+  },
+  {
+    slug: "the-discovery-set",
+    name: "The Discovery Set",
+    category: "gift-sets",
+    type: "Gift Set",
+    family: ["Woody", "Floral", "Citrus"],
+    intensity: 3,
+    notes: { top: [], heart: [], base: [] },
+    notesShort: "five 2ml vials · the house",
+    description: "Five 2ml vials, the full house.",
+    longDescription: "An introduction.",
+    price: 48,
+    sizes: [{ label: "5 × 2ml", price: 48 }],
+    image: product4,
+    gallery: [product4],
+  },
+];
+
+export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+export const getProductsByCategory = (cat: ProductCategory) =>
+  products.filter((p) => p.category === cat);
+
+export const journalArticles = [
+  {
+    slug: "scent-as-architecture",
+    title: "Scent as architecture",
+    date: "March 2026",
+    image: "/journal-1",
+  },
+  {
+    slug: "the-vetiver-question",
+    title: "The vetiver question",
+    date: "February 2026",
+    image: "/journal-2",
+  },
+  {
+    slug: "an-introduction-to-pouring",
+    title: "An introduction to pouring",
+    date: "January 2026",
+    image: "/journal-3",
+  },
+];

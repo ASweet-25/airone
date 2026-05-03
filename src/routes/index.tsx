@@ -182,12 +182,13 @@ function HomePage() {
             <p className="mt-5 text-smoke" style={{ fontSize: 16, lineHeight: 1.7 }}>
               The result is a fragrance that does not announce itself. It simply changes the air.
             </p>
-            <div className="mt-12 mb-12">
-              <div className="h-px bg-champagne mb-8" />
-              <p className="font-display italic text-ink" style={{ fontSize: 32, lineHeight: 1.3 }}>
-                "What you leave out is what makes it sing."
+            <div className="mt-12 mb-12 relative">
+              <div className="hairline-gold mb-10" />
+              <span className="absolute -left-2 -top-2 font-display text-7xl text-champagne/30 leading-none select-none">"</span>
+              <p className="font-display italic text-ink pl-6" style={{ fontSize: 34, lineHeight: 1.3 }}>
+                What you leave out is what makes it sing.
               </p>
-              <div className="h-px bg-champagne mt-8" />
+              <div className="hairline-gold mt-10" />
             </div>
           </motion.div>
         </div>

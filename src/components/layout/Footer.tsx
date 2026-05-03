@@ -1,0 +1,98 @@
+import { Link } from "@tanstack/react-router";
+import { Instagram, Github } from "lucide-react";
+
+const COLS = [
+  {
+    head: "Shop",
+    links: [
+      { label: "Diffusers", to: "/collections/diffusers" },
+      { label: "Scents", to: "/collections/scents" },
+      { label: "Home & Body", to: "/collections/home-body" },
+      { label: "Gift Sets", to: "/collections/gift-sets" },
+      { label: "Sample Pack", to: "/samples" },
+    ],
+  },
+  {
+    head: "Care",
+    links: [
+      { label: "Shipping", to: "/journal" },
+      { label: "Returns", to: "/journal" },
+      { label: "Contact", to: "/journal" },
+      { label: "FAQ", to: "/journal" },
+    ],
+  },
+  {
+    head: "Trade",
+    links: [
+      { label: "Wholesale", to: "/trade" },
+      { label: "Stockists", to: "/stockists" },
+      { label: "Hospitality", to: "/trade" },
+    ],
+  },
+  {
+    head: "About",
+    links: [
+      { label: "Our Story", to: "/story" },
+      { label: "Journal", to: "/journal" },
+      { label: "Scent Quiz", to: "/scent-quiz" },
+    ],
+  },
+];
+
+export function Footer() {
+  return (
+    <footer className="bg-ivory">
+      <div className="mx-auto max-w-[1280px] px-6 lg:px-10 pt-32 pb-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-end">
+          <div className="lg:col-span-6">
+            <div className="wordmark text-smoke leading-none" style={{ fontSize: "clamp(48px, 9vw, 96px)" }}>
+              AIRONÉ
+            </div>
+          </div>
+          <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-8">
+            {COLS.map((col) => (
+              <div key={col.head}>
+                <div className="text-smoke uppercase mb-5" style={{ fontSize: 11, letterSpacing: "0.18em" }}>
+                  {col.head}
+                </div>
+                <ul className="space-y-2.5">
+                  {col.links.map((l) => (
+                    <li key={l.label}>
+                      <Link
+                        to={l.to}
+                        className="text-ink hover:text-champagne transition-colors"
+                        style={{ fontSize: 13 }}
+                      >
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-20 pt-8 border-t border-ash flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <p className="text-smoke" style={{ fontSize: 11, letterSpacing: "0.05em" }}>
+            © 2026 Aironé Maison. All rights reserved.
+          </p>
+          <div className="flex items-center gap-5 text-ink">
+            <a href="#" aria-label="Instagram" className="hover:text-champagne">
+              <Instagram size={16} strokeWidth={1.25} />
+            </a>
+            <a href="#" aria-label="Pinterest" className="hover:text-champagne">
+              <Github size={16} strokeWidth={1.25} />
+            </a>
+            <a href="#" aria-label="TikTok" className="hover:text-champagne">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+            </a>
+          </div>
+          <span className="text-smoke" style={{ fontSize: 11, letterSpacing: "0.18em" }}>
+            USD $
+          </span>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -49,8 +49,8 @@
 }
 
 :root {
-  --bone: #efe8dc;
-  --ivory: #f8f3ea;
+  --bone: #ffffff;
+  --ivory: #fafafa;
   --ink: #14110d;
   --noir: #0c0a07;
   --smoke: #6b6258;
@@ -62,7 +62,7 @@
 
   --gradient-gold: linear-gradient(135deg, var(--champagne-light) 0%, var(--champagne) 35%, var(--champagne-deep) 70%, var(--champagne-light) 100%);
   --gradient-gold-soft: linear-gradient(180deg, var(--champagne-light), var(--champagne));
-  --gradient-bone: radial-gradient(ellipse 90% 70% at 50% 0%, var(--ivory) 0%, var(--bone) 60%, #e6dccc 100%);
+  --gradient-bone: radial-gradient(ellipse 90% 70% at 50% 0%, #ffffff 0%, #fafafa 60%, #f2f2f2 100%);
   --gradient-noir: linear-gradient(180deg, var(--noir) 0%, #1a1510 100%);
   --gradient-vignette: radial-gradient(ellipse at center, transparent 50%, rgba(20,17,13,0.18) 100%);
 

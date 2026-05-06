@@ -41,16 +41,21 @@ export function Header({ transparentOnTop = false }: { transparentOnTop?: boolea
         )}
       >
         <div className="mx-auto max-w-[1280px] px-6 lg:px-10 h-20 grid grid-cols-3 items-center">
-          <div className="flex items-center">
+          <div className="flex items-center justify-start">
             <button
-              className="lg:hidden text-ink mr-4"
+              className="lg:hidden text-ink"
               onClick={() => setMobileOpen(true)}
               aria-label="Menu"
             >
               <span className="block w-5 h-px bg-ink mb-1.5" />
               <span className="block w-5 h-px bg-ink" />
             </button>
-            <Link to="/" className="wordmark text-ink" style={{ fontSize: 22 }}>
+            <Link to="/" className="hidden lg:block wordmark text-ink" style={{ fontSize: 22 }}>
+              AIRONÉ
+            </Link>
+          </div>
+          <div className="flex lg:hidden items-center justify-center">
+            <Link to="/" className="wordmark text-ink" style={{ fontSize: 18 }}>
               AIRONÉ
             </Link>
           </div>

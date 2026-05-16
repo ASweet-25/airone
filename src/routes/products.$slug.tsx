@@ -3,10 +3,18 @@ import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ProductCard } from "@/components/product/ProductCard";
-import { getProduct, products, type Product } from "@/lib/mock-data";
+import { getProduct, products, type Product, type ProductCategory } from "@/lib/mock-data";
 import { useCart } from "@/lib/cart-context";
 import inspirationImg from "@/assets/inspiration.jpg";
+
+const CATEGORY_META: Record<ProductCategory, { label: string; to: string }> = {
+  diffusers: { label: "Diffusers", to: "/collections/diffusers" },
+  scents: { label: "Scents", to: "/collections/scents" },
+  "home-body": { label: "Home & Body", to: "/collections/home-body" },
+  "gift-sets": { label: "Gift Sets", to: "/collections/gift-sets" },
+};
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }): Product => {
@@ -57,9 +65,22 @@ function ProductPage() {
   const finalPrice = subscribe ? size.price * 0.85 : size.price;
   const pairs = products.filter((p) => p.slug !== product.slug).slice(0, 3);
 
+  const cat = CATEGORY_META[product.category];
+  const siblings = products.filter((p) => p.category === product.category);
+  const idx = siblings.findIndex((p) => p.slug === product.slug);
+  const prev = idx > 0 ? siblings[idx - 1] : null;
+  const next = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : null;
+
   return (
     <div className="bg-bone min-h-screen">
       <Header />
+
+      <Breadcrumbs
+        items={[
+          { label: cat.label, to: cat.to },
+          { label: product.name },
+        ]}
+      />
 
       <section className="py-12 lg:py-20">
         <div className="mx-auto max-w-[1280px] px-6 lg:px-10 grid lg:grid-cols-[60%_40%] gap-12 lg:gap-20">
@@ -289,6 +310,52 @@ function ProductPage() {
           </div>
         </div>
       </section>
+
+      {(prev || next) && (
+        <section className="border-t border-ash bg-bone">
+          <div className="mx-auto max-w-[1280px] px-6 lg:px-10 py-6 grid grid-cols-3 items-center gap-4">
+            <div className="text-left">
+              {prev ? (
+                <Link
+                  to="/products/$slug"
+                  params={{ slug: prev.slug }}
+                  className="group inline-flex items-center gap-3 text-ink hover:text-champagne transition-colors"
+                >
+                  <span className="transition-transform duration-300 group-hover:-translate-x-1">←</span>
+                  <span className="flex flex-col">
+                    <span className="uppercase text-smoke" style={{ fontSize: 10, letterSpacing: "0.2em" }}>Previous</span>
+                    <span style={{ fontSize: 13 }}>{prev.name}</span>
+                  </span>
+                </Link>
+              ) : null}
+            </div>
+            <div className="text-center">
+              <Link
+                to={cat.to}
+                className="link-champagne text-ink uppercase"
+                style={{ fontSize: 11, letterSpacing: "0.2em" }}
+              >
+                All {cat.label}
+              </Link>
+            </div>
+            <div className="text-right">
+              {next ? (
+                <Link
+                  to="/products/$slug"
+                  params={{ slug: next.slug }}
+                  className="group inline-flex items-center gap-3 text-ink hover:text-champagne transition-colors"
+                >
+                  <span className="flex flex-col text-right">
+                    <span className="uppercase text-smoke" style={{ fontSize: 10, letterSpacing: "0.2em" }}>Next</span>
+                    <span style={{ fontSize: 13 }}>{next.name}</span>
+                  </span>
+                  <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                </Link>
+              ) : null}
+            </div>
+          </div>
+        </section>
+      )}
 
       <Footer />
     </div>

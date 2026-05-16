@@ -13,15 +13,6 @@ const COLS = [
     ],
   },
   {
-    head: "Care",
-    links: [
-      { label: "Shipping", to: "/journal" },
-      { label: "Returns", to: "/journal" },
-      { label: "Contact", to: "/journal" },
-      { label: "FAQ", to: "/journal" },
-    ],
-  },
-  {
     head: "Trade",
     links: [
       { label: "Wholesale", to: "/trade" },
@@ -54,7 +45,7 @@ export function Footer() {
               The art of subtle luxury.
             </p>
           </div>
-          <div className="lg:col-span-6 grid grid-cols-2 sm:grid-cols-4 gap-8">
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-8">
             {COLS.map((col) => (
               <div key={col.head}>
                 <div className="uppercase mb-5" style={{ fontSize: 11, letterSpacing: "0.22em", color: "var(--champagne-light)" }}>

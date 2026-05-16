@@ -1,14 +1,37 @@
-import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { Search, User, ShoppingBag } from "lucide-react";
+import { Link, useLocation } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { Search, User, ShoppingBag, ChevronDown } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
 import { cn } from "@/lib/utils";
 
-const NAV = [
-  { label: "Diffusers", to: "/collections/diffusers" },
+type NavLeaf = { label: string; to: string; sub?: string };
+type NavGroup = {
+  label: string;
+  to?: string;
+  children?: NavLeaf[];
+};
+
+const NAV: NavGroup[] = [
+  {
+    label: "Shop",
+    to: "/collections/diffusers",
+    children: [
+      { label: "All diffusers", to: "/collections/diffusers", sub: "The full lineup" },
+      { label: "Personal", to: "/collections/diffusers", sub: "J-D116 · J326" },
+      { label: "Residential", to: "/collections/diffusers", sub: "J316 · J-H333L" },
+      { label: "Commercial", to: "/collections/diffusers", sub: "SJ300F · SJ5000" },
+      { label: "Gift sets", to: "/collections/gift-sets", sub: "Curated pairings" },
+    ],
+  },
   { label: "Scents", to: "/collections/scents" },
-  { label: "Home & Body", to: "/collections/home-body" },
-  { label: "Gift Sets", to: "/collections/gift-sets" },
+  {
+    label: "The Ritual",
+    children: [
+      { label: "Our story", to: "/story", sub: "The house" },
+      { label: "Scent quiz", to: "/scent-quiz", sub: "Find your system" },
+      { label: "Trade & stockists", to: "/trade", sub: "For professionals" },
+    ],
+  },
   { label: "Journal", to: "/journal" },
 ];
 
@@ -16,6 +39,9 @@ export function Header({ transparentOnTop = false }: { transparentOnTop?: boolea
   const [scrolled, setScrolled] = useState(!transparentOnTop);
   const { count, open } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const location = useLocation();
 
   useEffect(() => {
     if (!transparentOnTop) return;
@@ -24,6 +50,28 @@ export function Header({ transparentOnTop = false }: { transparentOnTop?: boolea
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [transparentOnTop]);
+
+  // Close menus on route change
+  useEffect(() => {
+    setOpenMenu(null);
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  const enterMenu = (label: string) => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setOpenMenu(label);
+  };
+  const leaveMenu = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setOpenMenu(null), 120);
+  };
+
+  const isActiveTop = (item: NavGroup): boolean => {
+    const p = location.pathname;
+    if (item.to && p.startsWith(item.to)) return true;
+    if (item.children?.some((c) => p.startsWith(c.to))) return true;
+    return false;
+  };
 
   return (
     <>
@@ -60,20 +108,86 @@ export function Header({ transparentOnTop = false }: { transparentOnTop?: boolea
             </Link>
           </div>
           <nav className="hidden lg:flex items-center justify-center gap-10">
-            {NAV.map((n) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                className="text-ink hover:text-champagne transition-colors"
-                style={{ fontSize: 13, letterSpacing: "0.05em" }}
-                activeProps={{ style: { color: "var(--champagne)" } }}
-              >
-                {n.label}
-              </Link>
-            ))}
+            {NAV.map((item) => {
+              const active = isActiveTop(item);
+              const hasChildren = !!item.children?.length;
+              if (!hasChildren && item.to) {
+                return (
+                  <Link
+                    key={item.label}
+                    to={item.to}
+                    className={cn(
+                      "text-ink hover:text-champagne transition-colors",
+                      active && "text-champagne",
+                    )}
+                    style={{ fontSize: 13, letterSpacing: "0.05em" }}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              }
+              const isOpen = openMenu === item.label;
+              return (
+                <div
+                  key={item.label}
+                  className="relative"
+                  onMouseEnter={() => enterMenu(item.label)}
+                  onMouseLeave={leaveMenu}
+                >
+                  <button
+                    className={cn(
+                      "flex items-center gap-1.5 text-ink hover:text-champagne transition-colors",
+                      active && "text-champagne",
+                    )}
+                    style={{ fontSize: 13, letterSpacing: "0.05em" }}
+                    onClick={() => setOpenMenu(isOpen ? null : item.label)}
+                    aria-expanded={isOpen}
+                    aria-haspopup="true"
+                  >
+                    {item.label}
+                    <ChevronDown
+                      size={12}
+                      strokeWidth={1.5}
+                      className={cn("transition-transform duration-300", isOpen && "rotate-180")}
+                    />
+                  </button>
+                  <div
+                    className={cn(
+                      "absolute left-1/2 -translate-x-1/2 top-full pt-4 transition-all duration-300",
+                      isOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-1",
+                    )}
+                  >
+                    <div className="min-w-[260px] bg-bone border border-ash shadow-elevated py-3">
+                      {item.children!.map((c) => (
+                        <Link
+                          key={c.label + c.to}
+                          to={c.to}
+                          className="flex items-baseline justify-between gap-6 px-5 py-2.5 hover:bg-ivory transition-colors group"
+                        >
+                          <span
+                            className="text-ink group-hover:text-champagne transition-colors"
+                            style={{ fontSize: 13 }}
+                          >
+                            {c.label}
+                          </span>
+                          {c.sub && (
+                            <span
+                              className="text-smoke uppercase"
+                              style={{ fontSize: 10, letterSpacing: "0.16em" }}
+                            >
+                              {c.sub}
+                            </span>
+                          )}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </nav>
           <div className="flex items-center justify-end gap-5 text-ink">
-            <button aria-label="Search" className="hover:text-champagne transition-colors">
+            <button aria-label="Search" className="hidden sm:block hover:text-champagne transition-colors">
               <Search size={18} strokeWidth={1.25} />
             </button>
             <Link to="/account/login" aria-label="Account" className="hover:text-champagne transition-colors">
@@ -99,27 +213,106 @@ export function Header({ transparentOnTop = false }: { transparentOnTop?: boolea
       </header>
 
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 bg-bone p-8 lg:hidden">
-          <div className="flex items-center justify-between mb-12">
-            <Link to="/" onClick={() => setMobileOpen(false)} className="wordmark" style={{ fontSize: 20 }}>
-              AIRONÉ
-            </Link>
-            <button onClick={() => setMobileOpen(false)} className="text-ink text-2xl leading-none">
-              ×
-            </button>
-          </div>
-          <nav className="flex flex-col gap-6">
-            {NAV.map((n) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                onClick={() => setMobileOpen(false)}
-                className="font-display text-4xl text-ink"
-              >
-                {n.label}
+        <div className="fixed inset-0 z-50 bg-bone lg:hidden overflow-y-auto">
+          <div className="p-6 sm:p-8">
+            <div className="flex items-center justify-between mb-10">
+              <Link to="/" onClick={() => setMobileOpen(false)} className="wordmark" style={{ fontSize: 20 }}>
+                AIRONÉ
               </Link>
-            ))}
-          </nav>
+              <button
+                onClick={() => setMobileOpen(false)}
+                className="text-ink text-3xl leading-none"
+                aria-label="Close menu"
+              >
+                ×
+              </button>
+            </div>
+
+            <nav className="flex flex-col gap-10">
+              {NAV.map((item) => {
+                const active = isActiveTop(item);
+                if (!item.children?.length && item.to) {
+                  return (
+                    <Link
+                      key={item.label}
+                      to={item.to}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        "font-display leading-none",
+                        active ? "text-champagne" : "text-ink",
+                      )}
+                      style={{ fontSize: 36 }}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                }
+                return (
+                  <div key={item.label}>
+                    <p
+                      className={cn(
+                        "uppercase mb-4",
+                        active ? "text-champagne" : "text-smoke",
+                      )}
+                      style={{ fontSize: 11, letterSpacing: "0.22em" }}
+                    >
+                      {item.label}
+                    </p>
+                    <ul className="space-y-3 pl-1">
+                      {item.children!.map((c) => (
+                        <li key={c.label + c.to}>
+                          <Link
+                            to={c.to}
+                            onClick={() => setMobileOpen(false)}
+                            className="font-display text-ink leading-tight block"
+                            style={{ fontSize: 26 }}
+                          >
+                            {c.label}
+                          </Link>
+                          {c.sub && (
+                            <span
+                              className="text-smoke uppercase block mt-1"
+                              style={{ fontSize: 10, letterSpacing: "0.18em" }}
+                            >
+                              {c.sub}
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </nav>
+
+            <div className="mt-14 pt-8 border-t border-ash flex items-center gap-8 text-ink">
+              <Link
+                to="/account/login"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-2"
+                style={{ fontSize: 13, letterSpacing: "0.05em" }}
+              >
+                <User size={16} strokeWidth={1.25} /> Account
+              </Link>
+              <button
+                onClick={() => {
+                  setMobileOpen(false);
+                  open();
+                }}
+                className="flex items-center gap-2"
+                style={{ fontSize: 13, letterSpacing: "0.05em" }}
+              >
+                <ShoppingBag size={16} strokeWidth={1.25} /> Cart {count > 0 && `(${count})`}
+              </button>
+              <button
+                className="flex items-center gap-2"
+                style={{ fontSize: 13, letterSpacing: "0.05em" }}
+                aria-label="Search"
+              >
+                <Search size={16} strokeWidth={1.25} /> Search
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </>

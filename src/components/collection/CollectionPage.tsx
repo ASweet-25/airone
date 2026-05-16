@@ -1,6 +1,7 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { EditorialHeader } from "@/components/layout/EditorialHeader";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ProductCard } from "@/components/product/ProductCard";
 import type { Product } from "@/lib/mock-data";
 import { useMemo, useState } from "react";
@@ -12,11 +13,13 @@ export function CollectionPage({
   title,
   description,
   products,
+  breadcrumbLabel,
 }: {
   eyebrow: string;
   title: string;
   description: string;
   products: Product[];
+  breadcrumbLabel?: string;
 }) {
   const [activeFamilies, setActiveFamilies] = useState<Set<string>>(new Set());
   const [sort, setSort] = useState("new");
@@ -43,6 +46,7 @@ export function CollectionPage({
   return (
     <div className="bg-bone min-h-screen">
       <Header />
+      <Breadcrumbs items={[{ label: breadcrumbLabel ?? title.replace(/\.$/, "") }]} />
       <EditorialHeader eyebrow={eyebrow} title={title} description={description} />
 
       <section className="py-16 lg:py-24">

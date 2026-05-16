@@ -103,7 +103,7 @@ function HomePage() {
             <p className="mt-10 text-smoke max-w-[400px]" style={{ fontSize: 16, lineHeight: 1.7 }}>
               Hand-engineered scent diffusion systems for personal, residential, and commercial spaces.
             </p>
-            <div className="mt-12 flex flex-wrap items-center gap-8">
+            <div className="mt-12 flex flex-col items-start gap-5">
               <Link
                 to="/collections/diffusers"
                 className="group relative inline-flex items-center gap-3 px-8 py-4 bg-noir text-bone overflow-hidden transition-all duration-500 hover:shadow-gold-glow"
@@ -115,10 +115,10 @@ function HomePage() {
               </Link>
               <Link
                 to="/scent-quiz"
-                className="link-champagne text-ink"
-                style={{ fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase" }}
+                className="link-champagne text-smoke hover:text-ink"
+                style={{ fontSize: 12, letterSpacing: "0.05em" }}
               >
-                Find your system
+                Not sure which? Take the 90-second quiz →
               </Link>
             </div>
           </motion.div>

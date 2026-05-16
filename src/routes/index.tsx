@@ -304,29 +304,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 8. Quiz teaser */}
-      <section className="relative bg-noir py-32 lg:py-48 overflow-hidden">
-        <div className="absolute inset-0 opacity-40 pointer-events-none" style={{ background: "radial-gradient(ellipse 60% 50% at 50% 50%, rgba(184,147,90,0.35), transparent 70%)" }} />
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-px" style={{ background: "linear-gradient(90deg, transparent, var(--champagne), transparent)" }} />
-        <motion.div {...fadeUp} className="relative text-center px-6">
-          <p className="mb-8 uppercase" style={{ fontSize: 11, letterSpacing: "0.22em", color: "var(--champagne-light)" }}>◆ Find Your System ◆</p>
-          <h2 className="font-display text-bone leading-[1.05] max-w-[900px] mx-auto" style={{ fontSize: "clamp(40px, 6vw, 72px)" }}>
-            What does your space <em className="italic shimmer-gold">want to feel like?</em>
-          </h2>
-          <p className="mt-10 text-bone/70 max-w-[460px] mx-auto" style={{ fontSize: 15, lineHeight: 1.7 }}>
-            Five questions, calibrated by our perfumers, to match you with the right diffuser and scent.
-          </p>
-          <Link
-            to="/scent-quiz"
-            className="group mt-14 inline-flex items-center gap-3 px-10 py-4 border border-champagne/60 text-champagne-light hover:bg-gold hover:text-ink hover:border-transparent transition-all duration-500"
-            style={{ fontSize: 12, letterSpacing: "0.22em", textTransform: "uppercase" }}
-          >
-            Take the quiz · 90 seconds
-            <span className="transition-transform duration-500 group-hover:translate-x-1">→</span>
-          </Link>
-        </motion.div>
-      </section>
-
       {/* 9. Testimonials */}
       <section className="py-24 lg:py-40 bg-ivory">
         <div className="mx-auto max-w-[1280px] px-6 lg:px-10">

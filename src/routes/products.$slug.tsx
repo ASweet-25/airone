@@ -311,6 +311,52 @@ function ProductPage() {
         </div>
       </section>
 
+      {(prev || next) && (
+        <section className="border-t border-ash bg-bone">
+          <div className="mx-auto max-w-[1280px] px-6 lg:px-10 py-6 grid grid-cols-3 items-center gap-4">
+            <div className="text-left">
+              {prev ? (
+                <Link
+                  to="/products/$slug"
+                  params={{ slug: prev.slug }}
+                  className="group inline-flex items-center gap-3 text-ink hover:text-champagne transition-colors"
+                >
+                  <span className="transition-transform duration-300 group-hover:-translate-x-1">←</span>
+                  <span className="flex flex-col">
+                    <span className="uppercase text-smoke" style={{ fontSize: 10, letterSpacing: "0.2em" }}>Previous</span>
+                    <span style={{ fontSize: 13 }}>{prev.name}</span>
+                  </span>
+                </Link>
+              ) : null}
+            </div>
+            <div className="text-center">
+              <Link
+                to={cat.to}
+                className="link-champagne text-ink uppercase"
+                style={{ fontSize: 11, letterSpacing: "0.2em" }}
+              >
+                All {cat.label}
+              </Link>
+            </div>
+            <div className="text-right">
+              {next ? (
+                <Link
+                  to="/products/$slug"
+                  params={{ slug: next.slug }}
+                  className="group inline-flex items-center gap-3 text-ink hover:text-champagne transition-colors"
+                >
+                  <span className="flex flex-col text-right">
+                    <span className="uppercase text-smoke" style={{ fontSize: 10, letterSpacing: "0.2em" }}>Next</span>
+                    <span style={{ fontSize: 13 }}>{next.name}</span>
+                  </span>
+                  <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                </Link>
+              ) : null}
+            </div>
+          </div>
+        </section>
+      )}
+
       <Footer />
     </div>
   );

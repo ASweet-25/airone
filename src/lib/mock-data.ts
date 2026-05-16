@@ -178,7 +178,7 @@ export const products: Product[] = [
   },
   {
     slug: "j326",
-    name: "Desktop Diffuser",
+    name: "Desktop / Small Commercial Diffuser",
     category: "diffusers",
     type: "J326 · Residential",
     family: ["Woody"],
@@ -194,7 +194,7 @@ export const products: Product[] = [
   },
   {
     slug: "j316",
-    name: "Lobby Aroma Tower",
+    name: "Lobby Aroma Tower Diffuser",
     category: "diffusers",
     type: "J316 · Residential / Commercial",
     family: ["Woody"],

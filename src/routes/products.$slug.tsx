@@ -65,9 +65,22 @@ function ProductPage() {
   const finalPrice = subscribe ? size.price * 0.85 : size.price;
   const pairs = products.filter((p) => p.slug !== product.slug).slice(0, 3);
 
+  const cat = CATEGORY_META[product.category];
+  const siblings = products.filter((p) => p.category === product.category);
+  const idx = siblings.findIndex((p) => p.slug === product.slug);
+  const prev = idx > 0 ? siblings[idx - 1] : null;
+  const next = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : null;
+
   return (
     <div className="bg-bone min-h-screen">
       <Header />
+
+      <Breadcrumbs
+        items={[
+          { label: cat.label, to: cat.to },
+          { label: product.name },
+        ]}
+      />
 
       <section className="py-12 lg:py-20">
         <div className="mx-auto max-w-[1280px] px-6 lg:px-10 grid lg:grid-cols-[60%_40%] gap-12 lg:gap-20">

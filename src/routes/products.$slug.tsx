@@ -3,10 +3,18 @@ import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ProductCard } from "@/components/product/ProductCard";
-import { getProduct, products, type Product } from "@/lib/mock-data";
+import { getProduct, products, type Product, type ProductCategory } from "@/lib/mock-data";
 import { useCart } from "@/lib/cart-context";
 import inspirationImg from "@/assets/inspiration.jpg";
+
+const CATEGORY_META: Record<ProductCategory, { label: string; to: string }> = {
+  diffusers: { label: "Diffusers", to: "/collections/diffusers" },
+  scents: { label: "Scents", to: "/collections/scents" },
+  "home-body": { label: "Home & Body", to: "/collections/home-body" },
+  "gift-sets": { label: "Gift Sets", to: "/collections/gift-sets" },
+};
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }): Product => {

@@ -4,12 +4,12 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ProductCard } from "@/components/product/ProductCard";
 import { products } from "@/lib/mock-data";
-import diffJd116 from "@/assets/diffuser-jd116.png";
-import diffJ326 from "@/assets/diffuser-j326.png";
-import diffJ316 from "@/assets/diffuser-j316.png";
-import diffJh333l from "@/assets/diffuser-jh333l.png";
-import diffSj300f from "@/assets/diffuser-sj300f.png";
-import diffSj5000 from "@/assets/diffuser-sj5000.png";
+import diffJd116 from "@/assets/diffuser-jd116.jpg";
+import diffJ326 from "@/assets/diffuser-j326.jpg";
+import diffJ316 from "@/assets/diffuser-j316.jpg";
+import diffJh333l from "@/assets/diffuser-jh333l.jpg";
+import diffSj300f from "@/assets/diffuser-sj300f.jpg";
+import diffSj5000 from "@/assets/diffuser-sj5000.jpg";
 
 export const Route = createFileRoute("/")({
   component: HomePage,

@@ -30,8 +30,8 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
                 <span className="text-champagne">{item.label}</span>
               ) : (
                 <Link
-                  to={item.to}
-                  params={item.params as never}
+                  to={item.to as never}
+                  params={(item.params ?? {}) as never}
                   className="text-smoke hover:text-ink transition-colors"
                 >
                   {item.label}

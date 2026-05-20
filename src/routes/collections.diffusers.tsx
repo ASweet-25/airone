@@ -5,16 +5,17 @@ import { getProductsByCategory } from "@/lib/mock-data";
 export const Route = createFileRoute("/collections/diffusers")({
   head: () => ({
     meta: [
-      { title: "Diffusers — AIRONÉ" },
-      { name: "description", content: "Reed and ceramic diffusers for rooms that hold conversation." },
+      { title: "The System — AIRONÉ Diffusers" },
+      { name: "description", content: "The hardware behind the atmosphere. Diffusion systems for personal, residential, and commercial spaces." },
     ],
   }),
   component: () => (
     <CollectionPage
-      eyebrow="Diffusers"
-      title="Slow-release scent."
-      description="Reed and ceramic diffusers, hand-blended at our studio. Built to fill a room and fade gracefully."
+      eyebrow="The System"
+      title="The hardware."
+      description="Six diffusion systems engineered to carry AIRONÉ scent — from personal spaces to industrial venues."
       products={getProductsByCategory("diffusers")}
+      breadcrumbLabel="The System / Diffusers"
     />
   ),
 });

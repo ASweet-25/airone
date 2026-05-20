@@ -21,9 +21,10 @@ import { Route as CollectionsIndexRouteImport } from './routes/collections.index
 import { Route as AccountIndexRouteImport } from './routes/account.index'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
-import { Route as CollectionsScentsRouteImport } from './routes/collections.scents'
-import { Route as CollectionsHomeBodyRouteImport } from './routes/collections.home-body'
+import { Route as CollectionsTracksRouteImport } from './routes/collections.tracks'
 import { Route as CollectionsGiftSetsRouteImport } from './routes/collections.gift-sets'
+import { Route as CollectionsGenresRouteImport } from './routes/collections.genres'
+import { Route as CollectionsFeaturesRouteImport } from './routes/collections.features'
 import { Route as CollectionsDiffusersRouteImport } from './routes/collections.diffusers'
 import { Route as AccountLoginRouteImport } from './routes/account.login'
 
@@ -87,19 +88,24 @@ const JournalSlugRoute = JournalSlugRouteImport.update({
   path: '/journal/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CollectionsScentsRoute = CollectionsScentsRouteImport.update({
-  id: '/collections/scents',
-  path: '/collections/scents',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CollectionsHomeBodyRoute = CollectionsHomeBodyRouteImport.update({
-  id: '/collections/home-body',
-  path: '/collections/home-body',
+const CollectionsTracksRoute = CollectionsTracksRouteImport.update({
+  id: '/collections/tracks',
+  path: '/collections/tracks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CollectionsGiftSetsRoute = CollectionsGiftSetsRouteImport.update({
   id: '/collections/gift-sets',
   path: '/collections/gift-sets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectionsGenresRoute = CollectionsGenresRouteImport.update({
+  id: '/collections/genres',
+  path: '/collections/genres',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollectionsFeaturesRoute = CollectionsFeaturesRouteImport.update({
+  id: '/collections/features',
+  path: '/collections/features',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CollectionsDiffusersRoute = CollectionsDiffusersRouteImport.update({
@@ -123,9 +129,10 @@ export interface FileRoutesByFullPath {
   '/trade': typeof TradeRoute
   '/account/login': typeof AccountLoginRoute
   '/collections/diffusers': typeof CollectionsDiffusersRoute
+  '/collections/features': typeof CollectionsFeaturesRoute
+  '/collections/genres': typeof CollectionsGenresRoute
   '/collections/gift-sets': typeof CollectionsGiftSetsRoute
-  '/collections/home-body': typeof CollectionsHomeBodyRoute
-  '/collections/scents': typeof CollectionsScentsRoute
+  '/collections/tracks': typeof CollectionsTracksRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/account/': typeof AccountIndexRoute
@@ -142,9 +149,10 @@ export interface FileRoutesByTo {
   '/trade': typeof TradeRoute
   '/account/login': typeof AccountLoginRoute
   '/collections/diffusers': typeof CollectionsDiffusersRoute
+  '/collections/features': typeof CollectionsFeaturesRoute
+  '/collections/genres': typeof CollectionsGenresRoute
   '/collections/gift-sets': typeof CollectionsGiftSetsRoute
-  '/collections/home-body': typeof CollectionsHomeBodyRoute
-  '/collections/scents': typeof CollectionsScentsRoute
+  '/collections/tracks': typeof CollectionsTracksRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/account': typeof AccountIndexRoute
@@ -162,9 +170,10 @@ export interface FileRoutesById {
   '/trade': typeof TradeRoute
   '/account/login': typeof AccountLoginRoute
   '/collections/diffusers': typeof CollectionsDiffusersRoute
+  '/collections/features': typeof CollectionsFeaturesRoute
+  '/collections/genres': typeof CollectionsGenresRoute
   '/collections/gift-sets': typeof CollectionsGiftSetsRoute
-  '/collections/home-body': typeof CollectionsHomeBodyRoute
-  '/collections/scents': typeof CollectionsScentsRoute
+  '/collections/tracks': typeof CollectionsTracksRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/account/': typeof AccountIndexRoute
@@ -183,9 +192,10 @@ export interface FileRouteTypes {
     | '/trade'
     | '/account/login'
     | '/collections/diffusers'
+    | '/collections/features'
+    | '/collections/genres'
     | '/collections/gift-sets'
-    | '/collections/home-body'
-    | '/collections/scents'
+    | '/collections/tracks'
     | '/journal/$slug'
     | '/products/$slug'
     | '/account/'
@@ -202,9 +212,10 @@ export interface FileRouteTypes {
     | '/trade'
     | '/account/login'
     | '/collections/diffusers'
+    | '/collections/features'
+    | '/collections/genres'
     | '/collections/gift-sets'
-    | '/collections/home-body'
-    | '/collections/scents'
+    | '/collections/tracks'
     | '/journal/$slug'
     | '/products/$slug'
     | '/account'
@@ -221,9 +232,10 @@ export interface FileRouteTypes {
     | '/trade'
     | '/account/login'
     | '/collections/diffusers'
+    | '/collections/features'
+    | '/collections/genres'
     | '/collections/gift-sets'
-    | '/collections/home-body'
-    | '/collections/scents'
+    | '/collections/tracks'
     | '/journal/$slug'
     | '/products/$slug'
     | '/account/'
@@ -241,9 +253,10 @@ export interface RootRouteChildren {
   TradeRoute: typeof TradeRoute
   AccountLoginRoute: typeof AccountLoginRoute
   CollectionsDiffusersRoute: typeof CollectionsDiffusersRoute
+  CollectionsFeaturesRoute: typeof CollectionsFeaturesRoute
+  CollectionsGenresRoute: typeof CollectionsGenresRoute
   CollectionsGiftSetsRoute: typeof CollectionsGiftSetsRoute
-  CollectionsHomeBodyRoute: typeof CollectionsHomeBodyRoute
-  CollectionsScentsRoute: typeof CollectionsScentsRoute
+  CollectionsTracksRoute: typeof CollectionsTracksRoute
   JournalSlugRoute: typeof JournalSlugRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   AccountIndexRoute: typeof AccountIndexRoute
@@ -337,18 +350,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JournalSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/collections/scents': {
-      id: '/collections/scents'
-      path: '/collections/scents'
-      fullPath: '/collections/scents'
-      preLoaderRoute: typeof CollectionsScentsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/collections/home-body': {
-      id: '/collections/home-body'
-      path: '/collections/home-body'
-      fullPath: '/collections/home-body'
-      preLoaderRoute: typeof CollectionsHomeBodyRouteImport
+    '/collections/tracks': {
+      id: '/collections/tracks'
+      path: '/collections/tracks'
+      fullPath: '/collections/tracks'
+      preLoaderRoute: typeof CollectionsTracksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/collections/gift-sets': {
@@ -356,6 +362,20 @@ declare module '@tanstack/react-router' {
       path: '/collections/gift-sets'
       fullPath: '/collections/gift-sets'
       preLoaderRoute: typeof CollectionsGiftSetsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collections/genres': {
+      id: '/collections/genres'
+      path: '/collections/genres'
+      fullPath: '/collections/genres'
+      preLoaderRoute: typeof CollectionsGenresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collections/features': {
+      id: '/collections/features'
+      path: '/collections/features'
+      fullPath: '/collections/features'
+      preLoaderRoute: typeof CollectionsFeaturesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/collections/diffusers': {
@@ -385,9 +405,10 @@ const rootRouteChildren: RootRouteChildren = {
   TradeRoute: TradeRoute,
   AccountLoginRoute: AccountLoginRoute,
   CollectionsDiffusersRoute: CollectionsDiffusersRoute,
+  CollectionsFeaturesRoute: CollectionsFeaturesRoute,
+  CollectionsGenresRoute: CollectionsGenresRoute,
   CollectionsGiftSetsRoute: CollectionsGiftSetsRoute,
-  CollectionsHomeBodyRoute: CollectionsHomeBodyRoute,
-  CollectionsScentsRoute: CollectionsScentsRoute,
+  CollectionsTracksRoute: CollectionsTracksRoute,
   JournalSlugRoute: JournalSlugRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   AccountIndexRoute: AccountIndexRoute,
@@ -397,12 +418,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

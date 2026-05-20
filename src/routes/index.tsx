@@ -3,15 +3,15 @@ import { motion } from "framer-motion";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ProductCard } from "@/components/product/ProductCard";
-import { products } from "@/lib/mock-data";
-import diffJd116 from "@/assets/diffuser-jd116.jpg";
-import diffJ326 from "@/assets/diffuser-j326.jpg";
-import diffJ316 from "@/assets/diffuser-j316.jpg";
-import diffJh333l from "@/assets/diffuser-jh333l.jpg";
-import diffSj300f from "@/assets/diffuser-sj300f.jpg";
-import diffSj5000 from "@/assets/diffuser-sj5000.jpg";
+import { products, getProductsByCategory } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "AIRONÉ — Music for the air." },
+      { name: "description", content: "Music, atmosphere, luxury scenting. Artistic fragrance compositions for the rooms that matter." },
+    ],
+  }),
   component: HomePage,
 });
 
@@ -22,159 +22,155 @@ const fadeUp = {
   transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
 };
 
-const diffuserProducts = products.filter((p) => p.category === "diffusers");
-
 function HomePage() {
-  const featured = diffuserProducts.slice(0, 4);
-  const hero = diffuserProducts.find((p) => p.slug === "j326") ?? diffuserProducts[0];
+  const tracks = getProductsByCategory("tracks");
+  const genres = getProductsByCategory("genres");
+  const features = getProductsByCategory("features");
+  const system = getProductsByCategory("diffusers");
 
-  const spaceTiles = [
-    {
-      eyebrow: "01 / Personal",
-      title: "Bedrooms & studies",
-      copy: "Compact, waterless diffusion for spaces up to 800 sq ft.",
-      img: diffJd116,
-      to: "/products/$slug" as const,
-      slug: "j-d116",
-    },
-    {
-      eyebrow: "02 / Residential",
-      title: "Living rooms & lobbies",
-      copy: "Sculptural floor and desktop units for the whole home.",
-      img: diffJ316,
-      to: "/products/$slug" as const,
-      slug: "j316",
-    },
-    {
-      eyebrow: "03 / Commercial",
-      title: "Hotels & retail",
-      copy: "HVAC-grade systems engineered for 8,000+ sq ft.",
-      img: diffSj5000,
-      to: "/products/$slug" as const,
-      slug: "sj5000",
-    },
-  ];
-
-  const steps = [
-    { n: "I", title: "Choose your space", copy: "Personal, residential, or commercial — every room has a system." },
-    { n: "II", title: "Select a scent", copy: "Sixteen signature compositions, hand-blended at our studio." },
-    { n: "III", title: "Set & forget", copy: "Schedule diffusion by hour, by zone, by mood." },
-  ];
-
-  const lineup = [
-    { img: diffJd116, label: "J-D116", sub: "Personal" },
-    { img: diffJ326, label: "J326", sub: "Desktop" },
-    { img: diffJ316, label: "J316", sub: "Tower" },
-    { img: diffJh333l, label: "J-H333L", sub: "HVAC" },
-    { img: diffSj300f, label: "SJ300F", sub: "Industrial" },
-    { img: diffSj5000, label: "SJ5000", sub: "Flagship" },
-  ];
+  const heroTrack = tracks[0];
 
   return (
     <div className="bg-bone min-h-screen">
       <Header transparentOnTop />
 
-      {/* 1. Hero */}
-      <section className="relative grid lg:grid-cols-2 min-h-[calc(100vh-120px)] overflow-hidden">
-        <div className="relative order-2 lg:order-1 flex items-center justify-center p-12 lg:p-20" style={{ background: "var(--gradient-bone)" }}>
-          <div className="absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full opacity-40 blur-3xl pointer-events-none" style={{ background: "radial-gradient(circle, var(--champagne-light), transparent 70%)" }} />
-          <div className="absolute inset-x-12 bottom-16 h-6 rounded-full opacity-30 blur-2xl" style={{ background: "var(--gradient-gold)" }} />
-          <motion.img
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-            src={hero.image}
-            alt={hero.name}
-            className="relative w-full max-w-[480px] h-auto object-contain float-slow"
-          />
+      {/* 1. HERO — music for the air */}
+      <section className="relative bg-noir text-bone overflow-hidden min-h-[calc(100vh-120px)] flex items-center">
+        <div className="absolute inset-0 opacity-30 pointer-events-none">
+          <div className="absolute -top-1/3 -left-1/4 w-[800px] h-[800px] rounded-full blur-3xl" style={{ background: "radial-gradient(circle, var(--champagne-deep), transparent 70%)" }} />
+          <div className="absolute -bottom-1/3 -right-1/4 w-[700px] h-[700px] rounded-full blur-3xl" style={{ background: "radial-gradient(circle, var(--ember), transparent 70%)" }} />
         </div>
-        <div className="relative flex items-center px-6 lg:px-20 py-24 order-1 lg:order-2 bg-ivory">
-          <motion.div {...fadeUp} className="max-w-[520px] relative">
-            <p className="eyebrow mb-10 flex items-center gap-3">
-              <span className="inline-block w-8 h-px bg-gold" />
-              The AIRONÉ Collection
+        <div className="hairline-gold absolute top-0 left-0 right-0" />
+        <div className="hairline-gold absolute bottom-0 left-0 right-0" />
+
+        <div className="relative mx-auto max-w-[1280px] w-full px-6 lg:px-10 py-32 grid lg:grid-cols-[1.2fr_0.8fr] gap-16 items-center">
+          <motion.div {...fadeUp}>
+            <p className="eyebrow mb-10 flex items-center gap-3" style={{ color: "var(--champagne-light)" }}>
+              <span className="inline-block w-8 h-px bg-champagne" />
+              An AIRONÉ Release · MMXXVI
             </p>
-            <h1
-              className="font-display text-ink leading-[0.92]"
-              style={{ fontSize: "clamp(56px, 9vw, 112px)" }}
-            >
-              The art of <em className="italic font-normal shimmer-gold">subtle</em> luxury.
+            <h1 className="font-display leading-[0.92]" style={{ fontSize: "clamp(64px, 11vw, 168px)" }}>
+              Music<br />
+              <em className="italic font-normal shimmer-gold">for the air.</em>
             </h1>
-            <p className="mt-10 text-smoke max-w-[400px]" style={{ fontSize: 16, lineHeight: 1.7 }}>
-              Hand-engineered scent diffusion systems for personal, residential, and commercial spaces.
+            <p className="mt-12 text-bone/70 max-w-[480px]" style={{ fontSize: 17, lineHeight: 1.7 }}>
+              Artistic fragrance composed at the intersection of music, atmosphere, and luxury interior scenting. Three lines. One house.
             </p>
-            <div className="mt-12 flex flex-col items-start gap-5">
+            <div className="mt-14 flex flex-col sm:flex-row items-start sm:items-center gap-8">
               <Link
-                to="/collections/diffusers"
-                className="group relative inline-flex items-center gap-3 px-8 py-4 bg-noir text-bone overflow-hidden transition-all duration-500 hover:shadow-gold-glow"
-                style={{ fontSize: 12, letterSpacing: "0.22em", textTransform: "uppercase" }}
+                to="/collections/tracks"
+                className="group relative inline-flex items-center gap-3 px-9 py-4 bg-bone text-ink overflow-hidden transition-all duration-500 hover:bg-champagne-light"
+                style={{ fontSize: 12, letterSpacing: "0.24em", textTransform: "uppercase" }}
               >
-                <span className="relative z-10">Shop diffusers</span>
+                <span className="relative z-10">Hear the Collection</span>
                 <span className="relative z-10 transition-transform duration-500 group-hover:translate-x-1">→</span>
-                <span className="absolute inset-0 bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </Link>
               <Link
-                to="/scent-quiz"
-                className="link-champagne text-smoke hover:text-ink"
-                style={{ fontSize: 12, letterSpacing: "0.05em" }}
+                to="/collections/genres"
+                className="link-champagne text-bone/80 hover:text-champagne-light"
+                style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase" }}
               >
-                Not sure which? Take the 90-second quiz →
+                Browse the Genres
               </Link>
             </div>
           </motion.div>
+
+          {heroTrack && (
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+              className="relative hidden lg:flex items-center justify-center"
+            >
+              <div className="absolute inset-0 rounded-full blur-3xl opacity-40" style={{ background: "radial-gradient(circle, var(--champagne), transparent 65%)" }} />
+              <div className="relative aspect-square w-full max-w-[460px] flex items-center justify-center p-12 bg-bone/[0.03] border border-champagne/20 backdrop-blur-sm float-slow">
+                <img
+                  src={heroTrack.image}
+                  alt={heroTrack.name}
+                  className="relative w-full h-full object-contain"
+                />
+                <div className="absolute top-6 left-6 right-6 flex items-center justify-between uppercase" style={{ fontSize: 10, letterSpacing: "0.22em" }}>
+                  <span className="text-champagne-light">Now Playing</span>
+                  <span className="text-bone/60">{heroTrack.name}</span>
+                </div>
+                <div className="absolute bottom-6 left-6 right-6 text-bone/60 italic font-display" style={{ fontSize: 13 }}>
+                  {heroTrack.mood}
+                </div>
+              </div>
+            </motion.div>
+          )}
         </div>
       </section>
 
-      {/* 2. Values strip */}
-      <section className="relative bg-noir overflow-hidden">
-        <div className="hairline-gold absolute top-0 left-0 right-0" />
-        <div className="hairline-gold absolute bottom-0 left-0 right-0" />
-        <div className="mx-auto max-w-[1280px] px-6 py-6 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-0 text-center uppercase" style={{ fontSize: 11, letterSpacing: "0.22em" }}>
-          <span className="text-bone/85">Cold-air diffusion</span>
-          <span className="hidden sm:inline mx-8 text-champagne-light">◆</span>
-          <span className="text-bone/85">Whisper silent</span>
-          <span className="hidden sm:inline mx-8 text-champagne-light">◆</span>
-          <span className="text-bone/85">Crafted in small batches</span>
-        </div>
-      </section>
-
-      {/* 3. By Space */}
+      {/* 2. Three lines */}
       <section className="py-24 lg:py-40">
         <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
-          <motion.div {...fadeUp} className="text-center mb-20">
-            <p className="eyebrow mb-5">Shop by space</p>
-            <h2 className="font-display text-ink leading-[1.05]" style={{ fontSize: "clamp(36px, 5vw, 64px)" }}>
-              A system for every room.
+          <motion.div {...fadeUp} className="mb-16 max-w-[640px]">
+            <p className="eyebrow mb-5">Three lines · One house</p>
+            <h2 className="font-display text-ink leading-[1.02]" style={{ fontSize: "clamp(40px, 5.5vw, 72px)" }}>
+              Composed by mood,<br /><em className="italic">released as music.</em>
             </h2>
           </motion.div>
-          <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
-            {spaceTiles.map((t, i) => (
-              <motion.div key={t.title} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.08 }}>
+
+          <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
+            {[
+              {
+                eyebrow: "Boutique · Signature",
+                title: "Collection",
+                kicker: "Tracks",
+                copy: "Artistic scent compositions inspired by music, emotion, and atmosphere.",
+                to: "/collections/tracks",
+                dark: true,
+              },
+              {
+                eyebrow: "Everyday Luxury",
+                title: "Essentials",
+                kicker: "Genres",
+                copy: "Everyday atmospheres designed to shape the feeling of a space.",
+                to: "/collections/genres",
+                dark: false,
+              },
+              {
+                eyebrow: "Curated · Collaborative",
+                title: "Features",
+                kicker: "Releases",
+                copy: "Curated fragrance releases and collaborative scent experiences.",
+                to: "/collections/features",
+                dark: false,
+              },
+            ].map((card, i) => (
+              <motion.div key={card.title} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.08 }}>
                 <Link
-                  to={t.to}
-                  params={{ slug: t.slug }}
-                  className="group block bg-ivory relative overflow-hidden transition-all duration-500 hover:shadow-elevated"
+                  to={card.to}
+                  className={`group block aspect-[3/4] p-10 border transition-all duration-500 hover:shadow-elevated relative overflow-hidden ${
+                    card.dark
+                      ? "bg-noir text-bone border-champagne/20 hover:border-champagne"
+                      : "bg-ivory text-ink border-ash hover:border-ink"
+                  }`}
                 >
-                  <div className="aspect-[4/5] relative flex items-center justify-center p-12" style={{ background: "radial-gradient(ellipse at 50% 70%, var(--ivory) 0%, var(--bone) 100%)" }}>
-                    <div className="absolute inset-x-12 bottom-12 h-3 rounded-full opacity-25 blur-xl" style={{ background: "var(--gradient-gold)" }} />
-                    <img
-                      src={t.img}
-                      alt={t.title}
-                      loading="lazy"
-                      className="relative max-h-[70%] w-auto object-contain transition-transform duration-[700ms] ease-out group-hover:scale-[1.04]"
-                    />
-                    <p className="absolute top-6 left-6 eyebrow">{t.eyebrow}</p>
-                  </div>
-                  <div className="p-8 border-t border-ash">
-                    <h3 className="font-display text-ink leading-tight" style={{ fontSize: 28 }}>
-                      {t.title}
-                    </h3>
-                    <p className="mt-3 text-smoke" style={{ fontSize: 14, lineHeight: 1.6 }}>
-                      {t.copy}
-                    </p>
-                    <span className="mt-6 inline-flex items-center gap-2 text-ink group-hover:text-champagne transition-colors" style={{ fontSize: 12, letterSpacing: "0.18em", textTransform: "uppercase" }}>
-                      Explore <span className="transition-transform duration-500 group-hover:translate-x-1">→</span>
-                    </span>
+                  {card.dark && (
+                    <div className="absolute -top-20 -right-20 w-[300px] h-[300px] rounded-full blur-3xl opacity-30 pointer-events-none" style={{ background: "radial-gradient(circle, var(--champagne), transparent 70%)" }} />
+                  )}
+                  <div className="relative flex flex-col h-full justify-between">
+                    <div>
+                      <p className="eyebrow" style={card.dark ? { color: "var(--champagne-light)" } : undefined}>
+                        {card.eyebrow}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="uppercase mb-3" style={{ fontSize: 11, letterSpacing: "0.22em", opacity: 0.55 }}>
+                        AIRONÉ {card.title}
+                      </p>
+                      <h3 className="font-display leading-[0.95]" style={{ fontSize: "clamp(48px, 6vw, 84px)" }}>
+                        <em className="italic font-normal">{card.kicker}.</em>
+                      </h3>
+                      <p className="mt-6 max-w-[300px]" style={{ fontSize: 14, lineHeight: 1.65, opacity: 0.7 }}>
+                        {card.copy}
+                      </p>
+                      <span className="mt-8 inline-flex items-center gap-2 uppercase group-hover:gap-3 transition-all" style={{ fontSize: 11, letterSpacing: "0.22em" }}>
+                        Enter <span>→</span>
+                      </span>
+                    </div>
                   </div>
                 </Link>
               </motion.div>
@@ -183,175 +179,202 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 4. Featured diffusers */}
+      {/* 3. TRACKS feature strip */}
+      <section className="relative bg-noir text-bone py-24 lg:py-40 overflow-hidden">
+        <div className="hairline-gold absolute top-0 left-0 right-0" />
+        <div className="absolute inset-0 opacity-40 pointer-events-none" style={{ background: "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(184,147,90,0.25), transparent 70%)" }} />
+        <div className="mx-auto max-w-[1280px] px-6 lg:px-10 relative">
+          <motion.div {...fadeUp} className="flex items-end justify-between mb-16 gap-8 flex-wrap">
+            <div>
+              <p className="eyebrow mb-5" style={{ color: "var(--champagne-light)" }}>AIRONÉ Collection — Tracks</p>
+              <h2 className="font-display leading-[1.02]" style={{ fontSize: "clamp(40px, 5vw, 64px)" }}>
+                <em className="italic">Side A.</em>
+              </h2>
+              <p className="mt-6 text-bone/60 italic font-display max-w-[440px]" style={{ fontSize: 16 }}>
+                Four signature compositions. Four atmospheres. One side of the record.
+              </p>
+            </div>
+            <Link to="/collections/tracks" className="link-champagne text-champagne-light hover:text-bone" style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+              Listen to all Tracks →
+            </Link>
+          </motion.div>
+
+          <div className="border-t border-champagne/20">
+            {tracks.map((t, i) => (
+              <motion.div key={t.slug} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.06 }}>
+                <Link
+                  to="/products/$slug"
+                  params={{ slug: t.slug }}
+                  className="group grid grid-cols-[60px_1fr_auto] sm:grid-cols-[80px_1fr_2fr_auto] items-center gap-6 py-7 border-b border-champagne/20 hover:bg-bone/[0.03] transition-colors px-2"
+                >
+                  <span className="font-display text-champagne-light" style={{ fontSize: 28, letterSpacing: "0.1em" }}>
+                    {t.trackNumber}
+                  </span>
+                  <span className="font-display group-hover:italic transition-all" style={{ fontSize: 28 }}>
+                    {t.name}
+                  </span>
+                  <span className="hidden sm:block text-bone/60 italic font-display" style={{ fontSize: 14 }}>
+                    {t.mood}
+                  </span>
+                  <span className="text-bone/50 uppercase flex items-center gap-3 group-hover:text-champagne-light transition-colors" style={{ fontSize: 11, letterSpacing: "0.18em" }}>
+                    ${t.price}
+                    <span className="transition-transform duration-500 group-hover:translate-x-1">→</span>
+                  </span>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. GENRES grid */}
+      <section className="py-24 lg:py-40 bg-bone">
+        <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
+          <motion.div {...fadeUp} className="mb-16 max-w-[640px]">
+            <p className="eyebrow mb-5">AIRONÉ Essentials — Genres</p>
+            <h2 className="font-display text-ink leading-[1.02]" style={{ fontSize: "clamp(40px, 5vw, 64px)" }}>
+              Six atmospheres,<br />
+              <em className="italic">one for every room.</em>
+            </h2>
+          </motion.div>
+
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-px bg-ash">
+            {genres.map((g, i) => (
+              <motion.div key={g.slug} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.05 }}>
+                <Link
+                  to="/products/$slug"
+                  params={{ slug: g.slug }}
+                  className="group block bg-bone hover:bg-ivory transition-colors p-8 lg:p-12 aspect-[5/4] flex flex-col justify-between"
+                >
+                  <div className="flex items-start justify-between">
+                    <span className="font-display text-ink group-hover:text-champagne transition-colors" style={{ fontSize: "clamp(40px, 5vw, 56px)", letterSpacing: "0.04em" }}>
+                      {g.name}
+                    </span>
+                    <span className="text-smoke uppercase pt-3" style={{ fontSize: 10, letterSpacing: "0.2em" }}>
+                      0{i + 1}
+                    </span>
+                  </div>
+                  <div>
+                    <p className="text-smoke italic font-display max-w-[280px]" style={{ fontSize: 14, lineHeight: 1.5 }}>
+                      {g.mood}
+                    </p>
+                    <div className="mt-6 flex items-center justify-between">
+                      <span className="text-ink uppercase" style={{ fontSize: 11, letterSpacing: "0.18em" }}>
+                        From ${g.price}
+                      </span>
+                      <span className="text-champagne transition-transform duration-500 group-hover:translate-x-1">→</span>
+                    </div>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="mt-12 text-center">
+            <Link to="/collections/genres" className="link-champagne text-ink" style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+              All Genres →
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. FEATURES */}
       <section className="py-24 lg:py-40 bg-ivory">
         <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
           <motion.div {...fadeUp} className="flex items-end justify-between mb-16 gap-8 flex-wrap">
             <div>
-              <p className="eyebrow mb-5">The House</p>
-              <h2 className="font-display text-ink leading-none" style={{ fontSize: "clamp(40px, 5vw, 64px)" }}>
-                Quietly considered.
+              <p className="eyebrow mb-5">AIRONÉ Features</p>
+              <h2 className="font-display text-ink leading-[1.02]" style={{ fontSize: "clamp(40px, 5vw, 64px)" }}>
+                <em className="italic">Featured releases.</em>
               </h2>
+              <p className="mt-6 text-smoke max-w-[440px]" style={{ fontSize: 15, lineHeight: 1.7 }}>
+                Curated fragrance releases and collaborative scent experiences from partner houses and ateliers.
+              </p>
             </div>
-            <Link to="/collections/diffusers" className="link-champagne text-ink" style={{ fontSize: 13 }}>
-              View all diffusers →
+            <Link to="/collections/features" className="link-champagne text-ink" style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+              All Features →
             </Link>
           </motion.div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-            {featured.map((p, i) => (
-              <motion.div key={p.slug} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.08 }}>
+            {features.map((p, i) => (
+              <motion.div key={p.slug} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.08 }} className="relative">
+                <span className="absolute top-3 left-3 z-10 bg-noir text-bone px-3 py-1 uppercase" style={{ fontSize: 9, letterSpacing: "0.22em" }}>
+                  Featured
+                </span>
                 <ProductCard product={p} />
+                {p.collaborator && (
+                  <p className="mt-2 text-smoke uppercase px-5" style={{ fontSize: 10, letterSpacing: "0.18em" }}>
+                    with {p.collaborator}
+                  </p>
+                )}
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5. Editorial split — Featured product */}
-      <section className="py-24 lg:py-40">
-        <div className="mx-auto max-w-[1280px] px-6 lg:px-10 grid md:grid-cols-2 gap-12 lg:gap-24 items-center">
-          <motion.div {...fadeUp} className="relative aspect-square flex items-center justify-center p-12" style={{ background: "var(--gradient-bone)" }}>
-            <div className="absolute inset-x-12 bottom-12 h-4 rounded-full opacity-30 blur-xl" style={{ background: "var(--gradient-gold)" }} />
-            <img src={diffJ316} alt="J316 Lobby Aroma Tower" loading="lazy" className="relative max-h-[80%] w-auto object-contain" />
-          </motion.div>
-          <motion.div {...fadeUp} className="max-w-[480px]">
-            <p className="eyebrow mb-8">Featured · J316</p>
-            <h2 className="font-display text-ink leading-[1.05]" style={{ fontSize: "clamp(36px, 4.5vw, 56px)" }}>
-              Scent as architecture.
+      {/* 6. THE SYSTEM (demoted hardware band) */}
+      <section className="py-24 lg:py-32 bg-bone border-t border-ash">
+        <div className="mx-auto max-w-[1280px] px-6 lg:px-10 grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-20 items-center">
+          <motion.div {...fadeUp}>
+            <p className="eyebrow mb-5">The System</p>
+            <h2 className="font-display text-ink leading-[1.05]" style={{ fontSize: "clamp(32px, 4vw, 48px)" }}>
+              The hardware behind the atmosphere.
             </h2>
-            <p className="mt-8 text-smoke" style={{ fontSize: 16, lineHeight: 1.7 }}>
-              We approach diffusion the way an architect approaches a room — by what is taken away. The J316 Lobby Tower disappears into a space, leaving only the air it has changed.
+            <p className="mt-6 text-smoke" style={{ fontSize: 15, lineHeight: 1.7 }}>
+              Six precision diffusion systems — from personal nebulizers to commercial HVAC-grade towers — engineered to carry every AIRONÉ scent at the right volume.
             </p>
-            <ul className="mt-10 space-y-4 text-ink" style={{ fontSize: 14 }}>
-              {[
-                "Coverage up to 3,000 sq ft",
-                "Cold-air nebulizing technology",
-                "Programmable by hour and zone",
-              ].map((s) => (
-                <li key={s} className="flex items-center gap-4">
-                  <span className="w-6 h-px bg-champagne" />
-                  {s}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-12">
+            <div className="mt-10">
               <Link
-                to="/products/$slug"
-                params={{ slug: "j316" }}
-                className="inline-flex items-center gap-3 px-8 py-4 border border-ink text-ink hover:bg-ink hover:text-bone transition-all duration-500"
+                to="/collections/diffusers"
+                className="inline-flex items-center gap-3 px-7 py-3.5 border border-ink text-ink hover:bg-ink hover:text-bone transition-all duration-500"
                 style={{ fontSize: 12, letterSpacing: "0.22em", textTransform: "uppercase" }}
               >
-                View J316 <span>→</span>
+                Explore the System →
               </Link>
             </div>
           </motion.div>
-        </div>
-      </section>
-
-      {/* 6. The lineup */}
-      <section className="py-24 lg:py-32 bg-ivory border-y border-ash">
-        <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
-          <motion.div {...fadeUp} className="mb-16 text-center">
-            <p className="eyebrow mb-5">The lineup</p>
-            <h2 className="font-display text-ink leading-none" style={{ fontSize: "clamp(32px, 4vw, 48px)" }}>
-              Six instruments. One house.
-            </h2>
-          </motion.div>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 lg:gap-6">
-            {lineup.map((item, i) => (
-              <motion.div
-                key={item.label}
-                {...fadeUp}
-                transition={{ ...fadeUp.transition, delay: i * 0.05 }}
-                className="group flex flex-col items-center text-center"
+          <motion.div {...fadeUp} className="grid grid-cols-3 gap-3">
+            {system.slice(0, 6).map((d) => (
+              <Link
+                key={d.slug}
+                to="/products/$slug"
+                params={{ slug: d.slug }}
+                className="group aspect-square bg-ivory p-4 flex items-center justify-center relative hover:shadow-elevated transition-all"
               >
-                <div className="relative w-full aspect-square flex items-center justify-center p-6 bg-bone border border-ash/60 transition-all duration-500 hover:shadow-elevated">
-                  <div className="absolute inset-x-6 bottom-4 h-2 rounded-full opacity-20 blur-md" style={{ background: "var(--gradient-gold)" }} />
-                  <img
-                    src={item.img}
-                    alt={item.label}
-                    loading="lazy"
-                    className="relative max-h-[80%] w-auto object-contain transition-transform duration-[600ms] ease-out group-hover:scale-[1.06]"
-                  />
-                </div>
-                <p className="mt-4 font-display text-ink" style={{ fontSize: 18 }}>{item.label}</p>
-                <p className="text-smoke uppercase" style={{ fontSize: 10, letterSpacing: "0.18em" }}>{item.sub}</p>
-              </motion.div>
+                <img src={d.image} alt={d.name} loading="lazy" className="max-h-[80%] object-contain transition-transform duration-500 group-hover:scale-105" />
+                <span className="absolute bottom-2 left-3 text-smoke uppercase" style={{ fontSize: 9, letterSpacing: "0.18em" }}>
+                  {d.name}
+                </span>
+              </Link>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 7. How it works */}
-      <section className="py-24 lg:py-40">
-        <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
-          <motion.div {...fadeUp} className="text-center mb-20">
-            <p className="eyebrow mb-5">The ritual</p>
-            <h2 className="font-display text-ink leading-[1.05]" style={{ fontSize: "clamp(36px, 5vw, 56px)" }}>
-              Three quiet steps.
-            </h2>
           </motion.div>
-          <div className="grid md:grid-cols-3 gap-10 lg:gap-16">
-            {steps.map((s, i) => (
-              <motion.div key={s.n} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.1 }} className="text-center">
-                <p className="font-display text-gold leading-none" style={{ fontSize: 64 }}>{s.n}</p>
-                <div className="hairline-gold w-16 mx-auto my-6" />
-                <h3 className="font-display text-ink leading-tight" style={{ fontSize: 26 }}>{s.title}</h3>
-                <p className="mt-4 text-smoke mx-auto max-w-[280px]" style={{ fontSize: 14, lineHeight: 1.7 }}>{s.copy}</p>
-              </motion.div>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* 9. Testimonials */}
-      <section className="py-24 lg:py-40 bg-ivory">
-        <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
-          <motion.div {...fadeUp} className="text-center mb-16">
-            <p className="eyebrow mb-5">In rooms that matter</p>
-            <h2 className="font-display text-ink leading-[1.05]" style={{ fontSize: "clamp(32px, 4vw, 48px)" }}>
-              Trusted by the few.
-            </h2>
-          </motion.div>
-          <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
-            {[
-              { quote: "The J316 transformed our lobby. Guests ask about it before they ask for the room key.", who: "Mira Holt", role: "Aman Residences" },
-              { quote: "Quiet, precise, beautiful object. It earns its place on the desk.", who: "Julien Caron", role: "Architect, Paris" },
-              { quote: "We replaced three competing systems with one SJ5000. The air finally feels intentional.", who: "Sara Okonkwo", role: "Director, Atelier Studio" },
-            ].map((t, i) => (
-              <motion.figure key={t.who} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.08 }} className="bg-bone p-10 border border-ash/60">
-                <p className="font-display italic text-ink leading-snug" style={{ fontSize: 22 }}>"{t.quote}"</p>
-                <div className="hairline-gold w-12 my-6" />
-                <figcaption>
-                  <p className="text-ink" style={{ fontSize: 13 }}>{t.who}</p>
-                  <p className="text-smoke uppercase mt-1" style={{ fontSize: 10, letterSpacing: "0.18em" }}>{t.role}</p>
-                </figcaption>
-              </motion.figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 10. Newsletter */}
-      <section className="bg-bone py-24 lg:py-40">
-        <motion.div {...fadeUp} className="text-center px-6 max-w-[640px] mx-auto">
-          <p className="eyebrow mb-8">The Journal</p>
-          <h2 className="font-display text-ink leading-[1.05]" style={{ fontSize: "clamp(36px, 4.5vw, 48px)" }}>
-            Letters on scent.
+      {/* 7. Journal / newsletter */}
+      <section className="bg-noir text-bone py-24 lg:py-40 relative overflow-hidden">
+        <div className="hairline-gold absolute top-0 left-0 right-0" />
+        <div className="absolute -bottom-1/2 left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full blur-3xl opacity-30 pointer-events-none" style={{ background: "radial-gradient(circle, var(--champagne), transparent 70%)" }} />
+        <motion.div {...fadeUp} className="relative text-center px-6 max-w-[640px] mx-auto">
+          <p className="eyebrow mb-8" style={{ color: "var(--champagne-light)" }}>Liner Notes</p>
+          <h2 className="font-display leading-[1.05]" style={{ fontSize: "clamp(36px, 4.5vw, 56px)" }}>
+            Letters on <em className="italic shimmer-gold">scent &amp; sound.</em>
           </h2>
-          <p className="mt-6 text-smoke" style={{ fontSize: 14, lineHeight: 1.7 }}>
-            Quiet dispatches from the studio. New releases first.
+          <p className="mt-6 text-bone/60" style={{ fontSize: 14, lineHeight: 1.7 }}>
+            Quiet dispatches from the studio. New Tracks first.
           </p>
           <form className="mt-12 flex items-end justify-center gap-6 max-w-[480px] mx-auto" onSubmit={(e) => e.preventDefault()}>
             <input
               type="email"
               placeholder="your email"
-              className="flex-1 bg-transparent border-b border-ink/40 focus:border-champagne outline-none pb-2 text-ink placeholder:text-smoke"
+              className="flex-1 bg-transparent border-b border-bone/30 focus:border-champagne outline-none pb-2 text-bone placeholder:text-bone/40"
               style={{ fontSize: 15 }}
             />
             <button
               type="submit"
-              className="text-ink hover:text-champagne uppercase border-b border-champagne pb-2"
+              className="text-bone hover:text-champagne-light uppercase border-b border-champagne pb-2"
               style={{ fontSize: 12, letterSpacing: "0.18em" }}
             >
               Subscribe

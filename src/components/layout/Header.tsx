@@ -14,21 +14,20 @@ type NavGroup = {
 const NAV: NavGroup[] = [
   {
     label: "Shop",
-    to: "/collections/diffusers",
+    to: "/collections",
     children: [
-      { label: "All diffusers", to: "/collections/diffusers", sub: "The full lineup" },
-      { label: "Personal", to: "/collections/diffusers", sub: "J-D116 · J326" },
-      { label: "Residential", to: "/collections/diffusers", sub: "J316 · J-H333L" },
-      { label: "Commercial", to: "/collections/diffusers", sub: "SJ300F · SJ5000" },
-      { label: "Gift sets", to: "/collections/gift-sets", sub: "Curated pairings" },
+      { label: "Collection / Tracks", to: "/collections/tracks", sub: "Track I – IV" },
+      { label: "Essentials / Genres", to: "/collections/genres", sub: "House · Lofi · Soul · Noir · Ambient · Vinyl" },
+      { label: "Features", to: "/collections/features", sub: "Curated releases" },
+      { label: "The System / Diffusers", to: "/collections/diffusers", sub: "Personal · Residential · Commercial" },
+      { label: "Gift Sets", to: "/collections/gift-sets", sub: "Discovery & sampling" },
     ],
   },
-  { label: "Scents", to: "/collections/scents" },
   {
     label: "The Ritual",
     children: [
       { label: "Our story", to: "/story", sub: "The house" },
-      { label: "Scent quiz", to: "/scent-quiz", sub: "Find your system" },
+      { label: "Scent quiz", to: "/scent-quiz", sub: "Find your atmosphere" },
       { label: "Trade & stockists", to: "/trade", sub: "For professionals" },
     ],
   },

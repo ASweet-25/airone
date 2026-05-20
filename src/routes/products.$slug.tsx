@@ -10,9 +10,10 @@ import { useCart } from "@/lib/cart-context";
 import inspirationImg from "@/assets/inspiration.jpg";
 
 const CATEGORY_META: Record<ProductCategory, { label: string; to: string }> = {
-  diffusers: { label: "Diffusers", to: "/collections/diffusers" },
-  scents: { label: "Scents", to: "/collections/scents" },
-  "home-body": { label: "Home & Body", to: "/collections/home-body" },
+  tracks: { label: "Collection / Tracks", to: "/collections/tracks" },
+  genres: { label: "Essentials / Genres", to: "/collections/genres" },
+  features: { label: "Features", to: "/collections/features" },
+  diffusers: { label: "The System", to: "/collections/diffusers" },
   "gift-sets": { label: "Gift Sets", to: "/collections/gift-sets" },
 };
 

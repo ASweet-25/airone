@@ -99,17 +99,57 @@ function ProductPage() {
 
           <div className="lg:sticky lg:top-28 lg:self-start space-y-8">
             <div>
-              <p className="eyebrow mb-5">{product.family.join(" · ")}</p>
+              <p className="eyebrow mb-5">
+                {product.tagline ?? product.family.join(" · ")}
+              </p>
               <h1 className="font-display text-ink leading-[1.02]" style={{ fontSize: "clamp(40px, 5vw, 56px)" }}>
                 {product.name}
               </h1>
+              {product.comingSoon && (
+                <p className="mt-4 inline-block px-3 py-1 border border-champagne text-champagne uppercase" style={{ fontSize: 10, letterSpacing: "0.22em" }}>
+                  Name coming soon
+                </p>
+              )}
+              {product.collaborator && (
+                <p className="text-smoke mt-4 uppercase" style={{ fontSize: 11, letterSpacing: "0.18em" }}>
+                  In collaboration with {product.collaborator}
+                </p>
+              )}
+              {product.modelCode && (
+                <p className="text-smoke mt-3" style={{ fontSize: 12, letterSpacing: "0.06em" }}>
+                  Model: {product.modelCode}
+                </p>
+              )}
               <p className="text-smoke mt-4" style={{ fontSize: 14, lineHeight: 1.7 }}>
                 {product.description}
               </p>
+              {product.profile && product.profile.length > 0 && (
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {product.profile.map((chip) => (
+                    <span key={chip} className="px-3 py-1.5 bg-ivory border border-ash text-ink" style={{ fontSize: 11, letterSpacing: "0.08em" }}>
+                      {chip}
+                    </span>
+                  ))}
+                </div>
+              )}
+              {product.perfectFor && product.perfectFor.length > 0 && (
+                <div className="mt-6">
+                  <p className="eyebrow mb-3">Perfect For</p>
+                  <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-ink" style={{ fontSize: 13 }}>
+                    {product.perfectFor.map((room) => (
+                      <li key={room} className="flex items-center gap-2">
+                        <span className="text-champagne">✓</span>
+                        {room}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <p className="text-ink mt-6" style={{ fontSize: 18 }}>
                 ${finalPrice.toFixed(0)}
               </p>
             </div>
+
 
             {/* Sizes */}
             <div>

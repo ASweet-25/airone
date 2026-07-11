@@ -1,95 +1,78 @@
+## AIRONÉ Product Catalog Rebuild
 
-# AIRONÉ rebrand — Music · Atmosphere · Luxury scenting
+Replace the current 21-product music-themed catalog with the authoritative product list. Three lines only: **Signature**, **Boutique Collection**, and **The System** (diffusers).
 
-Restructure the site around three fragrance lines, replace the diffuser-centric nav and homepage with a cinematic, music-driven editorial experience. The existing hardware diffusers are retained but demoted to a sub-section under "The System," so the front of the brand becomes scent, not equipment.
+---
 
-## 1. Data model — `src/lib/mock-data.ts`
+### 1. Signature Fragrances (replaces "Tracks")
 
-Replace `ProductCategory` with the new taxonomy:
+Four products, keeping the internal `category: "tracks"` slug so existing routes/nav keep working. URL: `/collections/signature` (rename from `/collections/tracks`).
 
-```text
-type ProductCategory = "tracks" | "genres" | "features" | "diffusers" | "gift-sets"
-type ProductLine = "collection" | "essentials" | "features"
-```
+| Slug | Name | Tagline | Notes | Perfect For |
+|---|---|---|---|---|
+| `aironé-no-1` | Aironé No. 1 — Modern Luxury | Sophisticated. Effortlessly upscale. | Orange · Tropical Fruits · Leather · Cardamom · Vetiver · Violet · Sandalwood · Iris · Cedar | Living Rooms · Entryways · Offices · Open Concept Homes |
+| `aironé-no-2` | Aironé No. 2 — Timeless Woods | Warm. Grounded. Refined. | Cardamom · Cucumber · Amber · Leather · Violet · Musk · Sandalwood · Cedar · Fir | Offices · Libraries · Bedrooms · Luxury Homes |
+| `aironé-no-3` | Aironé No. 3 — Lasting Impression | Warm. Elegant. Memorable. | Saffron · Almond · Jasmine · Cedarwood · Ambergris · Caramel | Living Rooms · Master Bedrooms · Luxury Retail · Boutique Spaces |
+| `aironé-no-4` | Aironé No. 4 — Coastal Retreat | Fresh. Relaxing. Inviting. | Melon · Peach · Apple · Mimosa · Tuberose · Freesia · Lily of the Valley · Sandalwood · Musk · Moss | Bathrooms · Vacation Homes · Airbnb · Entryways · Hospitality |
 
-Add a `line` field to `Product` plus an optional `trackNumber` (I–IV) and `genre` label. Rebuild the product list:
+Add a new `profile: string[]` field on `Product` to render the "Profile" chips (e.g. Bright Citrus / Soft Leather / Warm Woods) and a `perfectFor: string[]` field for the checkmark list. Both surface on the PDP and the collection card hover state.
 
-- **Collection / TRACKS** (4 products): TRACK I, TRACK II, TRACK III, TRACK IV — each with a cinematic one-line mood + a hidden composition (top/heart/base). Premium price tier ($240–$320).
-- **Essentials / GENRES** (6 products): HOUSE, LOFI, SOUL, NOIR, AMBIENT, VINYL — each tied to a room mood (HOUSE = energetic kitchen/entry, LOFI = bedroom calm, etc.). Mid tier ($120–$180).
-- **Features** (4 products): Rouge Royale, White Tea, Capri Sunrise, Luxury Hotel — collaborator badge, original names. Tier varies ($95–$220).
-- **Diffusers** kept as hardware: J-D116, J326, J316, J-H333L, SJ300F, SJ5000 (unchanged).
-- **Gift Sets**: keep The Discovery Set, retitle around "Track Sampler".
+### 2. Boutique Collection (replaces "Features")
 
-Remove the legacy single-product "scents" and "home-body" categories and any products that don't fit the new lines (Vetiver Quiet, Linen Light, Ember Oil, Stone Hand Cream, Jasmine Hour are absorbed into / replaced by TRACKS and GENRES entries).
+Four placeholders — `category: "features"`, URL `/collections/boutique`:
 
-## 2. Routing — `src/routes/`
+- `boutique-no-01` — Boutique No. 01 — *Name coming soon* — collaborator "Aroma Country"
+- `boutique-no-02` — Boutique No. 02 — *Name coming soon* — collaborator "Aroma Country"
+- `boutique-no-03` — Boutique No. 03 — *Name coming soon* — collaborator "Aroma Country"
+- `boutique-no-04` — Boutique No. 04 — *Name coming soon* — collaborator "Aroma Country"
 
-New routes (delete obsolete `collections.scents.tsx` and `collections.home-body.tsx`):
+Each PDP shows a "Name coming soon" badge in place of a scent description; buy buttons are visible but the card carries a small "In development" chip so they don't feel finished.
 
-```text
-/collections/tracks         → AIRONÉ COLLECTION — TRACKS
-/collections/genres         → AIRONÉ ESSENTIALS — GENRES
-/collections/features       → AIRONÉ FEATURES
-/collections/diffusers      (kept, retitled "The System")
-/collections/gift-sets      (kept)
-/collections                (kept — "All collections" overview)
-```
+### 3. Drop "Genres" entirely
 
-Each new collection route uses the existing `CollectionPage` component with line-specific eyebrow, title, subtitle, and filtered products. Product slugs use line prefix: `/products/track-i`, `/products/genre-house`, `/products/feature-rouge-royale`.
+Delete all 6 GENRES products (HOUSE, LOFI, SOUL, NOIR, AMBIENT, VINYL). Remove the `/collections/genres` route file, drop the `"genres"` value from `ProductCategory`, and strip the Genres section from the homepage, header nav, and footer.
 
-## 3. Header — `src/components/layout/Header.tsx`
+### 4. The System — Diffusers (rename + prune)
 
-Rebuild the `NAV` array:
+Keep 4, remove 2:
 
-```text
-SHOP ▾
-  COLLECTION / Tracks       → /collections/tracks   (sub: Track I–IV)
-  ESSENTIALS / Genres       → /collections/genres   (sub: House · Lofi · Soul · Noir · Ambient · Vinyl)
-  FEATURES                  → /collections/features (sub: Curated releases)
-  THE SYSTEM / Diffusers    → /collections/diffusers (sub: Personal · Residential · Commercial)
-  GIFT SETS                 → /collections/gift-sets
-THE RITUAL ▾               (unchanged: story, quiz, trade)
-JOURNAL
-```
+| Old SKU | New name | Slug |
+|---|---|---|
+| j-d116 | **Aironé Essential** | `aironé-essential` |
+| j326 | **Aironé Studio** | `aironé-studio` |
+| H333L (was J-H333L) | **Aironé Home** | `aironé-home` |
+| j316 | **Aironé Estate** | `aironé-estate` |
 
-Drop the standalone "Scents" link (replaced by the three lines above).
+Delete SJ300F and SJ5000. Keep the current SKU visible as a small "Model: J-D116" line on the PDP for continuity.
 
-## 4. Homepage — `src/routes/index.tsx`
+### 5. Nav, homepage, footer
 
-Replace the diffuser-led hero with a music-led editorial flow:
+- **Header SHOP menu**: Signature · Boutique · The System · Gift Sets. Remove "Genres" and "Features" (Features → Boutique).
+- **Footer Shop column**: same three lines.
+- **Homepage**: replace the "Tracks / Genres / Features" three-card block with a two-card block (Signature + Boutique) plus a demoted diffuser row. The vinyl/mood tiles referencing GENRES are removed.
+- **Gift Sets**: the Track Sampler is retitled "The Signature Sampler" (4 × 2ml of No. 1–4).
 
-1. **Hero**: full-bleed moody visual, oversized wordmark, tagline *"Music for the air."* Primary CTA → `/collections/tracks`, secondary text link → `/collections/genres`.
-2. **Three lines block**: three tall cards (Collection / Essentials / Features) with the three suggested subtitles, each linking to its collection.
-3. **TRACKS feature strip**: the four tracks displayed as a vinyl-side editorial row (Track I–IV with mood line).
-4. **GENRES grid**: six small mood tiles (House, Lofi, Soul, Noir, Ambient, Vinyl) with one-word atmosphere.
-5. **FEATURES carousel/row**: 4 collaborator products with "Featured release" eyebrow.
-6. **The System** (demoted): single horizontal band linking to diffusers — "The hardware behind the atmosphere."
-7. **Ritual / journal teaser + footer** as today.
+### Out of scope
+- New photography (existing scent JPEGs are reused as placeholders and re-mapped so No. 1 gets the citrus/leather image, No. 4 gets the fresh/floral, etc.).
+- Real pricing changes beyond what already exists — Signature keeps the current 50ml/100ml tiering, Boutique inherits the Features price band, diffusers keep their current prices.
+- Product detail page layout redesign (only new fields are wired into the existing layout).
 
-Remove the existing 6-tile diffuser lineup, "Find your system" duplicate CTA, and quiz teaser (already removed).
+---
 
-## 5. Footer — `src/components/layout/Footer.tsx`
+### Technical section
 
-Rework Shop column to the new lines: Tracks · Genres · Features · The System · Gift Sets.
+**Files edited**
+- `src/lib/mock-data.ts` — rewrite `products` array; add `profile?: string[]` and `perfectFor?: string[]` fields on `Product`; narrow `ProductCategory` to `"tracks" | "features" | "diffusers" | "gift-sets"`.
+- `src/components/layout/Header.tsx` — rename menu items, drop Genres.
+- `src/components/layout/Footer.tsx` — same.
+- `src/routes/index.tsx` — remove Genres section, retitle Tracks → Signature, Features → Boutique.
+- `src/routes/products.$slug.tsx` — render `profile` chips and `perfectFor` checklist when present; show "Name coming soon" state for Boutique.
+- `src/routes/collections.tracks.tsx` — retitle to "Signature".
+- `src/routes/collections.features.tsx` — retitle to "Boutique Collection", add collaborator credit block.
+- `src/routes/collections.diffusers.tsx` — refresh copy for the 4-unit lineup.
+- `src/routes/samples.tsx` — rename Track Sampler references.
 
-## 6. Visual tone
+**Files deleted**
+- `src/routes/collections.genres.tsx`
 
-Existing tokens (`bone`, `ink`, `champagne`, `noir`) already support a moody editorial direction — no new color tokens required. Add subtle additions in `src/styles.css`:
-- A new `--gradient-noir` (deep ink → near-black) for the TRACKS hero band.
-- A vinyl-grain SVG noise overlay utility class for Collection sections.
-
-Typography stays as-is (display serif + clean sans) — already aligned with the brief.
-
-## Technical notes
-
-- Image assets: reuse existing scent/diffuser jpgs as placeholders mapped to the new products; flag in the closing message that proper TRACK/GENRE/FEATURE imagery can be generated in a follow-up turn.
-- All copy lives in `mock-data.ts` and the route files — no backend changes.
-- Breadcrumbs already auto-derive from the route, so they'll pick up the new collection labels via a small label map added to `Breadcrumbs.tsx`.
-- No new dependencies.
-
-## Out of scope (this pass)
-
-- Generating bespoke imagery for each Track/Genre/Feature (placeholder reuse first).
-- Audio snippets / looping ambient sound on the hero (can be a later iteration).
-- Building real "Collaborators" landing pages for each Features partner.
-- Reworking product detail page layout — it stays the same, only data changes.
+**Slug redirects**: not adding programmatic redirects; the old `/products/track-i` etc. slugs simply 404 via the existing notFoundComponent. The site isn't published under real traffic yet.

@@ -85,14 +85,9 @@ function ProductPage() {
       <section className="py-12 lg:py-20">
         <div className="mx-auto max-w-[1280px] px-6 lg:px-10 grid lg:grid-cols-[60%_40%] gap-12 lg:gap-20">
           <div className="space-y-3">
-            {product.gallery.map((src, i) => (
+            {product.gallery.map((_src, i) => (
               <div key={i} className="aspect-[4/5] bg-ivory overflow-hidden">
-                <img
-                  src={src}
-                  alt={`${product.name} ${i + 1}`}
-                  className="w-full h-full object-cover"
-                  loading={i === 0 ? "eager" : "lazy"}
-                />
+                <IconPlaceholder kind={product.category} size={120} />
               </div>
             ))}
           </div>

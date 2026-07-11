@@ -269,12 +269,12 @@ function ProductPage() {
       </section>
 
       {/* Inspiration */}
-      <section className="relative h-[70vh] overflow-hidden">
-        <img src={inspirationImg} alt="The inspiration" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center max-w-[640px] px-6 bg-bone/85 backdrop-blur-sm py-16">
-            <p className="eyebrow mb-6">The Inspiration</p>
-            <p className="font-display italic text-ink" style={{ fontSize: "clamp(28px, 3vw, 40px)", lineHeight: 1.3 }}>
+      <section className="relative py-32 bg-noir text-bone overflow-hidden">
+        <div className="absolute inset-0 opacity-20 pointer-events-none" style={{ background: "radial-gradient(circle at 50% 50%, var(--champagne), transparent 70%)" }} />
+        <div className="relative flex items-center justify-center">
+          <div className="text-center max-w-[640px] px-6">
+            <p className="eyebrow mb-6" style={{ color: "var(--champagne-light)" }}>The Inspiration</p>
+            <p className="font-display italic" style={{ fontSize: "clamp(28px, 3vw, 40px)", lineHeight: 1.3 }}>
               "An empty room after rain. The smell that stays."
             </p>
           </div>

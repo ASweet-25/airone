@@ -10,9 +10,8 @@ import { useCart } from "@/lib/cart-context";
 import inspirationImg from "@/assets/inspiration.jpg";
 
 const CATEGORY_META: Record<ProductCategory, { label: string; to: string }> = {
-  tracks: { label: "Collection / Tracks", to: "/collections/tracks" },
-  genres: { label: "Essentials / Genres", to: "/collections/genres" },
-  features: { label: "Features", to: "/collections/features" },
+  tracks: { label: "Signature", to: "/collections/signature" },
+  features: { label: "Boutique Collection", to: "/collections/boutique" },
   diffusers: { label: "The System", to: "/collections/diffusers" },
   "gift-sets": { label: "Gift Sets", to: "/collections/gift-sets" },
 };

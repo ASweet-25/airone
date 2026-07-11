@@ -7,7 +7,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ProductCard } from "@/components/product/ProductCard";
 import { getProduct, products, type Product, type ProductCategory } from "@/lib/mock-data";
 import { useCart } from "@/lib/cart-context";
-import inspirationImg from "@/assets/inspiration.jpg";
+import { IconPlaceholder } from "@/components/product/IconPlaceholder";
 
 const CATEGORY_META: Record<ProductCategory, { label: string; to: string }> = {
   tracks: { label: "Signature", to: "/collections/signature" },

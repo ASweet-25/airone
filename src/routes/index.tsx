@@ -283,7 +283,7 @@ function HomePage() {
                 params={{ slug: d.slug }}
                 className="group aspect-square bg-ivory p-6 flex items-center justify-center relative hover:shadow-elevated transition-all"
               >
-                <img src={d.image} alt={d.name} loading="lazy" className="max-h-[75%] object-contain transition-transform duration-500 group-hover:scale-105" />
+                <IconPlaceholder kind={d.category} size={56} className="!bg-transparent transition-transform duration-500 group-hover:scale-105" />
                 <span className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-smoke uppercase" style={{ fontSize: 10, letterSpacing: "0.18em" }}>
                   <span>{d.name}</span>
                   <span className="text-ink/40">{d.modelCode}</span>

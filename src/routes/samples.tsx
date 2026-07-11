@@ -7,8 +7,17 @@ export const Route = createFileRoute("/samples")({
   component: () => (
     <div className="bg-bone min-h-screen">
       <Header />
-      <EditorialHeader eyebrow="Sample Pack" title="Five vials, $7." description="A curated discovery of the house. Five 2ml vials, deducted from your first full-size order.">
-        <Link to="/products/$slug" params={{ slug: "the-track-sampler" }} className="link-champagne text-ink mt-12 inline-block" style={{ fontSize: 14 }}>
+      <EditorialHeader
+        eyebrow="Signature Sampler"
+        title="Four vials, $48."
+        description="A curated discovery of the Aironé Signature line. Four 2ml vials of No. 1 – No. 4, deducted from your first full-size order."
+      >
+        <Link
+          to="/products/$slug"
+          params={{ slug: "the-signature-sampler" }}
+          className="link-champagne text-ink mt-12 inline-block"
+          style={{ fontSize: 14 }}
+        >
           Order the set →
         </Link>
       </EditorialHeader>

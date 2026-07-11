@@ -5,10 +5,9 @@ const COLS = [
   {
     head: "Shop",
     links: [
-      { label: "Collection / Tracks", to: "/collections/tracks" },
-      { label: "Essentials / Genres", to: "/collections/genres" },
-      { label: "Features", to: "/collections/features" },
-      { label: "The System / Diffusers", to: "/collections/diffusers" },
+      { label: "Signature", to: "/collections/signature" },
+      { label: "Boutique Collection", to: "/collections/boutique" },
+      { label: "The System", to: "/collections/diffusers" },
       { label: "Gift Sets", to: "/collections/gift-sets" },
     ],
   },

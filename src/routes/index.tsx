@@ -61,8 +61,8 @@ function HomePage() {
             <div className="mt-14 flex flex-col sm:flex-row items-start sm:items-center gap-8">
               <Link
                 to="/collections/signature"
-                className="group relative inline-flex items-center gap-3 px-9 py-4 bg-bone text-ink overflow-hidden transition-all duration-500 hover:bg-champagne-light"
-                style={{ fontSize: 12, letterSpacing: "0.24em", textTransform: "uppercase" }}
+                className="group relative inline-flex items-center gap-3 px-9 py-4 text-noir overflow-hidden transition-all duration-500 hover:brightness-110"
+                style={{ background: "var(--gradient-gold-soft)", fontSize: 12, letterSpacing: "0.24em", textTransform: "uppercase", boxShadow: "0 12px 40px -12px var(--champagne-deep)" }}
               >
                 <span className="relative z-10">Shop the Signature Line</span>
                 <span className="relative z-10 transition-transform duration-500 group-hover:translate-x-1">→</span>

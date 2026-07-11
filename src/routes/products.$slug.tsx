@@ -30,8 +30,8 @@ export const Route = createFileRoute("/products/$slug")({
             { name: "description", content: loaderData.description },
             { property: "og:title", content: `${loaderData.name} — AIRONÉ` },
             { property: "og:description", content: loaderData.description },
-            { property: "og:image", content: loaderData.image },
           ],
+
         }
       : {},
   notFoundComponent: () => (

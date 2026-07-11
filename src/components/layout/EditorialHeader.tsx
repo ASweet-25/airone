@@ -39,14 +39,13 @@ export function EditorialHeader({
           </p>
         )}
         <h1
-          className="font-display leading-[0.95]"
-          style={{ fontSize: "clamp(48px, 8vw, 104px)" }}
+          className="font-display leading-[0.95] shimmer-gold"
+          style={{ fontSize: "clamp(48px, 8vw, 104px)", color: "var(--champagne-light)" }}
         >
           {title.split(/(\s+)/).map((chunk, i, arr) => {
-            // italicize last word for gold shimmer emphasis
             const isLastWord = i === arr.length - 1 && chunk.trim().length > 0;
             return isLastWord ? (
-              <em key={i} className="italic font-normal shimmer-gold">{chunk}</em>
+              <em key={i} className="italic font-normal">{chunk}</em>
             ) : (
               <span key={i}>{chunk}</span>
             );

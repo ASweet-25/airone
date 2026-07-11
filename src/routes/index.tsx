@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ProductCard } from "@/components/product/ProductCard";
+import { IconPlaceholder } from "@/components/product/IconPlaceholder";
 import { getProductsByCategory } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/")({

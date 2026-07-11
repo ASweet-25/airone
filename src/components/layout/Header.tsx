@@ -185,9 +185,8 @@ export function Header({ transparentOnTop = false }: { transparentOnTop?: boolea
                       </div>
                     </div>
                   </div>
-
-                  </div>
                 </div>
+
               );
             })}
           </nav>

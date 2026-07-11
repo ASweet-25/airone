@@ -51,8 +51,8 @@ function HomePage() {
               <span className="inline-block w-8 h-px bg-champagne" />
               An Aironé Release · MMXXVI
             </p>
-            <h1 className="font-display leading-[0.92]" style={{ fontSize: "clamp(56px, 10vw, 152px)" }}>
-              The art of<br />
+            <h1 className="font-display leading-[0.92]" style={{ fontSize: "clamp(56px, 10vw, 152px)", color: "var(--champagne-light)" }}>
+              <span className="shimmer-gold">The art of</span><br />
               <em className="italic font-normal shimmer-gold">subtle luxury.</em>
             </h1>
             <p className="mt-12 text-bone/70 max-w-[480px]" style={{ fontSize: 17, lineHeight: 1.7 }}>

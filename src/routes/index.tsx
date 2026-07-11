@@ -86,11 +86,8 @@ function HomePage() {
             >
               <div className="absolute inset-0 rounded-full blur-3xl opacity-40" style={{ background: "radial-gradient(circle, var(--champagne), transparent 65%)" }} />
               <div className="relative aspect-square w-full max-w-[460px] flex items-center justify-center p-12 bg-bone/[0.03] border border-champagne/20 backdrop-blur-sm float-slow">
-                <img
-                  src={heroProduct.image}
-                  alt={heroProduct.name}
-                  className="relative w-full h-full object-contain"
-                />
+                <IconPlaceholder kind={heroProduct.category} size={120} className="!bg-transparent text-champagne-light" />
+
                 <div className="absolute top-6 left-6 right-6 flex items-center justify-between uppercase" style={{ fontSize: 10, letterSpacing: "0.22em" }}>
                   <span className="text-champagne-light">The Signature</span>
                   <span className="text-bone/60">{heroProduct.name}</span>

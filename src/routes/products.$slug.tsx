@@ -7,7 +7,7 @@ import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ProductCard } from "@/components/product/ProductCard";
 import { getProduct, products, type Product, type ProductCategory } from "@/lib/mock-data";
 import { useCart } from "@/lib/cart-context";
-import inspirationImg from "@/assets/inspiration.jpg";
+import { IconPlaceholder } from "@/components/product/IconPlaceholder";
 
 const CATEGORY_META: Record<ProductCategory, { label: string; to: string }> = {
   tracks: { label: "Signature", to: "/collections/signature" },
@@ -30,8 +30,8 @@ export const Route = createFileRoute("/products/$slug")({
             { name: "description", content: loaderData.description },
             { property: "og:title", content: `${loaderData.name} — AIRONÉ` },
             { property: "og:description", content: loaderData.description },
-            { property: "og:image", content: loaderData.image },
           ],
+
         }
       : {},
   notFoundComponent: () => (
@@ -85,14 +85,9 @@ function ProductPage() {
       <section className="py-12 lg:py-20">
         <div className="mx-auto max-w-[1280px] px-6 lg:px-10 grid lg:grid-cols-[60%_40%] gap-12 lg:gap-20">
           <div className="space-y-3">
-            {product.gallery.map((src, i) => (
+            {product.gallery.map((_src, i) => (
               <div key={i} className="aspect-[4/5] bg-ivory overflow-hidden">
-                <img
-                  src={src}
-                  alt={`${product.name} ${i + 1}`}
-                  className="w-full h-full object-cover"
-                  loading={i === 0 ? "eager" : "lazy"}
-                />
+                <IconPlaceholder kind={product.category} size={120} />
               </div>
             ))}
           </div>
@@ -274,12 +269,12 @@ function ProductPage() {
       </section>
 
       {/* Inspiration */}
-      <section className="relative h-[70vh] overflow-hidden">
-        <img src={inspirationImg} alt="The inspiration" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center max-w-[640px] px-6 bg-bone/85 backdrop-blur-sm py-16">
-            <p className="eyebrow mb-6">The Inspiration</p>
-            <p className="font-display italic text-ink" style={{ fontSize: "clamp(28px, 3vw, 40px)", lineHeight: 1.3 }}>
+      <section className="relative py-32 bg-noir text-bone overflow-hidden">
+        <div className="absolute inset-0 opacity-20 pointer-events-none" style={{ background: "radial-gradient(circle at 50% 50%, var(--champagne), transparent 70%)" }} />
+        <div className="relative flex items-center justify-center">
+          <div className="text-center max-w-[640px] px-6">
+            <p className="eyebrow mb-6" style={{ color: "var(--champagne-light)" }}>The Inspiration</p>
+            <p className="font-display italic" style={{ fontSize: "clamp(28px, 3vw, 40px)", lineHeight: 1.3 }}>
               "An empty room after rain. The smell that stays."
             </p>
           </div>

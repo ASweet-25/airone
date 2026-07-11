@@ -64,11 +64,11 @@ export function CartDrawer() {
                       key={item.product.slug + item.size}
                       className="px-8 py-6 border-b border-ash flex gap-5"
                     >
-                      <img
-                        src={item.product.image}
-                        alt={item.product.name}
-                        className="w-20 h-20 object-cover bg-ivory"
-                      />
+                      <div className="w-20 h-20 bg-ivory flex items-center justify-center text-champagne shrink-0">
+                        <span className="font-display text-lg">
+                          {item.product.name.slice(0, 2).toUpperCase()}
+                        </span>
+                      </div>
                       <div className="flex-1 flex flex-col">
                         <div className="flex justify-between gap-4">
                           <div>

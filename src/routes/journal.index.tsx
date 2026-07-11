@@ -1,13 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { BookOpen } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { EditorialHeader } from "@/components/layout/EditorialHeader";
 import { journalArticles } from "@/lib/mock-data";
-import journal1 from "@/assets/journal-1.jpg";
-import journal2 from "@/assets/journal-2.jpg";
-import journal3 from "@/assets/journal-3.jpg";
-
-const imgs: Record<string, string> = { "/journal-1": journal1, "/journal-2": journal2, "/journal-3": journal3 };
 
 export const Route = createFileRoute("/journal/")({
   head: () => ({
@@ -28,8 +24,8 @@ export const Route = createFileRoute("/journal/")({
         <div className="mx-auto max-w-[1280px] px-6 lg:px-10 grid md:grid-cols-3 gap-10 lg:gap-14">
           {journalArticles.map((a) => (
             <Link key={a.slug} to="/journal/$slug" params={{ slug: a.slug }} className="group block">
-              <div className="aspect-[4/5] overflow-hidden bg-ivory">
-                <img src={imgs[a.image]} alt={a.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.03]" />
+              <div className="aspect-[4/5] overflow-hidden bg-ivory flex items-center justify-center text-champagne transition-transform duration-[600ms] ease-out group-hover:scale-[1.03]">
+                <BookOpen size={64} strokeWidth={1} />
               </div>
               <p className="text-smoke mt-6" style={{ fontSize: 11 }}>{a.date}</p>
               <h3 className="font-display text-ink mt-3" style={{ fontSize: 24 }}>{a.title}</h3>
@@ -41,3 +37,4 @@ export const Route = createFileRoute("/journal/")({
     </div>
   ),
 });
+

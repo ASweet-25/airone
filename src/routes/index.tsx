@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ProductCard } from "@/components/product/ProductCard";
+import { IconPlaceholder } from "@/components/product/IconPlaceholder";
 import { getProductsByCategory } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/")({
@@ -85,11 +86,8 @@ function HomePage() {
             >
               <div className="absolute inset-0 rounded-full blur-3xl opacity-40" style={{ background: "radial-gradient(circle, var(--champagne), transparent 65%)" }} />
               <div className="relative aspect-square w-full max-w-[460px] flex items-center justify-center p-12 bg-bone/[0.03] border border-champagne/20 backdrop-blur-sm float-slow">
-                <img
-                  src={heroProduct.image}
-                  alt={heroProduct.name}
-                  className="relative w-full h-full object-contain"
-                />
+                <IconPlaceholder kind={heroProduct.category} size={120} className="!bg-transparent text-champagne-light" />
+
                 <div className="absolute top-6 left-6 right-6 flex items-center justify-between uppercase" style={{ fontSize: 10, letterSpacing: "0.22em" }}>
                   <span className="text-champagne-light">The Signature</span>
                   <span className="text-bone/60">{heroProduct.name}</span>
@@ -285,7 +283,7 @@ function HomePage() {
                 params={{ slug: d.slug }}
                 className="group aspect-square bg-ivory p-6 flex items-center justify-center relative hover:shadow-elevated transition-all"
               >
-                <img src={d.image} alt={d.name} loading="lazy" className="max-h-[75%] object-contain transition-transform duration-500 group-hover:scale-105" />
+                <IconPlaceholder kind={d.category} size={56} className="!bg-transparent transition-transform duration-500 group-hover:scale-105" />
                 <span className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-smoke uppercase" style={{ fontSize: 10, letterSpacing: "0.18em" }}>
                   <span>{d.name}</span>
                   <span className="text-ink/40">{d.modelCode}</span>

@@ -155,32 +155,38 @@ export function Header({ transparentOnTop = false }: { transparentOnTop?: boolea
                       isOpen ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-1",
                     )}
                   >
-                    <div className="min-w-[260px] bg-bone border border-ash shadow-elevated py-3">
-                      {item.children!.map((c) => (
-                        <Link
-                          key={c.label + c.to}
-                          to={c.to}
-                          className="flex items-baseline justify-between gap-6 px-5 py-2.5 hover:bg-ivory transition-colors group"
-                        >
-                          <span
-                            className="text-ink group-hover:text-champagne transition-colors"
-                            style={{ fontSize: 13 }}
+                    <div className="min-w-[320px] bg-bone shadow-elevated overflow-hidden" style={{ borderTop: "1px solid var(--champagne)" }}>
+                      <div className="py-2">
+                        {item.children!.map((c) => (
+                          <Link
+                            key={c.label + c.to}
+                            to={c.to}
+                            className="group relative flex flex-col gap-1 px-6 py-4 hover:bg-ivory transition-colors"
                           >
-                            {c.label}
-                          </span>
-                          {c.sub && (
                             <span
-                              className="text-smoke uppercase"
-                              style={{ fontSize: 10, letterSpacing: "0.16em" }}
+                              className="absolute left-0 top-0 bottom-0 w-[2px] bg-champagne scale-y-0 group-hover:scale-y-100 origin-center transition-transform duration-300"
+                            />
+                            <span
+                              className="font-display text-ink group-hover:text-champagne transition-colors leading-none"
+                              style={{ fontSize: 17 }}
                             >
-                              {c.sub}
+                              {c.label}
                             </span>
-                          )}
-                        </Link>
-                      ))}
+                            {c.sub && (
+                              <span
+                                className="text-ink/55"
+                                style={{ fontSize: 12, letterSpacing: "0.01em" }}
+                              >
+                                {c.sub}
+                              </span>
+                            )}
+                          </Link>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </div>
+
               );
             })}
           </nav>

@@ -79,8 +79,8 @@ export const products: Product[] = [
       { label: "50ml", price: 240 },
       { label: "100ml", price: 360 },
     ],
-    image: scentVetiver,
-    gallery: [scentVetiver, scentOil, scentJasmine],
+    image: aironeNo1Asset.url,
+    gallery: [aironeNo1Asset.url],
   },
   {
     slug: "airone-no-2",

@@ -10,6 +10,7 @@ import diffJd116Asset from "@/assets/diffuser-jd116.png.asset.json";
 import diffJ326Asset from "@/assets/diffuser-j326.png.asset.json";
 import diffJ316Asset from "@/assets/diffuser-j316.png.asset.json";
 import diffJh333lAsset from "@/assets/diffuser-jh333l.png.asset.json";
+import aironeNo1Asset from "@/assets/airone-no-1.png.asset.json";
 
 const diffJd116 = diffJd116Asset.url;
 const diffJ326 = diffJ326Asset.url;

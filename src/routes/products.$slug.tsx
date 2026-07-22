@@ -91,7 +91,7 @@ function ProductPage() {
                 className="aspect-[4/5] bg-ivory overflow-hidden flex items-center justify-center p-[8%] relative"
                 style={{ background: "radial-gradient(ellipse at 50% 60%, var(--ivory) 0%, var(--bone) 100%)" }}
               >
-                {product.category === "diffusers" ? (
+                {product.category === "diffusers" || src?.startsWith("/__l5e/") ? (
                   <img src={src} alt={product.name} loading={i === 0 ? "eager" : "lazy"} className="w-full h-full object-contain" />
                 ) : (
                   <IconPlaceholder kind={product.category} size={120} />

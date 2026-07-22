@@ -11,7 +11,7 @@ export function ProductCard({ product }: { product: Product }) {
     >
       <div className="aspect-square overflow-hidden flex items-center justify-center p-[10%] relative" style={{ background: "radial-gradient(ellipse at 50% 60%, var(--ivory) 0%, var(--bone) 100%)" }}>
         <div className="absolute inset-x-8 bottom-6 h-2 rounded-full opacity-30 blur-md transition-opacity duration-500 group-hover:opacity-60" style={{ background: "var(--gradient-gold)" }} />
-        {product.category === "diffusers" ? (
+        {product.category === "diffusers" || product.image?.startsWith("/__l5e/") ? (
           <img src={product.image} alt={product.name} loading="lazy" className="w-full h-full object-contain transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]" />
         ) : (
           <IconPlaceholder kind={product.category} size={72} className="!bg-transparent transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]" />

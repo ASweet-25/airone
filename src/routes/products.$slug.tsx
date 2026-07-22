@@ -176,35 +176,37 @@ function ProductPage() {
               </div>
             </div>
 
-            {/* Subscribe */}
-            <div className="border border-ash">
-              {[
-                { id: "once", label: "One-time purchase", sub: `$${size.price}` },
-                { id: "sub", label: "Subscribe & save 15%", sub: "every 6 weeks" },
-              ].map((opt, i) => {
-                const active = (opt.id === "sub") === subscribe;
-                return (
-                  <label
-                    key={opt.id}
-                    className={`flex items-center gap-4 px-5 py-4 cursor-pointer ${i === 0 ? "border-b border-ash" : ""}`}
-                  >
-                    <input
-                      type="radio"
-                      checked={active}
-                      onChange={() => setSubscribe(opt.id === "sub")}
-                      className="hidden"
-                    />
-                    <span
-                      className={`w-3.5 h-3.5 rounded-full border ${active ? "bg-champagne border-champagne" : "border-ink/40"}`}
-                    />
-                    <div className="flex-1 flex justify-between items-baseline">
-                      <span className="text-ink" style={{ fontSize: 14 }}>{opt.label}</span>
-                      <span className="text-smoke" style={{ fontSize: 12 }}>{opt.sub}</span>
-                    </div>
-                  </label>
-                );
-              })}
-            </div>
+            {/* Subscribe — not available for diffusers/systems */}
+            {product.category !== "diffusers" && (
+              <div className="border border-ash">
+                {[
+                  { id: "once", label: "One-time purchase", sub: `$${size.price}` },
+                  { id: "sub", label: "Subscribe & save 15%", sub: "every 6 weeks" },
+                ].map((opt, i) => {
+                  const active = (opt.id === "sub") === subscribe;
+                  return (
+                    <label
+                      key={opt.id}
+                      className={`flex items-center gap-4 px-5 py-4 cursor-pointer ${i === 0 ? "border-b border-ash" : ""}`}
+                    >
+                      <input
+                        type="radio"
+                        checked={active}
+                        onChange={() => setSubscribe(opt.id === "sub")}
+                        className="hidden"
+                      />
+                      <span
+                        className={`w-3.5 h-3.5 rounded-full border ${active ? "bg-champagne border-champagne" : "border-ink/40"}`}
+                      />
+                      <div className="flex-1 flex justify-between items-baseline">
+                        <span className="text-ink" style={{ fontSize: 14 }}>{opt.label}</span>
+                        <span className="text-smoke" style={{ fontSize: 12 }}>{opt.sub}</span>
+                      </div>
+                    </label>
+                  );
+                })}
+              </div>
+            )}
 
             {/* Quantity + ATC */}
             <div className="flex items-center gap-6">

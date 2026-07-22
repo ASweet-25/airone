@@ -13,6 +13,7 @@ import diffJh333lAsset from "@/assets/diffuser-jh333l.png.asset.json";
 import aironeNo1Asset from "@/assets/airone-no-1.png.asset.json";
 import aironeNo2Asset from "@/assets/airone-no-2.png.asset.json";
 import aironeNo3Asset from "@/assets/airone-no-3.png.asset.json";
+import aironeNo4Asset from "@/assets/airone-no-4.png.asset.json";
 
 const diffJd116 = diffJd116Asset.url;
 const diffJ326 = diffJ326Asset.url;
@@ -168,8 +169,8 @@ export const products: Product[] = [
       { label: "50ml", price: 220 },
       { label: "100ml", price: 330 },
     ],
-    image: scentJasmine,
-    gallery: [scentJasmine, scentHandcream, scentCandle],
+    image: aironeNo4Asset.url,
+    gallery: [aironeNo4Asset.url],
   },
 
   // ─────────── BOUTIQUE COLLECTION (Aroma Country collab) ───────────

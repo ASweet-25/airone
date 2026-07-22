@@ -12,6 +12,7 @@ import diffJ316Asset from "@/assets/diffuser-j316.png.asset.json";
 import diffJh333lAsset from "@/assets/diffuser-jh333l.png.asset.json";
 import aironeNo1Asset from "@/assets/airone-no-1.png.asset.json";
 import aironeNo2Asset from "@/assets/airone-no-2.png.asset.json";
+import aironeNo3Asset from "@/assets/airone-no-3.png.asset.json";
 
 const diffJd116 = diffJd116Asset.url;
 const diffJ326 = diffJ326Asset.url;
@@ -138,8 +139,8 @@ export const products: Product[] = [
       { label: "50ml", price: 280 },
       { label: "100ml", price: 420 },
     ],
-    image: scentOil,
-    gallery: [scentOil, scentAmberDiffuser, scentJasmine],
+    image: aironeNo3Asset.url,
+    gallery: [aironeNo3Asset.url],
   },
   {
     slug: "airone-no-4",

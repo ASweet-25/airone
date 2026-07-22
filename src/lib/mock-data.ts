@@ -6,10 +6,15 @@ import scentCedarDiffuser from "@/assets/scent-cedar-diffuser.jpg";
 import scentJasmine from "@/assets/scent-jasmine.jpg";
 import scentHandcream from "@/assets/scent-handcream.jpg";
 import scentDiscovery from "@/assets/scent-discovery.jpg";
-import diffJd116 from "@/assets/diffuser-jd116.jpg";
-import diffJ326 from "@/assets/diffuser-j326.jpg";
-import diffJ316 from "@/assets/diffuser-j316.jpg";
-import diffJh333l from "@/assets/diffuser-jh333l.jpg";
+import diffJd116Asset from "@/assets/diffuser-jd116.png.asset.json";
+import diffJ326Asset from "@/assets/diffuser-j326.png.asset.json";
+import diffJ316Asset from "@/assets/diffuser-j316.png.asset.json";
+import diffJh333lAsset from "@/assets/diffuser-jh333l.png.asset.json";
+
+const diffJd116 = diffJd116Asset.url;
+const diffJ326 = diffJ326Asset.url;
+const diffJ316 = diffJ316Asset.url;
+const diffJh333l = diffJh333lAsset.url;
 
 export type ScentFamily = "Citrus" | "Woody" | "Floral" | "Green" | "Oriental" | "Gourmand";
 export type ProductCategory =

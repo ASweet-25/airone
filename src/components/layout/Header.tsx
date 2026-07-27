@@ -17,9 +17,7 @@ const NAV: NavGroup[] = [
     to: "/collections",
     children: [
       { label: "Signature", to: "/collections/signature", sub: "No. 1 – No. 4" },
-      { label: "Boutique Collection", to: "/collections/boutique", sub: "with Aroma Country" },
       { label: "The System", to: "/collections/diffusers", sub: "Essential · Studio · Home · Estate" },
-      { label: "Gift Sets", to: "/collections/gift-sets", sub: "Discovery & sampling" },
     ],
   },
   {

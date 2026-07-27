@@ -6,9 +6,7 @@ const COLS = [
     head: "Shop",
     links: [
       { label: "Signature", to: "/collections/signature" },
-      { label: "Boutique Collection", to: "/collections/boutique" },
       { label: "The System", to: "/collections/diffusers" },
-      { label: "Gift Sets", to: "/collections/gift-sets" },
     ],
   },
   {

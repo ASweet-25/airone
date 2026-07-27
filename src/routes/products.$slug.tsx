@@ -11,9 +11,7 @@ import { IconPlaceholder } from "@/components/product/IconPlaceholder";
 
 const CATEGORY_META: Record<ProductCategory, { label: string; to: string }> = {
   tracks: { label: "Signature", to: "/collections/signature" },
-  features: { label: "Boutique Collection", to: "/collections/boutique" },
   diffusers: { label: "The System", to: "/collections/diffusers" },
-  "gift-sets": { label: "Gift Sets", to: "/collections/gift-sets" },
 };
 
 export const Route = createFileRoute("/products/$slug")({
@@ -111,11 +109,6 @@ function ProductPage() {
               {product.comingSoon && (
                 <p className="mt-4 inline-block px-3 py-1 border border-champagne text-champagne uppercase" style={{ fontSize: 10, letterSpacing: "0.22em" }}>
                   Name coming soon
-                </p>
-              )}
-              {product.collaborator && (
-                <p className="text-smoke mt-4 uppercase" style={{ fontSize: 11, letterSpacing: "0.18em" }}>
-                  In collaboration with {product.collaborator}
                 </p>
               )}
               {product.modelCode && (

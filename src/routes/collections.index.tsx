@@ -6,7 +6,7 @@ export const Route = createFileRoute("/collections/")({
   head: () => ({
     meta: [
       { title: "All Collections — AIRONÉ" },
-      { name: "description", content: "Diffusers, scents, home & body, and gift sets — the full house." },
+      { name: "description", content: "Signature fragrances and the diffusion systems engineered to carry them — the full house." },
     ],
   }),
   component: () => (

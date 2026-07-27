@@ -69,14 +69,14 @@ export const products: Product[] = [
     profile: ["Bright Citrus", "Soft Leather", "Warm Woods"],
     perfectFor: ["Living Rooms", "Entryways", "Offices", "Open Concept Homes"],
     notes: {
-      top: ["Orange", "Tropical Fruits", "Cardamom"],
-      heart: ["Leather", "Violet", "Iris"],
-      base: ["Vetiver", "Sandalwood", "Cedar"],
+      top: ["Orange", "Tropical Fruits", "Leather"],
+      heart: ["Cardamom", "Vetiver", "Violet"],
+      base: ["Sandalwood", "Iris", "Cedar"],
     },
     notesShort: "orange · leather · sandalwood",
     description: "Sophisticated. Effortlessly upscale.",
     longDescription:
-      "Designed for those who want their home to feel like a modern boutique hotel — welcoming, refined, and unforgettable. Bright citrus opens onto soft leather and warm woods.",
+      "Designed for those who want their home to feel like a modern boutique hotel—welcoming, refined, and unforgettable.",
     price: 240,
     sizes: [
       { label: "50ml", price: 240 },

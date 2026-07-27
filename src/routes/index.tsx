@@ -10,9 +10,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "AIRONÉ — Signature fragrance for the home." },
-      { name: "description", content: "Signature fragrances, a Boutique Collection with Aroma Country, and the diffusion hardware to carry them. Aironé — the art of subtle luxury." },
+      { name: "description", content: "Signature fragrances and the diffusion systems engineered to carry them. Aironé — the art of subtle luxury." },
       { property: "og:title", content: "AIRONÉ — Signature fragrance for the home." },
-      { property: "og:description", content: "Signature fragrances, a Boutique Collection with Aroma Country, and the diffusion hardware to carry them." },
+      { property: "og:description", content: "Signature fragrances and the diffusion systems engineered to carry them." },
     ],
   }),
   component: HomePage,
@@ -27,7 +27,6 @@ const fadeUp = {
 
 function HomePage() {
   const signature = getProductsByCategory("tracks");
-  const boutique = getProductsByCategory("features");
   const system = getProductsByCategory("diffusers");
 
   const heroProduct = signature[0];
@@ -56,7 +55,7 @@ function HomePage() {
               <em className="italic font-normal shimmer-gold">subtle luxury.</em>
             </h1>
             <p className="mt-12 text-bone/70 max-w-[480px]" style={{ fontSize: 17, lineHeight: 1.7 }}>
-              Signature fragrances for the home, a Boutique Collection composed with Aroma Country, and the diffusion hardware engineered to carry them.
+              Signature fragrances for the home and the diffusion systems engineered to carry them.
             </p>
             <div className="mt-14 flex flex-col sm:flex-row items-start sm:items-center gap-8">
               <Link
@@ -68,11 +67,11 @@ function HomePage() {
                 <span className="relative z-10 transition-transform duration-500 group-hover:translate-x-1">→</span>
               </Link>
               <Link
-                to="/collections/boutique"
+                to="/collections/diffusers"
                 className="link-champagne text-bone/80 hover:text-champagne-light"
                 style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase" }}
               >
-                Explore the Boutique Collection
+                Explore The System
               </Link>
             </div>
           </motion.div>
@@ -107,7 +106,7 @@ function HomePage() {
           <motion.div {...fadeUp} className="mb-16 max-w-[640px]">
             <p className="eyebrow mb-5">Two lines · One house</p>
             <h2 className="font-display text-ink leading-[1.02]" style={{ fontSize: "clamp(40px, 5.5vw, 72px)" }}>
-              Composed by mood,<br /><em className="italic">released with intention.</em>
+              Composed by mood,<br /><em className="italic">delivered by design.</em>
             </h2>
           </motion.div>
 
@@ -122,11 +121,11 @@ function HomePage() {
                 dark: true,
               },
               {
-                eyebrow: "Boutique · with Aroma Country",
-                title: "Boutique",
-                kicker: "Collection",
-                copy: "Four forthcoming compositions crafted in collaboration with Aroma Country. Names revealed at launch.",
-                to: "/collections/boutique",
+                eyebrow: "The System",
+                title: "System",
+                kicker: "Essential · Studio · Home · Estate",
+                copy: "Four diffusion systems engineered to carry every Aironé fragrance at the right volume, from personal spaces to whole-home HVAC.",
+                to: "/collections/diffusers",
                 dark: false,
               },
             ].map((card, i) => (
@@ -218,43 +217,7 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 4. BOUTIQUE COLLECTION */}
-      <section className="py-24 lg:py-40 bg-ivory">
-        <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
-          <motion.div {...fadeUp} className="flex items-end justify-between mb-16 gap-8 flex-wrap">
-            <div>
-              <p className="eyebrow mb-5">Boutique Collection</p>
-              <h2 className="font-display text-ink leading-[1.02]" style={{ fontSize: "clamp(40px, 5vw, 64px)" }}>
-                <em className="italic">In collaboration with Aroma Country.</em>
-              </h2>
-              <p className="mt-6 text-smoke max-w-[500px]" style={{ fontSize: 15, lineHeight: 1.7 }}>
-                Four forthcoming compositions crafted with Aroma Country. Names and full profiles revealed at launch.
-              </p>
-            </div>
-            <Link to="/collections/boutique" className="link-champagne text-ink" style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase" }}>
-              Preview the Collection →
-            </Link>
-          </motion.div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-            {boutique.map((p, i) => (
-              <motion.div key={p.slug} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.08 }} className="relative">
-                <span className="absolute top-3 left-3 z-10 bg-noir text-bone px-3 py-1 uppercase" style={{ fontSize: 9, letterSpacing: "0.22em" }}>
-                  Coming Soon
-                </span>
-                <ProductCard product={p} />
-                {p.collaborator && (
-                  <p className="mt-2 text-smoke uppercase px-5" style={{ fontSize: 10, letterSpacing: "0.18em" }}>
-                    with {p.collaborator}
-                  </p>
-                )}
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. THE SYSTEM (hardware band) */}
+      {/* 4. THE SYSTEM (hardware band) */}
       <section className="py-24 lg:py-32 bg-bone border-t border-ash">
         <div className="mx-auto max-w-[1280px] px-6 lg:px-10 grid lg:grid-cols-[1fr_1.4fr] gap-12 lg:gap-20 items-center">
           <motion.div {...fadeUp}>
@@ -294,7 +257,7 @@ function HomePage() {
         </div>
       </section>
 
-      {/* 6. Newsletter */}
+      {/* 5. Newsletter */}
       <section className="bg-noir text-bone py-24 lg:py-40 relative overflow-hidden">
         <div className="hairline-gold absolute top-0 left-0 right-0" />
         <div className="absolute -bottom-1/2 left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full blur-3xl opacity-30 pointer-events-none" style={{ background: "radial-gradient(circle, var(--champagne), transparent 70%)" }} />
@@ -304,7 +267,7 @@ function HomePage() {
             Quiet dispatches on <em className="italic shimmer-gold">scent &amp; space.</em>
           </h2>
           <p className="mt-6 text-bone/60" style={{ fontSize: 14, lineHeight: 1.7 }}>
-            Boutique releases and new fragrances, first.
+            New releases and restocks, first.
           </p>
           <form className="mt-12 flex items-end justify-center gap-6 max-w-[480px] mx-auto" onSubmit={(e) => e.preventDefault()}>
             <input

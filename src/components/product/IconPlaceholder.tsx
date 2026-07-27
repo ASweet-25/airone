@@ -1,19 +1,16 @@
-import { Gift, BookOpen, Image as ImageIcon } from "lucide-react";
+import { BookOpen, Image as ImageIcon } from "lucide-react";
 import type { ProductCategory } from "@/lib/mock-data";
 import sampleScent from "@/assets/sample-scent.jpg";
-import sampleBoutique from "@/assets/sample-boutique.jpg";
 import sampleDiffuser from "@/assets/sample-diffuser.jpg";
 
 type Kind = ProductCategory | "journal" | "inspiration";
 
 const IMAGES: Partial<Record<Kind, string>> = {
   tracks: sampleScent,
-  features: sampleBoutique,
   diffusers: sampleDiffuser,
 };
 
-const FALLBACK_ICONS: Partial<Record<Kind, typeof Gift>> = {
-  "gift-sets": Gift,
+const FALLBACK_ICONS: Partial<Record<Kind, typeof BookOpen>> = {
   journal: BookOpen,
   inspiration: ImageIcon,
 };

@@ -15,7 +15,7 @@ export const Route = createFileRoute("/collections/signature")({
     <CollectionPage
       eyebrow="Aironé Signature"
       title="The Signature line."
-      description="Four signature fragrances for the home. Composed for the rooms that matter — living rooms, bedrooms, offices, and boutique spaces."
+      description="Four signature fragrances for the home. Composed for the rooms that matter — living rooms, bedrooms, offices, and curated spaces."
       products={getProductsByCategory("tracks")}
       breadcrumbLabel="Signature"
     />

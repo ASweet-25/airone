@@ -15,7 +15,7 @@ export const Route = createFileRoute("/samples")({
         <Link
           to="/products/$slug"
           params={{ slug: "the-signature-sampler" }}
-          className="link-champagne text-ink mt-12 inline-block"
+          className="link-champagne text-champagne-light hover:text-champagne inline-block"
           style={{ fontSize: 14 }}
         >
           Order the set →

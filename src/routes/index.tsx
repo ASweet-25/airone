@@ -35,7 +35,7 @@ function HomePage() {
       <Header transparentOnTop />
 
       {/* 1. HERO */}
-      <section className="relative bg-noir text-bone overflow-hidden min-h-[calc(100vh-120px)] flex items-center">
+      <section className="relative bg-noir text-bone overflow-hidden min-h-[520px] lg:min-h-[calc(100vh-120px)] flex items-center">
         <div className="absolute inset-0 opacity-30 pointer-events-none">
           <div className="absolute -top-1/3 -left-1/4 w-[800px] h-[800px] rounded-full blur-3xl" style={{ background: "radial-gradient(circle, var(--champagne-deep), transparent 70%)" }} />
           <div className="absolute -bottom-1/3 -right-1/4 w-[700px] h-[700px] rounded-full blur-3xl" style={{ background: "radial-gradient(circle, var(--ember), transparent 70%)" }} />

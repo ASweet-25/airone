@@ -1,11 +1,3 @@
-import scentVetiver from "@/assets/scent-vetiver.jpg";
-import scentAmberDiffuser from "@/assets/scent-amber-diffuser.jpg";
-import scentCandle from "@/assets/scent-candle.jpg";
-import scentOil from "@/assets/scent-oil.jpg";
-import scentCedarDiffuser from "@/assets/scent-cedar-diffuser.jpg";
-import scentJasmine from "@/assets/scent-jasmine.jpg";
-import scentHandcream from "@/assets/scent-handcream.jpg";
-import scentDiscovery from "@/assets/scent-discovery.jpg";
 import diffJd116Asset from "@/assets/diffuser-jd116.png.asset.json";
 import diffJ326Asset from "@/assets/diffuser-j326.png.asset.json";
 import diffJ316Asset from "@/assets/diffuser-j316.png.asset.json";
@@ -21,12 +13,8 @@ const diffJ316 = diffJ316Asset.url;
 const diffJh333l = diffJh333lAsset.url;
 
 export type ScentFamily = "Citrus" | "Woody" | "Floral" | "Green" | "Oriental" | "Gourmand";
-export type ProductCategory =
-  | "tracks"
-  | "features"
-  | "diffusers"
-  | "gift-sets";
-export type ProductLine = "signature" | "boutique" | "system" | "gift";
+export type ProductCategory = "tracks" | "diffusers";
+export type ProductLine = "signature" | "system";
 
 export interface Product {
   slug: string;
@@ -49,8 +37,7 @@ export interface Product {
   tagline?: string; // "Modern Luxury", "Timeless Woods"
   profile?: string[]; // Chips: e.g. ["Bright Citrus", "Soft Leather", "Warm Woods"]
   perfectFor?: string[]; // Checklist rooms/use-cases
-  collaborator?: string; // For Boutique
-  modelCode?: string; // Legacy SKU for diffusers
+  modelCode?: string; // SKU for diffusers
   comingSoon?: boolean; // Show "Name coming soon" state
 }
 
@@ -173,108 +160,6 @@ export const products: Product[] = [
     gallery: [aironeNo4Asset.url],
   },
 
-  // ─────────── BOUTIQUE COLLECTION (Aroma Country collab) ───────────
-  {
-    slug: "boutique-no-01",
-    name: "Boutique No. 01",
-    numberLabel: "No. 01",
-    tagline: "Name coming soon",
-    category: "features",
-    line: "boutique",
-    collaborator: "Aroma Country",
-    comingSoon: true,
-    type: "Boutique Collection · In collaboration with Aroma Country",
-    family: ["Woody"],
-    intensity: 3,
-    notes: { top: [], heart: [], base: [] },
-    notesShort: "in development",
-    description: "A forthcoming Boutique release with Aroma Country. Name to be announced.",
-    longDescription:
-      "The first of four Boutique compositions crafted in collaboration with Aroma Country. Name and full profile revealed at launch.",
-    price: 220,
-    sizes: [
-      { label: "50ml", price: 220 },
-      { label: "100ml", price: 340 },
-    ],
-    image: scentAmberDiffuser,
-    gallery: [scentAmberDiffuser],
-  },
-  {
-    slug: "boutique-no-02",
-    name: "Boutique No. 02",
-    numberLabel: "No. 02",
-    tagline: "Name coming soon",
-    category: "features",
-    line: "boutique",
-    collaborator: "Aroma Country",
-    comingSoon: true,
-    type: "Boutique Collection · In collaboration with Aroma Country",
-    family: ["Floral"],
-    intensity: 3,
-    notes: { top: [], heart: [], base: [] },
-    notesShort: "in development",
-    description: "A forthcoming Boutique release with Aroma Country. Name to be announced.",
-    longDescription:
-      "The second Boutique composition in the Aroma Country series. Name and full profile revealed at launch.",
-    price: 220,
-    sizes: [
-      { label: "50ml", price: 220 },
-      { label: "100ml", price: 340 },
-    ],
-    image: scentJasmine,
-    gallery: [scentJasmine],
-  },
-  {
-    slug: "boutique-no-03",
-    name: "Boutique No. 03",
-    numberLabel: "No. 03",
-    tagline: "Name coming soon",
-    category: "features",
-    line: "boutique",
-    collaborator: "Aroma Country",
-    comingSoon: true,
-    type: "Boutique Collection · In collaboration with Aroma Country",
-    family: ["Green"],
-    intensity: 2,
-    notes: { top: [], heart: [], base: [] },
-    notesShort: "in development",
-    description: "A forthcoming Boutique release with Aroma Country. Name to be announced.",
-    longDescription:
-      "The third Boutique composition in the Aroma Country series. Name and full profile revealed at launch.",
-    price: 220,
-    sizes: [
-      { label: "50ml", price: 220 },
-      { label: "100ml", price: 340 },
-    ],
-    image: scentVetiver,
-    gallery: [scentVetiver],
-  },
-  {
-    slug: "boutique-no-04",
-    name: "Boutique No. 04",
-    numberLabel: "No. 04",
-    tagline: "Name coming soon",
-    category: "features",
-    line: "boutique",
-    collaborator: "Aroma Country",
-    comingSoon: true,
-    type: "Boutique Collection · In collaboration with Aroma Country",
-    family: ["Oriental"],
-    intensity: 4,
-    notes: { top: [], heart: [], base: [] },
-    notesShort: "in development",
-    description: "A forthcoming Boutique release with Aroma Country. Name to be announced.",
-    longDescription:
-      "The fourth Boutique composition in the Aroma Country series. Name and full profile revealed at launch.",
-    price: 220,
-    sizes: [
-      { label: "50ml", price: 220 },
-      { label: "100ml", price: 340 },
-    ],
-    image: scentOil,
-    gallery: [scentOil],
-  },
-
   // ─────────── THE SYSTEM — DIFFUSERS ───────────
   {
     slug: "airone-essential",
@@ -355,26 +240,6 @@ export const products: Product[] = [
     sizes: [{ label: "Estate", price: 329 }],
     image: diffJ316,
     gallery: [diffJ316],
-  },
-
-  // ─────────── GIFT SETS ───────────
-  {
-    slug: "the-signature-sampler",
-    name: "The Signature Sampler",
-    category: "gift-sets",
-    line: "gift",
-    type: "Discovery Set · Aironé No. 1 – No. 4",
-    family: ["Woody", "Floral", "Oriental"],
-    intensity: 3,
-    notes: { top: [], heart: [], base: [] },
-    notesShort: "four 2ml vials · the signature line",
-    description: "The full Signature line — four 2ml vials of Aironé No. 1 – No. 4.",
-    longDescription:
-      "An introduction to the Aironé Signature line. All four fragrances in 2ml travel vials, in an unbleached paper sleeve sealed with wax.",
-    price: 48,
-    sizes: [{ label: "4 × 2ml", price: 48 }],
-    image: scentDiscovery,
-    gallery: [scentDiscovery],
   },
 ];
 

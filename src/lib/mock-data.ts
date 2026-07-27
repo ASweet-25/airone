@@ -64,10 +64,10 @@ export const products: Product[] = [
     description: "Sophisticated. Effortlessly upscale.",
     longDescription:
       "Designed for those who want their home to feel like a modern boutique hotel—welcoming, refined, and unforgettable.",
-    price: 240,
+    price: 69.99,
     sizes: [
-      { label: "50ml", price: 240 },
-      { label: "100ml", price: 360 },
+      { label: "16 oz", price: 69.99 },
+      { label: "24 oz", price: 136 },
     ],
     image: aironeNo1Asset.url,
     gallery: [aironeNo1Asset.url],
@@ -93,10 +93,10 @@ export const products: Product[] = [
     description: "Warm. Grounded. Refined.",
     longDescription:
       "A sophisticated blend of woods and soft leather that creates depth without overpowering the room. Grounded, quiet, and enduring.",
-    price: 260,
+    price: 69.99,
     sizes: [
-      { label: "50ml", price: 260 },
-      { label: "100ml", price: 390 },
+      { label: "16 oz", price: 69.99 },
+      { label: "24 oz", price: 136 },
     ],
     image: aironeNo2Asset.url,
     gallery: [aironeNo2Asset.url],
@@ -122,10 +122,10 @@ export const products: Product[] = [
     description: "Warm. Elegant. Memorable.",
     longDescription:
       "Created for those who want guests to walk in and immediately ask, “What is that smell?” Rich saffron and almond open the fragrance before jasmine and cedarwood add elegance. The finish is smooth, warm, and unforgettable with ambergris and caramel.",
-    price: 280,
+    price: 69.99,
     sizes: [
-      { label: "50ml", price: 280 },
-      { label: "100ml", price: 420 },
+      { label: "16 oz", price: 69.99 },
+      { label: "24 oz", price: 136 },
     ],
     image: aironeNo3Asset.url,
     gallery: [aironeNo3Asset.url],
@@ -151,10 +151,10 @@ export const products: Product[] = [
     description: "Fresh. Relaxing. Inviting.",
     longDescription:
       "Inspired by the effortless calm of a coastal resort, this fragrance fills the room with bright fruits, soft florals, and a clean woody finish.",
-    price: 220,
+    price: 69.99,
     sizes: [
-      { label: "50ml", price: 220 },
-      { label: "100ml", price: 330 },
+      { label: "16 oz", price: 69.99 },
+      { label: "24 oz", price: 136 },
     ],
     image: aironeNo4Asset.url,
     gallery: [aironeNo4Asset.url],

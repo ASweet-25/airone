@@ -133,8 +133,8 @@ function ProductPage() {
                   <p className="eyebrow mb-3">Perfect For</p>
                   <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-ink" style={{ fontSize: 13 }}>
                     {product.perfectFor.map((room) => (
-                      <li key={room} className="flex items-center gap-2">
-                        <span className="text-champagne">✓</span>
+                      <li key={room} className="flex items-start gap-2">
+                        <span className="text-champagne leading-[1.4] shrink-0">✓</span>
                         {room}
                       </li>
                     ))}

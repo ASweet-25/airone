@@ -23,6 +23,7 @@ export function CollectionPage({
 }) {
   const [activeFamilies, setActiveFamilies] = useState<Set<string>>(new Set());
   const [sort, setSort] = useState("new");
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const filtered = useMemo(() => {
     let list = products;
@@ -50,8 +51,22 @@ export function CollectionPage({
       <EditorialHeader eyebrow={eyebrow} title={title} description={description} />
 
       <section className="py-16 lg:py-24">
-        <div className="mx-auto max-w-[1280px] px-6 lg:px-10 grid lg:grid-cols-[220px_1fr] gap-12 lg:gap-16">
-          <aside className="space-y-10">
+        <div className="mx-auto max-w-[1280px] px-6 lg:px-10 grid lg:grid-cols-[220px_1fr] gap-8 lg:gap-16">
+          <div className="lg:hidden">
+            <button
+              onClick={() => setFiltersOpen((v) => !v)}
+              className="flex w-full items-center justify-between border-y border-ash py-4 text-ink uppercase"
+              style={{ fontSize: 11, letterSpacing: "0.18em" }}
+              aria-expanded={filtersOpen}
+            >
+              <span>
+                Filter{activeFamilies.size > 0 ? ` (${activeFamilies.size})` : ""}
+              </span>
+              <span className={`transition-transform duration-300 ${filtersOpen ? "rotate-180" : ""}`}>⌄</span>
+            </button>
+          </div>
+
+          <aside className={`space-y-10 ${filtersOpen ? "block" : "hidden"} lg:block`}>
             <div>
               <p className="eyebrow mb-5">Scent Family</p>
               <ul className="space-y-3">
@@ -65,7 +80,7 @@ export function CollectionPage({
                         style={{ fontSize: 13 }}
                       >
                         <span
-                          className={`w-3 h-3 border ${on ? "bg-champagne border-champagne" : "border-ink/40"}`}
+                          className={`w-3 h-3 shrink-0 border ${on ? "bg-champagne border-champagne" : "border-ink/40"}`}
                         />
                         <span className={on ? "text-ink" : "text-smoke group-hover:text-ink"}>{f}</span>
                       </button>
@@ -84,15 +99,15 @@ export function CollectionPage({
             </div>
           </aside>
 
-          <div>
-            <div className="flex items-center justify-between mb-10 border-b border-ash pb-5">
-              <p className="text-smoke" style={{ fontSize: 13 }}>
+          <div className="min-w-0">
+            <div className="flex items-center justify-between gap-4 mb-8 lg:mb-10 border-b border-ash pb-5">
+              <p className="text-smoke shrink-0" style={{ fontSize: 13 }}>
                 {filtered.length} {filtered.length === 1 ? "product" : "products"}
               </p>
               <select
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
-                className="bg-transparent text-ink uppercase border-none outline-none cursor-pointer"
+                className="bg-transparent text-ink uppercase border-none outline-none cursor-pointer max-w-[60%] truncate text-right"
                 style={{ fontSize: 11, letterSpacing: "0.18em" }}
               >
                 <option value="new">New</option>
@@ -105,7 +120,7 @@ export function CollectionPage({
             {filtered.length === 0 ? (
               <p className="text-smoke py-20 text-center">Nothing matches that filter.</p>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
                 {filtered.map((p) => (
                   <ProductCard key={p.slug} product={p} />
                 ))}
@@ -114,6 +129,7 @@ export function CollectionPage({
           </div>
         </div>
       </section>
+
 
       <Footer />
     </div>

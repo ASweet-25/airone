@@ -35,7 +35,7 @@ function HomePage() {
       <Header transparentOnTop />
 
       {/* 1. HERO */}
-      <section className="relative bg-noir text-bone overflow-hidden min-h-[calc(100vh-120px)] flex items-center">
+      <section className="relative bg-noir text-bone overflow-hidden min-h-[520px] lg:min-h-[calc(100vh-120px)] flex items-center">
         <div className="absolute inset-0 opacity-30 pointer-events-none">
           <div className="absolute -top-1/3 -left-1/4 w-[800px] h-[800px] rounded-full blur-3xl" style={{ background: "radial-gradient(circle, var(--champagne-deep), transparent 70%)" }} />
           <div className="absolute -bottom-1/3 -right-1/4 w-[700px] h-[700px] rounded-full blur-3xl" style={{ background: "radial-gradient(circle, var(--ember), transparent 70%)" }} />
@@ -43,20 +43,20 @@ function HomePage() {
         <div className="hairline-gold absolute top-0 left-0 right-0" />
         <div className="hairline-gold absolute bottom-0 left-0 right-0" />
 
-        <div className="relative mx-auto max-w-[1280px] w-full px-6 lg:px-10 py-32 grid lg:grid-cols-[1.2fr_0.8fr] gap-16 items-center">
-          <motion.div {...fadeUp}>
-            <p className="eyebrow mb-10 flex items-center gap-3" style={{ color: "var(--champagne-light)" }}>
-              <span className="inline-block w-8 h-px bg-champagne" />
+        <div className="relative mx-auto max-w-[1280px] w-full px-6 lg:px-10 py-20 lg:py-32 grid lg:grid-cols-[1.2fr_0.8fr] gap-16 items-center">
+          <motion.div {...fadeUp} className="min-w-0">
+            <p className="eyebrow mb-6 lg:mb-10 flex items-center gap-3" style={{ color: "var(--champagne-light)" }}>
+              <span className="inline-block w-8 h-px bg-champagne shrink-0" />
               Aironé Signature · MMXXVI
             </p>
-            <h1 className="font-display leading-[0.92]" style={{ fontSize: "clamp(56px, 10vw, 152px)", color: "var(--champagne-light)" }}>
+            <h1 className="font-display leading-[0.92]" style={{ fontSize: "clamp(46px, 10vw, 152px)", color: "var(--champagne-light)" }}>
               <span className="shimmer-gold">The art of</span><br />
               <em className="italic font-normal shimmer-gold">subtle luxury.</em>
             </h1>
-            <p className="mt-12 text-bone/70 max-w-[480px]" style={{ fontSize: 17, lineHeight: 1.7 }}>
+            <p className="mt-6 lg:mt-12 text-bone/70 max-w-[480px]" style={{ fontSize: 16, lineHeight: 1.7 }}>
               Four signature fragrances and the diffusion systems engineered to carry them — from personal spaces to whole-home HVAC.
             </p>
-            <div className="mt-14 flex flex-col sm:flex-row items-start sm:items-center gap-8">
+            <div className="mt-9 lg:mt-14 flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8">
               <Link
                 to="/collections/signature"
                 className="group relative inline-flex items-center gap-3 px-9 py-4 text-noir overflow-hidden transition-all duration-500 hover:brightness-110"

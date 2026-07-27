@@ -18,7 +18,7 @@ export const Route = createFileRoute("/scent-quiz")({
         title="Ninety seconds."
         description="A short series of questions, calibrated by our perfumers, to find the composition that suits you and the room you live in."
       >
-        <Link to="/" className="link-champagne text-ink mt-12 inline-block" style={{ fontSize: 14 }}>
+        <Link to="/collections/signature" className="link-champagne text-champagne-light hover:text-champagne inline-block" style={{ fontSize: 14 }}>
           Begin →
         </Link>
       </EditorialHeader>

@@ -81,7 +81,7 @@ function ProductPage() {
       />
 
       <section className="py-12 lg:py-20">
-        <div className="mx-auto max-w-[1280px] px-6 lg:px-10 grid lg:grid-cols-[60%_40%] gap-12 lg:gap-20">
+        <div className="mx-auto max-w-[1280px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-12 lg:gap-20">
           <div className="space-y-3">
             {product.gallery.map((src, i) => (
               <div
@@ -133,8 +133,8 @@ function ProductPage() {
                   <p className="eyebrow mb-3">Perfect For</p>
                   <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-ink" style={{ fontSize: 13 }}>
                     {product.perfectFor.map((room) => (
-                      <li key={room} className="flex items-center gap-2">
-                        <span className="text-champagne">✓</span>
+                      <li key={room} className="flex items-start gap-2">
+                        <span className="text-champagne leading-[1.4] shrink-0">✓</span>
                         {room}
                       </li>
                     ))}

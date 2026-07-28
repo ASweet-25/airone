@@ -10,14 +10,6 @@ const COLS = [
     ],
   },
   {
-    head: "Trade",
-    links: [
-      { label: "Wholesale", to: "/trade" },
-      { label: "Stockists", to: "/stockists" },
-      { label: "Hospitality", to: "/trade" },
-    ],
-  },
-  {
     head: "About",
     links: [
       { label: "Our Story", to: "/story" },

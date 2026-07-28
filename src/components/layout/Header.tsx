@@ -25,7 +25,6 @@ const NAV: NavGroup[] = [
     children: [
       { label: "Our story", to: "/story", sub: "The house" },
       { label: "Scent quiz", to: "/scent-quiz", sub: "Find your atmosphere" },
-      { label: "Trade & stockists", to: "/trade", sub: "For professionals" },
     ],
   },
   { label: "Journal", to: "/journal" },

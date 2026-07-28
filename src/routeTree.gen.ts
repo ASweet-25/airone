@@ -9,9 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TradeRouteImport } from './routes/trade'
 import { Route as StoryRouteImport } from './routes/story'
-import { Route as StockistsRouteImport } from './routes/stockists'
 import { Route as ScentQuizRouteImport } from './routes/scent-quiz'
 import { Route as SamplesRouteImport } from './routes/samples'
 import { Route as CartRouteImport } from './routes/cart'
@@ -25,19 +23,9 @@ import { Route as CollectionsSignatureRouteImport } from './routes/collections.s
 import { Route as CollectionsDiffusersRouteImport } from './routes/collections.diffusers'
 import { Route as AccountLoginRouteImport } from './routes/account.login'
 
-const TradeRoute = TradeRouteImport.update({
-  id: '/trade',
-  path: '/trade',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const StoryRoute = StoryRouteImport.update({
   id: '/story',
   path: '/story',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const StockistsRoute = StockistsRouteImport.update({
-  id: '/stockists',
-  path: '/stockists',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ScentQuizRoute = ScentQuizRouteImport.update({
@@ -106,9 +94,7 @@ export interface FileRoutesByFullPath {
   '/cart': typeof CartRoute
   '/samples': typeof SamplesRoute
   '/scent-quiz': typeof ScentQuizRoute
-  '/stockists': typeof StockistsRoute
   '/story': typeof StoryRoute
-  '/trade': typeof TradeRoute
   '/account/login': typeof AccountLoginRoute
   '/collections/diffusers': typeof CollectionsDiffusersRoute
   '/collections/signature': typeof CollectionsSignatureRoute
@@ -123,9 +109,7 @@ export interface FileRoutesByTo {
   '/cart': typeof CartRoute
   '/samples': typeof SamplesRoute
   '/scent-quiz': typeof ScentQuizRoute
-  '/stockists': typeof StockistsRoute
   '/story': typeof StoryRoute
-  '/trade': typeof TradeRoute
   '/account/login': typeof AccountLoginRoute
   '/collections/diffusers': typeof CollectionsDiffusersRoute
   '/collections/signature': typeof CollectionsSignatureRoute
@@ -141,9 +125,7 @@ export interface FileRoutesById {
   '/cart': typeof CartRoute
   '/samples': typeof SamplesRoute
   '/scent-quiz': typeof ScentQuizRoute
-  '/stockists': typeof StockistsRoute
   '/story': typeof StoryRoute
-  '/trade': typeof TradeRoute
   '/account/login': typeof AccountLoginRoute
   '/collections/diffusers': typeof CollectionsDiffusersRoute
   '/collections/signature': typeof CollectionsSignatureRoute
@@ -160,9 +142,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/samples'
     | '/scent-quiz'
-    | '/stockists'
     | '/story'
-    | '/trade'
     | '/account/login'
     | '/collections/diffusers'
     | '/collections/signature'
@@ -177,9 +157,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/samples'
     | '/scent-quiz'
-    | '/stockists'
     | '/story'
-    | '/trade'
     | '/account/login'
     | '/collections/diffusers'
     | '/collections/signature'
@@ -194,9 +172,7 @@ export interface FileRouteTypes {
     | '/cart'
     | '/samples'
     | '/scent-quiz'
-    | '/stockists'
     | '/story'
-    | '/trade'
     | '/account/login'
     | '/collections/diffusers'
     | '/collections/signature'
@@ -212,9 +188,7 @@ export interface RootRouteChildren {
   CartRoute: typeof CartRoute
   SamplesRoute: typeof SamplesRoute
   ScentQuizRoute: typeof ScentQuizRoute
-  StockistsRoute: typeof StockistsRoute
   StoryRoute: typeof StoryRoute
-  TradeRoute: typeof TradeRoute
   AccountLoginRoute: typeof AccountLoginRoute
   CollectionsDiffusersRoute: typeof CollectionsDiffusersRoute
   CollectionsSignatureRoute: typeof CollectionsSignatureRoute
@@ -227,25 +201,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/trade': {
-      id: '/trade'
-      path: '/trade'
-      fullPath: '/trade'
-      preLoaderRoute: typeof TradeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/story': {
       id: '/story'
       path: '/story'
       fullPath: '/story'
       preLoaderRoute: typeof StoryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/stockists': {
-      id: '/stockists'
-      path: '/stockists'
-      fullPath: '/stockists'
-      preLoaderRoute: typeof StockistsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/scent-quiz': {
@@ -340,9 +300,7 @@ const rootRouteChildren: RootRouteChildren = {
   CartRoute: CartRoute,
   SamplesRoute: SamplesRoute,
   ScentQuizRoute: ScentQuizRoute,
-  StockistsRoute: StockistsRoute,
   StoryRoute: StoryRoute,
-  TradeRoute: TradeRoute,
   AccountLoginRoute: AccountLoginRoute,
   CollectionsDiffusersRoute: CollectionsDiffusersRoute,
   CollectionsSignatureRoute: CollectionsSignatureRoute,
@@ -355,12 +313,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

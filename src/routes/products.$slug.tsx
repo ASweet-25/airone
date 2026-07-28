@@ -225,7 +225,6 @@ function ProductPage() {
               {[
                 { id: "notes", label: "Notes" },
                 { id: "ingredients", label: "Ingredients" },
-                { id: "use", label: "How to Use" },
                 { id: "shipping", label: "Shipping & Returns" },
               ].map((acc) => {
                 const open = openAccordion === acc.id;
@@ -256,8 +255,6 @@ function ProductPage() {
                           </div>
                         ) : acc.id === "ingredients" ? (
                           "Plant-derived alcohol, fragrance composition, water. No phthalates, parabens, or animal-derived ingredients."
-                        ) : acc.id === "use" ? (
-                          "Apply to pulse points or unstoppered in a still room. Avoid direct sunlight."
                         ) : (
                           "Shipped within 2 business days. Returns accepted unopened within 30 days."
                         )}

@@ -225,7 +225,6 @@ function ProductPage() {
               {[
                 { id: "notes", label: "Notes" },
                 { id: "ingredients", label: "Ingredients" },
-                { id: "shipping", label: "Shipping & Returns" },
               ].map((acc) => {
                 const open = openAccordion === acc.id;
                 return (
@@ -253,10 +252,8 @@ function ProductPage() {
                               </div>
                             ))}
                           </div>
-                        ) : acc.id === "ingredients" ? (
-                          "Plant-derived alcohol, fragrance composition, water. No phthalates, parabens, or animal-derived ingredients."
                         ) : (
-                          "Shipped within 2 business days. Returns accepted unopened within 30 days."
+                          "Plant-derived alcohol, fragrance composition, water. No phthalates, parabens, or animal-derived ingredients."
                         )}
                       </div>
                     )}

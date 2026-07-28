@@ -71,13 +71,6 @@ export function Header({ transparentOnTop = false }: { transparentOnTop?: boolea
 
   return (
     <>
-      <div className="bg-ash">
-        <div className="mx-auto max-w-[1280px] px-6 py-2 text-center" style={{ fontSize: 11, letterSpacing: "0.18em" }}>
-          <span className="text-ink/80 uppercase">
-            Complimentary shipping on orders over $150 <span className="text-champagne mx-2">·</span> Sample pack $7
-          </span>
-        </div>
-      </div>
       <header
         className={cn(
           "sticky top-0 z-40 transition-colors duration-500",

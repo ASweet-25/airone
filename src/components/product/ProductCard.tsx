@@ -9,12 +9,12 @@ export function ProductCard({ product }: { product: Product }) {
       params={{ slug: product.slug }}
       className="group block bg-ivory relative transition-all duration-500 hover:shadow-elevated"
     >
-      <div className="aspect-square overflow-hidden flex items-center justify-center p-[10%] relative" style={{ background: "radial-gradient(ellipse at 50% 60%, var(--ivory) 0%, var(--bone) 100%)" }}>
+      <div className="aspect-square overflow-hidden flex items-center justify-center p-[4%] relative" style={{ background: "radial-gradient(ellipse at 50% 60%, var(--ivory) 0%, var(--bone) 100%)" }}>
         <div className="absolute inset-x-8 bottom-6 h-2 rounded-full opacity-30 blur-md transition-opacity duration-500 group-hover:opacity-60" style={{ background: "var(--gradient-gold)" }} />
         {product.category === "diffusers" || product.image?.startsWith("/__l5e/") ? (
           <img src={product.image} alt={product.name} loading="lazy" className="w-full h-full object-contain transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]" />
         ) : (
-          <IconPlaceholder kind={product.category} size={72} className="!bg-transparent transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]" />
+          <IconPlaceholder kind={product.category} size={96} className="!bg-transparent transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]" />
         )}
       </div>
       <div className="px-4 sm:px-5 pb-6 pt-3 flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">

@@ -83,7 +83,7 @@ function HomePage() {
               className="relative hidden lg:flex items-center justify-center"
             >
               <div className="absolute inset-0 rounded-full blur-3xl opacity-40" style={{ background: "radial-gradient(circle, var(--champagne), transparent 65%)" }} />
-              <div className="relative aspect-[3/4] w-full max-w-[420px] flex items-center justify-center p-10 bg-bone/[0.03] border border-champagne/20 backdrop-blur-sm float-slow">
+              <div className="relative aspect-[3/4] w-full max-w-[520px] flex items-center justify-center p-6 bg-bone/[0.03] border border-champagne/20 backdrop-blur-sm float-slow">
                 <img
                   src={heroProduct.image}
                   alt={heroProduct.name}
@@ -200,13 +200,13 @@ function HomePage() {
                   {card.dark && (
                     <div className="absolute -top-20 -right-20 w-[300px] h-[300px] rounded-full blur-3xl opacity-30 pointer-events-none" style={{ background: "radial-gradient(circle, var(--champagne), transparent 70%)" }} />
                   )}
-                  <div className="relative flex-1 flex items-center justify-center p-8 overflow-hidden">
+                  <div className="relative flex-1 flex items-center justify-center p-6 overflow-hidden">
                     {card.image && (
                       <img
                         src={card.image}
                         alt={card.title}
                         loading="lazy"
-                        className="w-full h-full max-w-[260px] object-contain transition-transform duration-700 group-hover:scale-[1.05]"
+                        className="w-full h-full max-w-[340px] object-contain transition-transform duration-700 group-hover:scale-[1.05]"
                       />
                     )}
                   </div>

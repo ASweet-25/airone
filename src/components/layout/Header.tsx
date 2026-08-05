@@ -20,14 +20,8 @@ const NAV: NavGroup[] = [
       { label: "The System", to: "/collections/diffusers", sub: "Essential · Studio · Home · Estate" },
     ],
   },
-  {
-    label: "The Ritual",
-    children: [
-      { label: "Our story", to: "/story", sub: "The house" },
-      { label: "Scent quiz", to: "/scent-quiz", sub: "Find your atmosphere" },
-    ],
-  },
-  { label: "Journal", to: "/journal" },
+  { label: "Scent Quiz", to: "/scent-quiz" },
+  { label: "Our Story", to: "/story" },
 ];
 
 export function Header({ transparentOnTop = false }: { transparentOnTop?: boolean }) {

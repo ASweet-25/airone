@@ -15,6 +15,9 @@ const diffJh333l = diffJh333lAsset.url;
 export type ScentFamily = "Citrus" | "Woody" | "Floral" | "Green" | "Oriental" | "Gourmand";
 export type ProductCategory = "tracks" | "diffusers";
 export type ProductLine = "signature" | "system";
+export type SpaceTag = "Bedroom" | "Bathroom" | "HVAC" | "Lobby" | "Entryway";
+
+export const SPACE_TAGS: SpaceTag[] = ["Bedroom", "Bathroom", "HVAC", "Lobby", "Entryway"];
 
 export interface Product {
   slug: string;
@@ -37,7 +40,9 @@ export interface Product {
   tagline?: string; // "Modern Luxury", "Timeless Woods"
   profile?: string[]; // Chips: e.g. ["Bright Citrus", "Soft Leather", "Warm Woods"]
   perfectFor?: string[]; // Checklist rooms/use-cases
-  modelCode?: string; // SKU for diffusers
+  spaces?: SpaceTag[]; // Where the system is best used
+  recommendedSize?: string; // Fragrance bottle size a system takes
+  inspiration?: { line: string; caption: string; tint: string }; // Per-scent inspiration panel
   comingSoon?: boolean; // Show "Name coming soon" state
 }
 
@@ -64,10 +69,11 @@ export const products: Product[] = [
     description: "Sophisticated. Effortlessly upscale.",
     longDescription:
       "Designed for those who want their home to feel like a modern boutique hotel—welcoming, refined, and unforgettable.",
-    price: 69.99,
+    inspiration: { line: "Marble, morning light, and the door held open for you.", caption: "Modern Luxury — the arrival", tint: "linear-gradient(135deg, rgba(214,178,110,0.30), rgba(120,90,50,0.10))" },
+    price: 79,
     sizes: [
-      { label: "16 oz", price: 69.99 },
-      { label: "24 oz", price: 136 },
+      { label: "8 oz", price: 79 },
+      { label: "16 oz", price: 120 },
     ],
     image: aironeNo1Asset.url,
     gallery: [aironeNo1Asset.url],
@@ -93,10 +99,11 @@ export const products: Product[] = [
     description: "Warm. Grounded. Refined.",
     longDescription:
       "A sophisticated blend of woods and soft leather that creates depth without overpowering the room. Grounded, quiet, and enduring.",
-    price: 69.99,
+    inspiration: { line: "A library at dusk. Leather, resin, and no need to speak.", caption: "Timeless Woods — the study", tint: "linear-gradient(135deg, rgba(96,72,48,0.55), rgba(28,24,20,0.20))" },
+    price: 79,
     sizes: [
-      { label: "16 oz", price: 69.99 },
-      { label: "24 oz", price: 136 },
+      { label: "8 oz", price: 79 },
+      { label: "16 oz", price: 120 },
     ],
     image: aironeNo2Asset.url,
     gallery: [aironeNo2Asset.url],
@@ -122,10 +129,11 @@ export const products: Product[] = [
     description: "Warm. Elegant. Memorable.",
     longDescription:
       "Created for those who want guests to walk in and immediately ask, “What is that smell?” Rich saffron and almond open the fragrance before jasmine and cedarwood add elegance. The finish is smooth, warm, and unforgettable with ambergris and caramel.",
-    price: 69.99,
+    inspiration: { line: "The last hour of a long dinner, when nobody wants to leave.", caption: "Lasting Impression — the after-hours", tint: "linear-gradient(135deg, rgba(184,74,50,0.35), rgba(214,178,110,0.18))" },
+    price: 79,
     sizes: [
-      { label: "16 oz", price: 69.99 },
-      { label: "24 oz", price: 136 },
+      { label: "8 oz", price: 79 },
+      { label: "16 oz", price: 120 },
     ],
     image: aironeNo3Asset.url,
     gallery: [aironeNo3Asset.url],
@@ -151,10 +159,11 @@ export const products: Product[] = [
     description: "Fresh. Relaxing. Inviting.",
     longDescription:
       "Inspired by the effortless calm of a coastal resort, this fragrance fills the room with bright fruits, soft florals, and a clean woody finish.",
-    price: 69.99,
+    inspiration: { line: "Salt on the windowsill, linen drying, the sea two streets away.", caption: "Coastal Retreat — the open window", tint: "linear-gradient(135deg, rgba(120,160,170,0.35), rgba(240,240,235,0.12))" },
+    price: 79,
     sizes: [
-      { label: "16 oz", price: 69.99 },
-      { label: "24 oz", price: 136 },
+      { label: "8 oz", price: 79 },
+      { label: "16 oz", price: 120 },
     ],
     image: aironeNo4Asset.url,
     gallery: [aironeNo4Asset.url],
@@ -164,11 +173,12 @@ export const products: Product[] = [
   {
     slug: "airone-essential",
     name: "Aironé Essential",
-    modelCode: "J-D116",
     category: "diffusers",
     line: "system",
     type: "Personal Nebulizing Diffuser",
-    family: ["Woody"],
+    family: [],
+    spaces: ["Bedroom", "Bathroom", "Entryway"],
+    recommendedSize: "8 oz",
     intensity: 2,
     perfectFor: ["Bedrooms", "Studies", "Personal Spaces"],
     notes: { top: [], heart: [], base: [] },
@@ -184,11 +194,12 @@ export const products: Product[] = [
   {
     slug: "airone-studio",
     name: "Aironé Studio",
-    modelCode: "J326",
     category: "diffusers",
     line: "system",
     type: "Desktop Diffuser",
-    family: ["Woody"],
+    family: [],
+    spaces: ["Bedroom", "Entryway", "Lobby"],
+    recommendedSize: "8 oz",
     intensity: 3,
     perfectFor: ["Home Offices", "Studios", "Retail Counters"],
     notes: { top: [], heart: [], base: [] },
@@ -204,11 +215,12 @@ export const products: Product[] = [
   {
     slug: "airone-home",
     name: "Aironé Home",
-    modelCode: "H333L",
     category: "diffusers",
     line: "system",
     type: "Whole-Home HVAC Diffuser",
-    family: ["Woody"],
+    family: [],
+    spaces: ["HVAC", "Bedroom", "Bathroom"],
+    recommendedSize: "16 oz",
     intensity: 5,
     perfectFor: ["Whole-Home Scenting", "Residential HVAC"],
     notes: { top: [], heart: [], base: [] },
@@ -224,11 +236,12 @@ export const products: Product[] = [
   {
     slug: "airone-estate",
     name: "Aironé Estate",
-    modelCode: "J316",
     category: "diffusers",
     line: "system",
     type: "Lobby & Estate Aroma Tower",
-    family: ["Woody"],
+    family: [],
+    spaces: ["Lobby", "Entryway", "HVAC"],
+    recommendedSize: "16 oz",
     intensity: 4,
     perfectFor: ["Grand Entryways", "Estates", "Hotel Lobbies"],
     notes: { top: [], heart: [], base: [] },
@@ -242,6 +255,23 @@ export const products: Product[] = [
     gallery: [diffJ316],
   },
 ];
+
+/** Fragrance bottle sizes map to the systems they are meant to feed. */
+export const SIZE_TO_SYSTEMS: Record<string, string[]> = {
+  "8 oz": ["airone-essential", "airone-studio"],
+  "16 oz": ["airone-home", "airone-estate"],
+};
+
+export const getSystemsForSize = (sizeLabel: string) =>
+  products.filter((p) => (SIZE_TO_SYSTEMS[sizeLabel] ?? []).includes(p.slug));
+
+export const getFragrancesForSystem = (slug: string) => {
+  const sys = products.find((p) => p.slug === slug);
+  const size = sys?.recommendedSize ?? "8 oz";
+  return products
+    .filter((p) => p.category === "tracks")
+    .map((p) => ({ product: p, size: p.sizes.find((s) => s.label === size) ?? p.sizes[0] }));
+};
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 export const getProductsByCategory = (cat: ProductCategory) =>

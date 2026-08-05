@@ -14,7 +14,8 @@ import {
   type ProductCategory,
 } from "@/lib/mock-data";
 import { useCart } from "@/lib/cart-context";
-import { IconPlaceholder } from "@/components/product/IconPlaceholder";
+import { ProductGallery } from "@/components/product/ProductGallery";
+import { SwipeRow } from "@/components/ui/SwipeRow";
 
 const CATEGORY_META: Record<ProductCategory, { label: string; to: string }> = {
   tracks: { label: "Signature", to: "/collections/signature" },

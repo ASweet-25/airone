@@ -414,7 +414,31 @@ function ProductPage() {
         </section>
       )}
 
+      {/* Sticky mobile add-to-bag */}
+      <div
+        className="fixed inset-x-0 z-30 border-t border-ash bg-bone/95 px-4 py-3 backdrop-blur-md lg:hidden"
+        style={{ bottom: "calc(64px + env(safe-area-inset-bottom))" }}
+      >
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-ink" style={{ fontSize: 13 }}>{product.name}</p>
+            <p className="text-smoke" style={{ fontSize: 12 }}>
+              {size.label} · ${finalPrice.toFixed(2).replace(/\.00$/, "")}
+            </p>
+          </div>
+          <button
+            onClick={() => addItem(product, size.label, finalPrice, qty)}
+            className="h-12 shrink-0 bg-ink px-6 uppercase text-bone transition-colors hover:bg-ember"
+            style={{ fontSize: 11, letterSpacing: "0.2em" }}
+          >
+            Add to bag
+          </button>
+        </div>
+      </div>
+
+      <div className="pb-24 lg:pb-0" />
       <Footer />
+
     </div>
   );
 }

@@ -20,10 +20,19 @@ export const Route = createFileRoute("/cart")({
             <>
               <ul className="border-t border-ash">
                 {items.map((i) => (
-                  <li key={i.product.slug + i.size} className="flex justify-between py-6 border-b border-ash">
-                    <div>
+                  <li key={i.product.slug + i.size} className="flex justify-between gap-5 py-6 border-b border-ash">
+                    <div className="flex gap-5">
+                      <div className="w-20 h-20 bg-ivory flex items-center justify-center text-champagne shrink-0 overflow-hidden">
+                        {i.product.image ? (
+                          <img src={i.product.image} alt={i.product.name} className="w-full h-full object-contain p-1" loading="lazy" />
+                        ) : (
+                          <span className="font-display text-lg">{i.product.name.slice(0, 2).toUpperCase()}</span>
+                        )}
+                      </div>
+                      <div>
                       <p className="font-display text-2xl">{i.product.name}</p>
                       <p className="text-smoke" style={{ fontSize: 13 }}>{i.size} × {i.quantity}</p>
+                      </div>
                     </div>
                     <p className="text-ink">${(i.price * i.quantity).toFixed(0)}</p>
                   </li>

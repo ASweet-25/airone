@@ -151,11 +151,12 @@ function HomePage() {
             </Link>
           </motion.div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+          <SwipeRow columns={4}>
             {system.map((product) => (
               <ProductCard key={product.slug} product={product} />
             ))}
-          </div>
+          </SwipeRow>
+
         </div>
       </section>
 

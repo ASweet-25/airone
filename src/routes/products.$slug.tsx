@@ -14,7 +14,8 @@ import {
   type ProductCategory,
 } from "@/lib/mock-data";
 import { useCart } from "@/lib/cart-context";
-import { IconPlaceholder } from "@/components/product/IconPlaceholder";
+import { ProductGallery } from "@/components/product/ProductGallery";
+import { SwipeRow } from "@/components/ui/SwipeRow";
 
 const CATEGORY_META: Record<ProductCategory, { label: string; to: string }> = {
   tracks: { label: "Signature", to: "/collections/signature" },
@@ -95,21 +96,13 @@ function ProductPage() {
 
       <section className="py-12 lg:py-20">
         <div className="mx-auto max-w-[1280px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-12 lg:gap-20">
-          <div className="space-y-3">
-            {product.gallery.map((src, i) => (
-              <div
-                key={i}
-                className="aspect-[4/5] bg-ivory overflow-hidden flex items-center justify-center p-[3%] relative"
-                style={{ background: "radial-gradient(ellipse at 50% 60%, var(--ivory) 0%, var(--bone) 100%)" }}
-              >
-                {isSystem || src?.startsWith("/__l5e/") ? (
-                  <img src={src} alt={product.name} loading={i === 0 ? "eager" : "lazy"} className="w-full h-full object-contain" />
-                ) : (
-                  <IconPlaceholder kind={product.category} size={160} />
-                )}
-              </div>
-            ))}
-          </div>
+          <ProductGallery
+            gallery={product.gallery}
+            name={product.name}
+            category={product.category}
+            useImages={isSystem}
+          />
+
 
           <div className="lg:sticky lg:top-28 lg:self-start space-y-8">
             <div>
@@ -354,7 +347,7 @@ function ProductPage() {
             </p>
           </div>
           {isSystem ? (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-8">
+            <SwipeRow columns={4}>
               {systemPairs.map(({ product: f, size: s }) => (
                 <div key={f.slug}>
                   <ProductCard product={f} />
@@ -363,14 +356,15 @@ function ProductPage() {
                   </p>
                 </div>
               ))}
-            </div>
+            </SwipeRow>
           ) : (
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-8">
+            <SwipeRow columns={3}>
               {pairs.map((p) => (
                 <ProductCard key={p.slug} product={p} />
               ))}
-            </div>
+            </SwipeRow>
           )}
+
         </div>
       </section>
 
@@ -420,7 +414,31 @@ function ProductPage() {
         </section>
       )}
 
+      {/* Sticky mobile add-to-bag */}
+      <div
+        className="fixed inset-x-0 z-30 border-t border-ash bg-bone/95 px-4 py-3 backdrop-blur-md lg:hidden"
+        style={{ bottom: "calc(64px + env(safe-area-inset-bottom))" }}
+      >
+        <div className="flex items-center gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-ink" style={{ fontSize: 13 }}>{product.name}</p>
+            <p className="text-smoke" style={{ fontSize: 12 }}>
+              {size.label} · ${finalPrice.toFixed(2).replace(/\.00$/, "")}
+            </p>
+          </div>
+          <button
+            onClick={() => addItem(product, size.label, finalPrice, qty)}
+            className="h-12 shrink-0 bg-ink px-6 uppercase text-bone transition-colors hover:bg-ember"
+            style={{ fontSize: 11, letterSpacing: "0.2em" }}
+          >
+            Add to bag
+          </button>
+        </div>
+      </div>
+
+      <div className="pb-24 lg:pb-0" />
       <Footer />
+
     </div>
   );
 }

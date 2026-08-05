@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ProductCard } from "@/components/product/ProductCard";
 import { getProductsByCategory } from "@/lib/mock-data";
+import { SwipeRow } from "@/components/ui/SwipeRow";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -121,11 +122,12 @@ function HomePage() {
             </Link>
           </motion.div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+          <SwipeRow columns={4}>
             {signature.map((product) => (
               <ProductCard key={product.slug} product={product} />
             ))}
-          </div>
+          </SwipeRow>
+
         </div>
       </section>
 
@@ -149,11 +151,12 @@ function HomePage() {
             </Link>
           </motion.div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+          <SwipeRow columns={4}>
             {system.map((product) => (
               <ProductCard key={product.slug} product={product} />
             ))}
-          </div>
+          </SwipeRow>
+
         </div>
       </section>
 
@@ -245,23 +248,24 @@ function HomePage() {
             systems, restock alerts on Aironé No. 1–4, subscriber-only offers, and short notes on
             how to scent a space well. Unsubscribe in one click, any time. We never share your email.
           </p>
-          <form className="mt-12 flex items-end justify-center gap-6 max-w-[480px] mx-auto" onSubmit={(e) => e.preventDefault()}>
+          <form className="mt-10 lg:mt-12 flex flex-col sm:flex-row sm:items-end justify-center gap-5 sm:gap-6 max-w-[480px] mx-auto" onSubmit={(e) => e.preventDefault()}>
             <input
               type="email"
               required
               placeholder="your email address"
               aria-label="Email address"
-              className="flex-1 bg-transparent border-b border-bone/30 focus:border-champagne outline-none pb-2 text-bone placeholder:text-bone/40"
+              className="flex-1 h-12 sm:h-auto bg-transparent border-b border-bone/30 focus:border-champagne outline-none pb-2 text-bone placeholder:text-bone/40 text-center sm:text-left"
               style={{ fontSize: 15 }}
             />
             <button
               type="submit"
-              className="text-bone hover:text-champagne-light uppercase border-b border-champagne pb-2 shrink-0"
-              style={{ fontSize: 12, letterSpacing: "0.18em" }}
+              className="h-12 px-7 text-noir uppercase shrink-0 transition-all hover:brightness-110"
+              style={{ fontSize: 12, letterSpacing: "0.18em", background: "var(--gradient-gold-soft)" }}
             >
               Sign me up
             </button>
           </form>
+
         </motion.div>
       </section>
 

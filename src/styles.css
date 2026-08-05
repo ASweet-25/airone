@@ -223,3 +223,19 @@
   50% { transform: translateY(-12px); }
 }
 .float-slow { animation: float-slow 7s ease-in-out infinite; }
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* Leave room for the mobile tab bar so footers/CTAs are never covered. */
+@media (max-width: 1023px) {
+  body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+}
+
+/* Comfortable tap targets on touch devices */
+@media (hover: none) {
+  button, a { -webkit-tap-highlight-color: transparent; }
+}

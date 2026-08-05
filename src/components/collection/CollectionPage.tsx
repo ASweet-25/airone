@@ -3,7 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { EditorialHeader } from "@/components/layout/EditorialHeader";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ProductCard } from "@/components/product/ProductCard";
-import type { Product } from "@/lib/mock-data";
+import { SPACE_TAGS, type Product } from "@/lib/mock-data";
 import { useMemo, useState } from "react";
 
 const FAMILIES = ["Citrus", "Woody", "Floral", "Green", "Oriental", "Gourmand"] as const;
@@ -14,13 +14,18 @@ export function CollectionPage({
   description,
   products,
   breadcrumbLabel,
+  filterBy = "family",
 }: {
   eyebrow: string;
   title: string;
   description: string;
   products: Product[];
   breadcrumbLabel?: string;
+  filterBy?: "family" | "space";
 }) {
+  const bySpace = filterBy === "space";
+  const facetLabel = bySpace ? "Best Used In" : "Scent Family";
+  const facetOptions: readonly string[] = bySpace ? SPACE_TAGS : FAMILIES;
   const [activeFamilies, setActiveFamilies] = useState<Set<string>>(new Set());
   const [sort, setSort] = useState("new");
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -28,12 +33,14 @@ export function CollectionPage({
   const filtered = useMemo(() => {
     let list = products;
     if (activeFamilies.size > 0) {
-      list = list.filter((p) => p.family.some((f) => activeFamilies.has(f)));
+      list = list.filter((p) =>
+        (bySpace ? (p.spaces ?? []) : p.family).some((f) => activeFamilies.has(f)),
+      );
     }
     if (sort === "low") list = [...list].sort((a, b) => a.price - b.price);
     if (sort === "high") list = [...list].sort((a, b) => b.price - a.price);
     return list;
-  }, [products, activeFamilies, sort]);
+  }, [products, activeFamilies, sort, bySpace]);
 
   const toggle = (f: string) => {
     setActiveFamilies((prev) => {
@@ -68,9 +75,9 @@ export function CollectionPage({
 
           <aside className={`space-y-10 ${filtersOpen ? "block" : "hidden"} lg:block`}>
             <div>
-              <p className="eyebrow mb-5">Scent Family</p>
+              <p className="eyebrow mb-5">{facetLabel}</p>
               <ul className="space-y-3">
-                {FAMILIES.map((f) => {
+                {facetOptions.map((f) => {
                   const on = activeFamilies.has(f);
                   return (
                     <li key={f}>

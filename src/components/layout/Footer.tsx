@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Instagram, Github } from "lucide-react";
+import { Instagram } from "lucide-react";
 
 const COLS = [
   {
@@ -60,17 +60,11 @@ export function Footer() {
 
         <div className="mt-20 pt-8 border-t border-champagne/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <p className="text-bone/50" style={{ fontSize: 11, letterSpacing: "0.05em" }}>
-            © 2026 Aironé Maison. All rights reserved.
+            © 2026 Aironé. All rights reserved.
           </p>
           <div className="flex items-center gap-5 text-bone/70">
-            <a href="#" aria-label="Instagram" className="hover:text-champagne-light transition-colors">
+            <a href="https://www.instagram.com/airone_collection" target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-champagne-light transition-colors">
               <Instagram size={16} strokeWidth={1.25} />
-            </a>
-            <a href="#" aria-label="Pinterest" className="hover:text-champagne-light transition-colors">
-              <Github size={16} strokeWidth={1.25} />
-            </a>
-            <a href="#" aria-label="TikTok" className="hover:text-champagne-light transition-colors">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
             </a>
           </div>
           <span className="text-bone/50" style={{ fontSize: 11, letterSpacing: "0.22em" }}>

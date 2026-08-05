@@ -47,7 +47,7 @@ function HomePage() {
           <motion.div {...fadeUp} className="min-w-0">
             <p className="eyebrow mb-6 lg:mb-10 flex items-center gap-3" style={{ color: "var(--champagne-light)" }}>
               <span className="inline-block w-8 h-px bg-champagne shrink-0" />
-              Aironé Signature · MMXXVI
+              Aironé Signature
             </p>
             <h1 className="font-display leading-[0.92]" style={{ fontSize: "clamp(46px, 10vw, 152px)", color: "var(--champagne-light)" }}>
               <span className="shimmer-gold">The art of</span><br />
@@ -134,7 +134,7 @@ function HomePage() {
         <div className="hairline-gold absolute top-0 left-0 right-0" />
         <div className="absolute inset-0 opacity-40 pointer-events-none" style={{ background: "radial-gradient(ellipse 60% 50% at 50% 0%, rgba(184,147,90,0.25), transparent 70%)" }} />
         <div className="mx-auto max-w-[1280px] px-6 lg:px-10 relative">
-          <motion.div {...fadeUp} className="flex items-end justify-between mb-16 gap-8 flex-wrap">
+          <motion.div {...fadeUp} className="mb-16 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 lg:gap-12">
             <div className="max-w-[640px]">
               <p className="eyebrow mb-5" style={{ color: "var(--champagne-light)" }}>The System</p>
               <h2 className="font-display leading-[1.02]" style={{ fontSize: "clamp(40px, 5.5vw, 72px)", color: "var(--champagne-light)" }}>
@@ -144,7 +144,7 @@ function HomePage() {
                 Four diffusion systems — Essential, Studio, Home, and Estate — designed for every scale, from a bedside table to a hotel lobby.
               </p>
             </div>
-            <Link to="/collections/diffusers" className="link-champagne text-champagne-light hover:text-bone" style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+            <Link to="/collections/diffusers" className="link-champagne text-champagne-light hover:text-bone shrink-0 self-start lg:self-end lg:pb-1" style={{ fontSize: 12, letterSpacing: "0.08em", textTransform: "uppercase" }}>
               Explore the System →
             </Link>
           </motion.div>
@@ -239,26 +239,30 @@ function HomePage() {
         <div className="hairline-gold absolute top-0 left-0 right-0" />
         <div className="absolute -bottom-1/2 left-1/2 -translate-x-1/2 w-[800px] h-[800px] rounded-full blur-3xl opacity-30 pointer-events-none" style={{ background: "radial-gradient(circle, var(--champagne), transparent 70%)" }} />
         <motion.div {...fadeUp} className="relative text-center px-6 max-w-[640px] mx-auto">
-          <p className="eyebrow mb-8" style={{ color: "var(--champagne-light)" }}>The Journal</p>
+          <p className="eyebrow mb-8" style={{ color: "var(--champagne-light)" }}>The Aironé List</p>
           <h2 className="font-display leading-[1.05]" style={{ fontSize: "clamp(36px, 4.5vw, 56px)" }}>
-            Quiet dispatches on <em className="italic shimmer-gold">scent &amp; space.</em>
+            Join the <em className="italic shimmer-gold">Aironé list.</em>
           </h2>
-          <p className="mt-6 text-bone/60" style={{ fontSize: 14, lineHeight: 1.7 }}>
-            New releases and restocks, first.
+          <p className="mt-6 text-bone/70 max-w-[520px] mx-auto" style={{ fontSize: 15, lineHeight: 1.8 }}>
+            One email or two a month — no more. You&apos;ll get first access to new fragrances and
+            systems, restock alerts on Aironé No. 1–4, subscriber-only offers, and short notes on
+            how to scent a space well. Unsubscribe in one click, any time. We never share your email.
           </p>
           <form className="mt-12 flex items-end justify-center gap-6 max-w-[480px] mx-auto" onSubmit={(e) => e.preventDefault()}>
             <input
               type="email"
-              placeholder="your email"
+              required
+              placeholder="your email address"
+              aria-label="Email address"
               className="flex-1 bg-transparent border-b border-bone/30 focus:border-champagne outline-none pb-2 text-bone placeholder:text-bone/40"
               style={{ fontSize: 15 }}
             />
             <button
               type="submit"
-              className="text-bone hover:text-champagne-light uppercase border-b border-champagne pb-2"
+              className="text-bone hover:text-champagne-light uppercase border-b border-champagne pb-2 shrink-0"
               style={{ fontSize: 12, letterSpacing: "0.18em" }}
             >
-              Subscribe
+              Sign me up
             </button>
           </form>
         </motion.div>

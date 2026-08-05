@@ -39,8 +39,8 @@ export function EditorialHeader({
           </p>
         )}
         <h1
-          className="font-display leading-[0.95] shimmer-gold"
-          style={{ fontSize: "clamp(48px, 8vw, 104px)", color: "var(--champagne-light)" }}
+          className="font-display leading-[1.08] shimmer-gold max-w-full"
+          style={{ fontSize: "clamp(44px, 7.5vw, 96px)", color: "var(--champagne-light)" }}
         >
           {title.split(/(\s+)/).map((chunk, i, arr) => {
             const isLastWord = i === arr.length - 1 && chunk.trim().length > 0;

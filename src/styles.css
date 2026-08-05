@@ -212,6 +212,10 @@
   color: transparent;
   -webkit-text-fill-color: transparent;
   animation: shimmer 8s linear infinite;
+  /* keep italic overhang + descenders from being clipped */
+  display: inline-block;
+  padding: 0.08em 0.1em 0.14em;
+  margin: -0.08em -0.1em -0.14em;
 }
 
 @keyframes float-slow {

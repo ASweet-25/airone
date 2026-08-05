@@ -10,7 +10,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "AIRONÉ — Signature Fragrance & Scent Systems" },
-      { name: "description", content: "Shop Aironé Signature fragrances No. 1–4 and the diffusion systems — Essential, Studio, Home, and Estate — engineered to carry them." },
+      { name: "description", content: "Shop Aironé Signature fragrance refills No. 1–4 and the diffusion systems — Essential, Studio, Home, and Estate — engineered to carry them." },
       { property: "og:title", content: "AIRONÉ — Signature Fragrance & Scent Systems" },
       { property: "og:description", content: "Signature fragrances and the diffusion systems engineered to carry them." },
     ],
@@ -55,7 +55,7 @@ function HomePage() {
               <em className="italic font-normal shimmer-gold">subtle luxury.</em>
             </h1>
             <p className="mt-6 lg:mt-12 text-bone/70 max-w-[480px]" style={{ fontSize: 16, lineHeight: 1.7 }}>
-              Four signature fragrances and the diffusion systems engineered to carry them — from personal spaces to whole-home HVAC.
+              Four signature fragrance refills and the diffusion systems engineered to carry them — from personal spaces to whole-home HVAC.
             </p>
             <div className="mt-9 lg:mt-14 flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8">
               <Link
@@ -176,7 +176,7 @@ function HomePage() {
                 eyebrow: "Aironé Signature",
                 title: "Signature",
                 kicker: "No. 1 – No. 4",
-                copy: "Signature fragrances for the home. Modern Luxury, Timeless Woods, Lasting Impression, and Coastal Retreat.",
+                copy: "Signature fragrance refills for the Aironé system. Modern Luxury, Timeless Woods, Lasting Impression, and Coastal Retreat.",
                 to: "/collections/signature",
                 dark: true,
                 image: signature[0]?.image,
@@ -185,7 +185,7 @@ function HomePage() {
                 eyebrow: "The System",
                 title: "System",
                 kicker: "Essential · Studio · Home · Estate",
-                copy: "Diffusion systems engineered to carry every Aironé fragrance at the right volume, from personal spaces to whole-home HVAC.",
+                copy: "Diffusion systems engineered to carry every Aironé fragrance refill at the right volume, from personal spaces to whole-home HVAC.",
                 to: "/collections/diffusers",
                 dark: false,
                 image: system[0]?.image,

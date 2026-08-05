@@ -150,7 +150,7 @@ function ProductPage() {
 
             {/* Sizes */}
             <div>
-              <p className="eyebrow mb-4">Size</p>
+              <p className="eyebrow mb-4">Refill Size</p>
               <div className="flex flex-wrap gap-2">
                 {product.sizes.map((s) => {
                   const active = s.label === size.label;
@@ -172,7 +172,7 @@ function ProductPage() {
                 <p className="text-smoke mt-4" style={{ fontSize: 12, lineHeight: 1.7 }}>
                   {size.label === "8 oz"
                     ? "Recommended for the Aironé Essential and Aironé Studio systems."
-                    : "Recommended for the Aironé Home and Aironé Estate systems. One 16 oz bottle fills roughly half the canister — two bottles fill it completely."}
+                    : "Recommended for the Aironé Home and Aironé Estate systems. One 16 oz refill fills roughly half the canister — two refills fill it completely."}
                 </p>
               )}
             </div>
@@ -233,7 +233,7 @@ function ProductPage() {
               <div className="border-t border-ash">
                 {[
                   { id: "notes", label: "Notes" },
-                  { id: "sizing", label: "Which bottle size?" },
+                  { id: "sizing", label: "Which refill size?" },
                 ].map((acc) => {
                   const open = openAccordion === acc.id;
                   return (
@@ -264,10 +264,10 @@ function ProductPage() {
                           ) : (
                             <ul className="space-y-3">
                               {[
-                                "The 8 oz bottle is recommended for the Aironé Essential and Aironé Studio systems.",
-                                "The 8 oz bottle is not recommended for the larger Aironé Home and Aironé Estate systems.",
-                                "One 16 oz bottle fills approximately half of the Home or Estate canister.",
-                                "Two 16 oz bottles are needed to completely fill the canister.",
+                                "The 8 oz refill is recommended for the Aironé Essential and Aironé Studio systems.",
+                                "The 8 oz refill is not recommended for the larger Aironé Home and Aironé Estate systems.",
+                                "One 16 oz refill fills approximately half of the Home or Estate canister.",
+                                "Two 16 oz refills are needed to completely fill the canister.",
                               ].map((line) => (
                                 <li key={line} className="flex items-start gap-3">
                                   <span className="text-champagne leading-[1.5] shrink-0">✓</span>
@@ -342,7 +342,7 @@ function ProductPage() {
             <p className="eyebrow">Pairs With</p>
             <p className="text-smoke mt-3" style={{ fontSize: 14 }}>
               {isSystem
-                ? `Every Aironé fragrance in the ${product.recommendedSize} bottle — the size this system takes.`
+                ? `Every Aironé fragrance refill in the ${product.recommendedSize} bottle — the size this system takes.`
                 : `Systems built for the ${size.label} bottle you selected.`}
             </p>
           </div>

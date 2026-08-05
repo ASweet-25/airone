@@ -259,7 +259,7 @@ function HomePage() {
             />
             <button
               type="submit"
-              className="h-12 px-7 text-noir uppercase shrink-0 transition-all hover:brightness-110 sm:h-auto sm:px-0 sm:bg-none sm:text-bone sm:hover:text-champagne-light sm:border-b sm:border-champagne sm:pb-2"
+              className="h-12 px-7 text-noir uppercase shrink-0 transition-all hover:brightness-110"
               style={{ fontSize: 12, letterSpacing: "0.18em", background: "var(--gradient-gold-soft)" }}
             >
               Sign me up

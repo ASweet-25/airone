@@ -185,7 +185,7 @@ function HomePage() {
                 copy: "Diffusion systems engineered to carry every Aironé fragrance at the right volume, from personal spaces to whole-home HVAC.",
                 to: "/collections/diffusers",
                 dark: false,
-                image: system[3]?.image,
+                image: system[0]?.image,
               },
             ].map((card, i) => (
               <motion.div key={card.title} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.08 }}>
@@ -200,13 +200,13 @@ function HomePage() {
                   {card.dark && (
                     <div className="absolute -top-20 -right-20 w-[300px] h-[300px] rounded-full blur-3xl opacity-30 pointer-events-none" style={{ background: "radial-gradient(circle, var(--champagne), transparent 70%)" }} />
                   )}
-                  <div className="relative flex-1 flex items-center justify-center p-6 overflow-hidden">
+                  <div className="relative flex-1 min-h-[240px] flex items-center justify-center p-6 overflow-hidden">
                     {card.image && (
                       <img
                         src={card.image}
                         alt={card.title}
                         loading="lazy"
-                        className="w-full h-full max-w-[340px] object-contain transition-transform duration-700 group-hover:scale-[1.05]"
+                        className="max-h-[260px] w-auto max-w-[340px] object-contain transition-transform duration-700 group-hover:scale-[1.05]"
                       />
                     )}
                   </div>
@@ -214,10 +214,7 @@ function HomePage() {
                     <p className="eyebrow mb-3" style={card.dark ? { color: "var(--champagne-light)" } : undefined}>
                       {card.eyebrow}
                     </p>
-                    <p className="uppercase mb-3" style={{ fontSize: 11, letterSpacing: "0.22em", opacity: 0.55 }}>
-                      Aironé {card.title}
-                    </p>
-                    <h3 className="font-display leading-[0.95]" style={{ fontSize: "clamp(44px, 5.5vw, 76px)" }}>
+                    <h3 className="font-display leading-[1.02]" style={{ fontSize: "clamp(30px, 3.4vw, 48px)" }}>
                       <em className="italic font-normal">{card.kicker}.</em>
                     </h3>
                     <p className="mt-5 max-w-[380px]" style={{ fontSize: 14, lineHeight: 1.65, opacity: 0.75 }}>

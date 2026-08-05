@@ -191,7 +191,7 @@ function HomePage() {
               <motion.div key={card.title} {...fadeUp} transition={{ ...fadeUp.transition, delay: i * 0.08 }}>
                 <Link
                   to={card.to}
-                  className={`group block aspect-[4/3] border transition-all duration-500 hover:shadow-elevated relative overflow-hidden flex flex-col ${
+                  className={`group block h-full min-h-[520px] border transition-all duration-500 hover:shadow-elevated relative overflow-hidden flex flex-col ${
                     card.dark
                       ? "bg-noir text-bone border-champagne/20 hover:border-champagne"
                       : "bg-ivory text-ink border-ash hover:border-ink"

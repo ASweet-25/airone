@@ -95,21 +95,13 @@ function ProductPage() {
 
       <section className="py-12 lg:py-20">
         <div className="mx-auto max-w-[1280px] px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-12 lg:gap-20">
-          <div className="space-y-3">
-            {product.gallery.map((src, i) => (
-              <div
-                key={i}
-                className="aspect-[4/5] bg-ivory overflow-hidden flex items-center justify-center p-[3%] relative"
-                style={{ background: "radial-gradient(ellipse at 50% 60%, var(--ivory) 0%, var(--bone) 100%)" }}
-              >
-                {isSystem || src?.startsWith("/__l5e/") ? (
-                  <img src={src} alt={product.name} loading={i === 0 ? "eager" : "lazy"} className="w-full h-full object-contain" />
-                ) : (
-                  <IconPlaceholder kind={product.category} size={160} />
-                )}
-              </div>
-            ))}
-          </div>
+          <ProductGallery
+            gallery={product.gallery}
+            name={product.name}
+            category={product.category}
+            useImages={isSystem}
+          />
+
 
           <div className="lg:sticky lg:top-28 lg:self-start space-y-8">
             <div>

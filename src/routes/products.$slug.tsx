@@ -5,7 +5,14 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
 import { ProductCard } from "@/components/product/ProductCard";
-import { getProduct, products, type Product, type ProductCategory } from "@/lib/mock-data";
+import {
+  getProduct,
+  products,
+  getSystemsForSize,
+  getFragrancesForSystem,
+  type Product,
+  type ProductCategory,
+} from "@/lib/mock-data";
 import { useCart } from "@/lib/cart-context";
 import { IconPlaceholder } from "@/components/product/IconPlaceholder";
 
@@ -61,7 +68,13 @@ function ProductPage() {
   const [subscribe, setSubscribe] = useState(false);
   const [openAccordion, setOpenAccordion] = useState<string | null>("notes");
   const finalPrice = subscribe ? size.price * 0.85 : size.price;
-  const pairs = products.filter((p) => p.slug !== product.slug).slice(0, 3);
+
+  const isSystem = product.category === "diffusers";
+
+  // Pairings adapt to the selection: a fragrance size suggests the systems it feeds,
+  // a system suggests every fragrance in the bottle size it takes.
+  const pairs = isSystem ? [] : getSystemsForSize(size.label);
+  const systemPairs = isSystem ? getFragrancesForSystem(product.slug) : [];
 
   const cat = CATEGORY_META[product.category];
   const siblings = products.filter((p) => p.category === product.category);
@@ -89,7 +102,7 @@ function ProductPage() {
                 className="aspect-[4/5] bg-ivory overflow-hidden flex items-center justify-center p-[3%] relative"
                 style={{ background: "radial-gradient(ellipse at 50% 60%, var(--ivory) 0%, var(--bone) 100%)" }}
               >
-                {product.category === "diffusers" || src?.startsWith("/__l5e/") ? (
+                {isSystem || src?.startsWith("/__l5e/") ? (
                   <img src={src} alt={product.name} loading={i === 0 ? "eager" : "lazy"} className="w-full h-full object-contain" />
                 ) : (
                   <IconPlaceholder kind={product.category} size={160} />
@@ -101,7 +114,7 @@ function ProductPage() {
           <div className="lg:sticky lg:top-28 lg:self-start space-y-8">
             <div>
               <p className="eyebrow mb-5">
-                {product.tagline ?? product.family.join(" · ")}
+                {product.tagline ?? product.type}
               </p>
               <h1 className="font-display text-ink leading-[1.02]" style={{ fontSize: "clamp(40px, 5vw, 56px)" }}>
                 {product.name}
@@ -109,11 +122,6 @@ function ProductPage() {
               {product.comingSoon && (
                 <p className="mt-4 inline-block px-3 py-1 border border-champagne text-champagne uppercase" style={{ fontSize: 10, letterSpacing: "0.22em" }}>
                   Name coming soon
-                </p>
-              )}
-              {product.modelCode && (
-                <p className="text-smoke mt-3" style={{ fontSize: 12, letterSpacing: "0.06em" }}>
-                  Model: {product.modelCode}
                 </p>
               )}
               <p className="text-smoke mt-4" style={{ fontSize: 14, lineHeight: 1.7 }}>
@@ -142,7 +150,7 @@ function ProductPage() {
                 </div>
               )}
               <p className="text-ink mt-6" style={{ fontSize: 18 }}>
-                ${finalPrice.toFixed(0)}
+                ${finalPrice.toFixed(2).replace(/\.00$/, "")}
               </p>
             </div>
 
@@ -167,10 +175,17 @@ function ProductPage() {
                   );
                 })}
               </div>
+              {!isSystem && (
+                <p className="text-smoke mt-4" style={{ fontSize: 12, lineHeight: 1.7 }}>
+                  {size.label === "8 oz"
+                    ? "Recommended for the Aironé Essential and Aironé Studio systems."
+                    : "Recommended for the Aironé Home and Aironé Estate systems. One 16 oz bottle fills roughly half the canister — two bottles fill it completely."}
+                </p>
+              )}
             </div>
 
-            {/* Subscribe — not available for diffusers/systems */}
-            {product.category !== "diffusers" && (
+            {/* Subscribe — not available for systems */}
+            {!isSystem && (
               <div className="border border-ash">
                 {[
                   { id: "once", label: "One-time purchase", sub: `$${size.price}` },
@@ -220,126 +235,142 @@ function ProductPage() {
               Free shipping over $150 · Returns within 30 days
             </p>
 
-            {/* Accordions */}
-            <div className="border-t border-ash">
-              {[
-                { id: "notes", label: "Notes" },
-                { id: "ingredients", label: "Ingredients" },
-              ].map((acc) => {
-                const open = openAccordion === acc.id;
+            {/* Accordions — fragrances only */}
+            {!isSystem && (
+              <div className="border-t border-ash">
+                {[
+                  { id: "notes", label: "Notes" },
+                  { id: "sizing", label: "Which bottle size?" },
+                ].map((acc) => {
+                  const open = openAccordion === acc.id;
+                  return (
+                    <div key={acc.id} className="border-b border-ash">
+                      <button
+                        onClick={() => setOpenAccordion(open ? null : acc.id)}
+                        className="w-full flex items-center justify-between py-5 text-ink"
+                        style={{ fontSize: 13, letterSpacing: "0.05em" }}
+                      >
+                        <span className="uppercase">{acc.label}</span>
+                        <span className="text-champagne">
+                          {open ? <Minus size={14} strokeWidth={1.5} /> : <Plus size={14} strokeWidth={1.5} />}
+                        </span>
+                      </button>
+                      {open && (
+                        <div className="pb-6 text-smoke" style={{ fontSize: 14, lineHeight: 1.7 }}>
+                          {acc.id === "notes" ? (
+                            <div className="space-y-3">
+                              {(["top", "heart", "base"] as const).map((k) => (
+                                <div key={k} className="flex gap-6">
+                                  <span className="eyebrow w-16 pt-1">{k}</span>
+                                  <span className="flex-1 border-l border-ash pl-6 text-ink">
+                                    {product.notes[k].join(", ") || "—"}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            <ul className="space-y-3">
+                              {[
+                                "The 8 oz bottle is recommended for the Aironé Essential and Aironé Studio systems.",
+                                "The 8 oz bottle is not recommended for the larger Aironé Home and Aironé Estate systems.",
+                                "One 16 oz bottle fills approximately half of the Home or Estate canister.",
+                                "Two 16 oz bottles are needed to completely fill the canister.",
+                              ].map((line) => (
+                                <li key={line} className="flex items-start gap-3">
+                                  <span className="text-champagne leading-[1.5] shrink-0">✓</span>
+                                  <span className="text-ink">{line}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Inspiration — fragrances only, tuned to the scent */}
+      {!isSystem && product.inspiration && (
+        <section className="relative py-32 bg-noir text-bone overflow-hidden">
+          <div className="absolute inset-0 opacity-70 pointer-events-none" style={{ background: product.inspiration.tint }} />
+          <div className="relative flex items-center justify-center">
+            <div className="text-center max-w-[680px] px-6">
+              <p className="eyebrow mb-6" style={{ color: "var(--champagne-light)" }}>The Inspiration</p>
+              <p className="font-display italic" style={{ fontSize: "clamp(28px, 3vw, 40px)", lineHeight: 1.3 }}>
+                “{product.inspiration.line}”
+              </p>
+              <p className="mt-8 uppercase text-bone/60" style={{ fontSize: 11, letterSpacing: "0.22em" }}>
+                {product.inspiration.caption}
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Scent profile — fragrances only */}
+      {!isSystem && (
+        <section className="py-24 lg:py-32 bg-ivory">
+          <div className="mx-auto max-w-[840px] px-6 lg:px-10">
+            <p className="eyebrow mb-10 text-center">Scent Profile</p>
+            <div className="space-y-8">
+              {(["top", "heart", "base"] as const).map((tier) => {
+                const dots = product.intensity;
                 return (
-                  <div key={acc.id} className="border-b border-ash">
-                    <button
-                      onClick={() => setOpenAccordion(open ? null : acc.id)}
-                      className="w-full flex items-center justify-between py-5 text-ink"
-                      style={{ fontSize: 13, letterSpacing: "0.05em" }}
-                    >
-                      <span className="uppercase">{acc.label}</span>
-                      <span className="text-champagne">
-                        {open ? <Minus size={14} strokeWidth={1.5} /> : <Plus size={14} strokeWidth={1.5} />}
-                      </span>
-                    </button>
-                    {open && (
-                      <div className="pb-6 text-smoke" style={{ fontSize: 14, lineHeight: 1.7 }}>
-                        {acc.id === "notes" ? (
-                          <div className="space-y-3">
-                            {(["top", "heart", "base"] as const).map((k) => (
-                              <div key={k} className="flex gap-6">
-                                <span className="eyebrow w-16 pt-1">{k}</span>
-                                <span className="flex-1 border-l border-ash pl-6 text-ink">
-                                  {product.notes[k].join(", ") || "—"}
-                                </span>
-                              </div>
-                            ))}
-                          </div>
-                        ) : (
-                          "Plant-derived alcohol, fragrance composition, water. No phthalates, parabens, or animal-derived ingredients."
-                        )}
-                      </div>
-                    )}
+                  <div key={tier} className="grid grid-cols-[80px_1fr_auto] items-center gap-6 border-b border-ash pb-6">
+                    <span className="eyebrow">{tier}</span>
+                    <div className="flex gap-2">
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <span
+                          key={n}
+                          className={`w-2 h-2 rounded-full ${n <= dots ? "bg-champagne" : "bg-ash"}`}
+                        />
+                      ))}
+                    </div>
+                    <span className="text-ink" style={{ fontSize: 14 }}>
+                      {product.notes[tier].join(", ") || "—"}
+                    </span>
                   </div>
                 );
               })}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* Inspiration */}
-      <section className="relative py-32 bg-noir text-bone overflow-hidden">
-        <div className="absolute inset-0 opacity-20 pointer-events-none" style={{ background: "radial-gradient(circle at 50% 50%, var(--champagne), transparent 70%)" }} />
-        <div className="relative flex items-center justify-center">
-          <div className="text-center max-w-[640px] px-6">
-            <p className="eyebrow mb-6" style={{ color: "var(--champagne-light)" }}>The Inspiration</p>
-            <p className="font-display italic" style={{ fontSize: "clamp(28px, 3vw, 40px)", lineHeight: 1.3 }}>
-              "An empty room after rain. The smell that stays."
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Scent profile */}
-      <section className="py-24 lg:py-32 bg-ivory">
-        <div className="mx-auto max-w-[840px] px-6 lg:px-10">
-          <p className="eyebrow mb-10 text-center">Scent Profile</p>
-          <div className="space-y-8">
-            {(["top", "heart", "base"] as const).map((tier) => {
-              const dots = product.intensity;
-              return (
-                <div key={tier} className="grid grid-cols-[80px_1fr_auto] items-center gap-6 border-b border-ash pb-6">
-                  <span className="eyebrow">{tier}</span>
-                  <div className="flex gap-2">
-                    {[1, 2, 3, 4, 5].map((n) => (
-                      <span
-                        key={n}
-                        className={`w-2 h-2 rounded-full ${n <= dots ? "bg-champagne" : "bg-ash"}`}
-                      />
-                    ))}
-                  </div>
-                  <span className="text-ink" style={{ fontSize: 14 }}>
-                    {product.notes[tier].join(", ") || "—"}
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Pairs with */}
+      {/* Pairs with — adapts to selection */}
       <section className="py-24 lg:py-32">
         <div className="mx-auto max-w-[1280px] px-6 lg:px-10">
-          <p className="eyebrow mb-10">Pairs With</p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8">
-            {pairs.map((p) => (
-              <ProductCard key={p.slug} product={p} />
-            ))}
+          <div className="mb-10">
+            <p className="eyebrow">Pairs With</p>
+            <p className="text-smoke mt-3" style={{ fontSize: 14 }}>
+              {isSystem
+                ? `Every Aironé fragrance in the ${product.recommendedSize} bottle — the size this system takes.`
+                : `Systems built for the ${size.label} bottle you selected.`}
+            </p>
           </div>
-        </div>
-      </section>
-
-      {/* Reviews */}
-      <section className="py-24 lg:py-32 bg-ivory">
-        <div className="mx-auto max-w-[840px] px-6 lg:px-10">
-          <div className="flex items-center justify-between mb-12">
-            <p className="eyebrow">Reviews</p>
-            <span className="text-smoke" style={{ fontSize: 13 }}>★★★★★ 4.8 · 286 reviews</span>
-          </div>
-          <div className="space-y-12">
-            {[
-              { q: "It does not announce itself. It simply changes the air.", n: "Annika R. · verified" },
-              { q: "I have worn three drops of this every day for a month.", n: "Theo M. · verified" },
-            ].map((r) => (
-              <figure key={r.n}>
-                <blockquote className="font-display italic text-ink" style={{ fontSize: 28, lineHeight: 1.3 }}>
-                  "{r.q}"
-                </blockquote>
-                <figcaption className="mt-5 text-smoke" style={{ fontSize: 12, letterSpacing: "0.1em" }}>
-                  — {r.n}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          {isSystem ? (
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-8">
+              {systemPairs.map(({ product: f, size: s }) => (
+                <div key={f.slug}>
+                  <ProductCard product={f} />
+                  <p className="mt-2 text-smoke" style={{ fontSize: 12, letterSpacing: "0.06em" }}>
+                    {s.label} · ${s.price}
+                  </p>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-8">
+              {pairs.map((p) => (
+                <ProductCard key={p.slug} product={p} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

@@ -69,6 +69,8 @@ function RootComponent() {
     <CartProvider>
       <Outlet />
       <CartDrawer />
+      <MobileTabBar />
+      <NewsletterPopup />
     </CartProvider>
   );
 }

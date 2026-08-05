@@ -347,7 +347,7 @@ function ProductPage() {
             </p>
           </div>
           {isSystem ? (
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-8">
+            <SwipeRow columns={4}>
               {systemPairs.map(({ product: f, size: s }) => (
                 <div key={f.slug}>
                   <ProductCard product={f} />
@@ -356,14 +356,15 @@ function ProductPage() {
                   </p>
                 </div>
               ))}
-            </div>
+            </SwipeRow>
           ) : (
-            <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-8">
+            <SwipeRow columns={3}>
               {pairs.map((p) => (
                 <ProductCard key={p.slug} product={p} />
               ))}
-            </div>
+            </SwipeRow>
           )}
+
         </div>
       </section>
 

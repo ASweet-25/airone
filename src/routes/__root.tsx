@@ -2,6 +2,8 @@ import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/r
 import appCss from "../styles.css?url";
 import { CartProvider } from "@/lib/cart-context";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { MobileTabBar } from "@/components/layout/MobileTabBar";
+import { NewsletterPopup } from "@/components/ui/NewsletterPopup";
 
 function NotFoundComponent() {
   return (

@@ -41,7 +41,7 @@ export interface Product {
   profile?: string[]; // Chips: e.g. ["Bright Citrus", "Soft Leather", "Warm Woods"]
   perfectFor?: string[]; // Checklist rooms/use-cases
   spaces?: SpaceTag[]; // Where the system is best used
-  recommendedSize?: string; // Fragrance bottle size a system takes
+  recommendedSize?: string; // Fragrance refill bottle size a system takes
   inspiration?: { line: string; caption: string; tint: string }; // Per-scent inspiration panel
   comingSoon?: boolean; // Show "Name coming soon" state
 }
@@ -55,7 +55,7 @@ export const products: Product[] = [
     tagline: "Modern Luxury",
     category: "tracks",
     line: "signature",
-    type: "Signature Fragrance",
+    type: "Signature Fragrance Refill",
     family: ["Citrus", "Woody"],
     intensity: 3,
     profile: ["Bright Citrus", "Soft Leather", "Warm Woods"],
@@ -85,7 +85,7 @@ export const products: Product[] = [
     tagline: "Timeless Woods",
     category: "tracks",
     line: "signature",
-    type: "Signature Fragrance",
+    type: "Signature Fragrance Refill",
     family: ["Woody", "Oriental"],
     intensity: 4,
     profile: ["Sandalwood", "Cedar", "Leather", "Amber"],
@@ -115,7 +115,7 @@ export const products: Product[] = [
     tagline: "Lasting Impression",
     category: "tracks",
     line: "signature",
-    type: "Signature Fragrance",
+    type: "Signature Fragrance Refill",
     family: ["Oriental", "Gourmand"],
     intensity: 5,
     profile: ["Warm", "Elegant", "Smooth", "Addictive"],
@@ -145,7 +145,7 @@ export const products: Product[] = [
     tagline: "Coastal Retreat",
     category: "tracks",
     line: "signature",
-    type: "Signature Fragrance",
+    type: "Signature Fragrance Refill",
     family: ["Floral", "Green"],
     intensity: 3,
     profile: ["Fresh Fruit", "Soft Florals", "Clean Woods"],
@@ -256,7 +256,7 @@ export const products: Product[] = [
   },
 ];
 
-/** Fragrance bottle sizes map to the systems they are meant to feed. */
+/** Fragrance refill bottle sizes map to the systems they refill. */
 export const SIZE_TO_SYSTEMS: Record<string, string[]> = {
   "8 oz": ["airone-essential", "airone-studio"],
   "16 oz": ["airone-home", "airone-estate"],

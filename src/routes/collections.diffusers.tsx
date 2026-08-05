@@ -13,7 +13,7 @@ export const Route = createFileRoute("/collections/diffusers")({
     <CollectionPage
       eyebrow="The System"
       title="The System."
-      description="Four diffusion systems engineered to carry Aironé fragrance at the right volume — from personal spaces to whole-home HVAC."
+      description="Four diffusion systems engineered to carry Aironé fragrance refills at the right volume — from personal spaces to whole-home HVAC."
       products={getProductsByCategory("diffusers")}
       breadcrumbLabel="The System"
       filterBy="space"

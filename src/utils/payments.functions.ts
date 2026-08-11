@@ -4,6 +4,7 @@ import {
   createStripeClient,
   getStripeErrorMessage,
 } from "@/lib/stripe.server";
+import { FLAT_SHIPPING, FREE_SHIPPING_THRESHOLD } from "@/lib/commerce";
 
 interface CheckoutLineInput {
   priceId: string;

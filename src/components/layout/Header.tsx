@@ -178,9 +178,6 @@ export function Header({ transparentOnTop = false }: { transparentOnTop?: boolea
             <button aria-label="Search" className="hidden sm:block hover:text-champagne transition-colors">
               <Search size={18} strokeWidth={1.25} />
             </button>
-            <Link to="/account/login" aria-label="Account" className="hover:text-champagne transition-colors" style={{ fontSize: 13, letterSpacing: "0.05em" }}>
-              Account
-            </Link>
             <button
               aria-label="Cart"
               onClick={open}

@@ -31,13 +31,59 @@ interface CartContextValue {
   bundleDiscount: number;
   bundleCount: number;
   total: number;
+  clear: () => void;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
 
+/** Rehydrates a stored bag against the live catalog so prices are never stale. */
+function readStored(): CartItem[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as { slug: string; size: string; quantity: number }[];
+    if (!Array.isArray(parsed)) return [];
+    const items: CartItem[] = [];
+    for (const entry of parsed) {
+      const product = catalog.find((p) => p.slug === entry.slug);
+      if (!product) continue;
+      const size = product.sizes.find((s) => s.label === entry.size);
+      if (!size) continue;
+      const quantity = Math.min(20, Math.max(1, Math.round(Number(entry.quantity) || 1)));
+      items.push({ product, size: size.label, price: size.price, quantity });
+    }
+    return items;
+  } catch {
+    return [];
+  }
+}
+
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
+  const [hydrated, setHydrated] = useState(false);
+
+  // Hydrate after mount so SSR markup and first client render always match.
+  useEffect(() => {
+    setItems(readStored());
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      window.localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(
+          items.map((i) => ({ slug: i.product.slug, size: i.size, quantity: i.quantity })),
+        ),
+      );
+    } catch {
+      /* storage unavailable (private mode) — bag stays in memory */
+    }
+  }, [items, hydrated]);
+
 
   const addItem = useCallback(
     (product: Product, size: string, price: number, quantity = 1) => {

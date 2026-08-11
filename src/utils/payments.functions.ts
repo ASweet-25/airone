@@ -15,14 +15,33 @@ type PortalResult = { url: string } | { error: string };
 type SummaryResult =
   | {
       email: string | null;
-      isSubscription: boolean;
-      manageToken: string | null;
       amountTotal: number | null;
       currency: string | null;
     }
   | { error: string };
 
+
 const ID_RE = /^[a-zA-Z0-9_-]+$/;
+
+const BULK_MIN_ITEMS = 3;
+const BULK_COUPON_ID = "airone_bulk15";
+
+/** 15%-off-entire-order coupon, created once per Stripe environment. */
+async function ensureBulkCoupon(stripe: ReturnType<typeof createStripeClient>): Promise<string> {
+  try {
+    const existing = await stripe.coupons.retrieve(BULK_COUPON_ID);
+    return existing.id;
+  } catch {
+    const created = await stripe.coupons.create({
+      id: BULK_COUPON_ID,
+      name: "Bulk order — 15% off",
+      percent_off: 15,
+      duration: "once",
+    });
+    return created.id;
+  }
+}
+
 
 async function mintPortalToken(
   email: string,
@@ -75,29 +94,29 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
         }),
       );
 
-      const hasRecurring = resolved.some((r) => r.price.type === "recurring");
-      const mode = hasRecurring ? "subscription" : "payment";
+      const first = resolved[0].price;
+      const productId =
+        typeof first.product === "string" ? first.product : (first.product as any).id;
+      const product = await stripe.products.retrieve(productId);
+      const description =
+        resolved.length > 1 ? `${product.name} + ${resolved.length - 1} more` : product.name;
 
-      let description: string | undefined;
-      if (!hasRecurring) {
-        const first = resolved[0].price;
-        const productId =
-          typeof first.product === "string" ? first.product : (first.product as any).id;
-        const product = await stripe.products.retrieve(productId);
-        description =
-          resolved.length > 1 ? `${product.name} + ${resolved.length - 1} more` : product.name;
-      }
+      // 15% off the entire purchase when 3 or more items are bought.
+      const totalQuantity = resolved.reduce((sum, r) => sum + r.quantity, 0);
+      const discounts =
+        totalQuantity >= BULK_MIN_ITEMS
+          ? [{ coupon: await ensureBulkCoupon(stripe) }]
+          : undefined;
 
       const session = await stripe.checkout.sessions.create({
         line_items: resolved.map((r) => ({ price: r.price.id, quantity: r.quantity })),
-        mode,
+        mode: "payment",
         ui_mode: "embedded_page",
         return_url: data.returnUrl,
         ...(data.email ? { customer_email: data.email } : {}),
-        ...(mode === "payment"
-          ? { payment_intent_data: { description } }
-          : { subscription_data: { metadata: { guest: "true" } } }),
-        metadata: { guest: "true" },
+        ...(discounts ? { discounts } : {}),
+        payment_intent_data: { description },
+        metadata: { guest: "true", bulk_discount: discounts ? "true" : "false" },
       } as any);
 
       return { clientSecret: session.client_secret ?? "" };
@@ -106,7 +125,8 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
     }
   });
 
-/** Reads a completed checkout session and mints a manage link for the guest. */
+
+/** Reads a completed checkout session for the confirmation page. */
 export const getCheckoutSummary = createServerFn({ method: "POST" })
   .inputValidator((data: { sessionId: string; environment: StripeEnv }) => {
     if (!/^[a-zA-Z0-9_]+$/.test(data.sessionId)) throw new Error("Invalid session id");
@@ -118,19 +138,9 @@ export const getCheckoutSummary = createServerFn({ method: "POST" })
       const session = await stripe.checkout.sessions.retrieve(data.sessionId);
       const email =
         session.customer_details?.email ?? (session.customer_email as string | null) ?? null;
-      const customerId =
-        typeof session.customer === "string" ? session.customer : (session.customer as any)?.id;
-      const isSubscription = session.mode === "subscription";
-
-      let manageToken: string | null = null;
-      if (isSubscription && email && customerId) {
-        manageToken = await mintPortalToken(email, customerId, data.environment);
-      }
 
       return {
         email,
-        isSubscription,
-        manageToken,
         amountTotal: session.amount_total ?? null,
         currency: session.currency ?? null,
       };
@@ -138,6 +148,7 @@ export const getCheckoutSummary = createServerFn({ method: "POST" })
       return { error: getStripeErrorMessage(error) };
     }
   });
+
 
 /**
  * Guest asks for a management link by email. Always reports success so the

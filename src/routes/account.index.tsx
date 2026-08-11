@@ -12,10 +12,10 @@ export const Route = createFileRoute("/account/")({
   }),
   head: () => ({
     meta: [
-      { title: "Manage your subscription — AIRONÉ" },
-      { name: "description", content: "Pause, skip, or cancel your AIRONÉ refill subscription. No account or password required." },
-      { property: "og:title", content: "Manage your subscription — AIRONÉ" },
-      { property: "og:description", content: "Pause, skip, or cancel your AIRONÉ refill subscription — no account required." },
+      { title: "Your orders — AIRONÉ" },
+      { name: "description", content: "View your AIRONÉ receipts and update billing details. No account or password required." },
+      { property: "og:title", content: "Your orders — AIRONÉ" },
+      { property: "og:description", content: "View your AIRONÉ receipts — no account required." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -66,22 +66,23 @@ function AccountPage() {
     <div className="bg-bone min-h-screen">
       <Header />
       <EditorialHeader
-        eyebrow="Subscriptions"
+        eyebrow="Orders"
         title="No account. No password."
-        description="Aironé subscriptions are tied to your email. Enter it below and we'll send a secure link to pause, skip, change your card, or cancel."
+        description="Enter the email you used at checkout and we'll send a secure link to view your receipts and update your billing details."
       />
       <section className="mx-auto max-w-[480px] px-6 py-24">
-        {token && busy && <p className="text-smoke text-center">Opening your subscription…</p>}
+        {token && busy && <p className="text-smoke text-center">Opening your orders…</p>}
 
         {!token && (
           sent ? (
             <div className="border border-ash bg-ivory px-6 py-8 text-center">
               <p className="eyebrow mb-3">Check your inbox</p>
               <p className="text-smoke" style={{ fontSize: 14, lineHeight: 1.8 }}>
-                If {email} has an Aironé subscription, a secure management link is on its way. The
-                link is valid for 7 days.
+                If {email} has an Aironé order, a secure link is on its way. The link is valid for
+                7 days.
               </p>
             </div>
+
           ) : (
             <form className="space-y-8" onSubmit={submit}>
               <div>

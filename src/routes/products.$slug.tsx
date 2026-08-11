@@ -66,9 +66,9 @@ function ProductPage() {
   const { addItem } = useCart();
   const [size, setSize] = useState(product.sizes[0]);
   const [qty, setQty] = useState(1);
-  const [subscribe, setSubscribe] = useState(false);
   const [openAccordion, setOpenAccordion] = useState<string | null>("notes");
-  const finalPrice = subscribe ? size.price * 0.85 : size.price;
+  const finalPrice = size.price;
+
 
   const isSystem = product.category === "diffusers";
 
@@ -177,37 +177,14 @@ function ProductPage() {
               )}
             </div>
 
-            {/* Subscribe — not available for systems */}
-            {!isSystem && (
-              <div className="border border-ash">
-                {[
-                  { id: "once", label: "One-time purchase", sub: `$${size.price}` },
-                  { id: "sub", label: "Subscribe & save 15%", sub: "renews monthly · cancel anytime" },
-                ].map((opt, i) => {
-                  const active = (opt.id === "sub") === subscribe;
-                  return (
-                    <label
-                      key={opt.id}
-                      className={`flex items-center gap-4 px-5 py-4 cursor-pointer ${i === 0 ? "border-b border-ash" : ""}`}
-                    >
-                      <input
-                        type="radio"
-                        checked={active}
-                        onChange={() => setSubscribe(opt.id === "sub")}
-                        className="hidden"
-                      />
-                      <span
-                        className={`w-3.5 h-3.5 rounded-full border ${active ? "bg-champagne border-champagne" : "border-ink/40"}`}
-                      />
-                      <div className="flex-1 flex justify-between items-baseline">
-                        <span className="text-ink" style={{ fontSize: 14 }}>{opt.label}</span>
-                        <span className="text-smoke" style={{ fontSize: 12 }}>{opt.sub}</span>
-                      </div>
-                    </label>
-                  );
-                })}
-              </div>
-            )}
+            {/* Bulk savings */}
+            <div className="border border-ash bg-ivory px-5 py-4">
+              <p className="eyebrow mb-2">Buy more, save more</p>
+              <p className="text-smoke" style={{ fontSize: 13, lineHeight: 1.7 }}>
+                Order any 3 items or more and 15% comes off your entire purchase automatically at
+                checkout. No code needed.
+              </p>
+            </div>
 
             {/* Quantity + ATC */}
             <div className="flex items-center gap-6">
@@ -218,7 +195,8 @@ function ProductPage() {
               </div>
             </div>
             <button
-              onClick={() => addItem(product, size.label, finalPrice, qty, subscribe)}
+              onClick={() => addItem(product, size.label, finalPrice, qty)}
+
               className="w-full h-14 bg-ink text-bone hover:bg-ember transition-colors uppercase"
               style={{ fontSize: 12, letterSpacing: "0.2em" }}
             >
@@ -427,7 +405,7 @@ function ProductPage() {
             </p>
           </div>
           <button
-            onClick={() => addItem(product, size.label, finalPrice, qty, subscribe)}
+            onClick={() => addItem(product, size.label, finalPrice, qty)}
             className="h-12 shrink-0 bg-ink px-6 uppercase text-bone transition-colors hover:bg-ember"
             style={{ fontSize: 11, letterSpacing: "0.2em" }}
           >

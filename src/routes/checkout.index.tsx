@@ -10,7 +10,7 @@ export const Route = createFileRoute("/checkout/")({
   head: () => ({
     meta: [
       { title: "Checkout — AIRONÉ" },
-      { name: "description", content: "Complete your AIRONÉ order. No account required — subscribe to refills or buy once." },
+      { name: "description", content: "Complete your AIRONÉ order. No account required — buy once, or save 15% on orders of 3 or more." },
       { property: "og:title", content: "Checkout — AIRONÉ" },
       { property: "og:description", content: "Complete your AIRONÉ order. No account required." },
       { property: "og:type", content: "website" },
@@ -21,12 +21,11 @@ export const Route = createFileRoute("/checkout/")({
 });
 
 function CheckoutPage() {
-  const { items, subtotal } = useCart();
+  const { items, subtotal, bulkEligible, discount, total, count } = useCart();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
   const lines = cartToLines(items);
-  const hasSubscription = items.some((i) => i.subscribe);
 
   return (
     <div className="bg-bone min-h-screen">
@@ -37,9 +36,9 @@ function CheckoutPage() {
           Complete your order.
         </h1>
         <p className="text-smoke mb-12" style={{ fontSize: 14, lineHeight: 1.7 }}>
-          No account needed. {hasSubscription
-            ? "Your refill subscription renews monthly and can be paused or cancelled anytime from the link on your confirmation."
-            : "Enter your details below — we'll email your receipt."}
+          No account needed. {bulkEligible
+            ? "Your 15% bulk discount is applied to the entire purchase below."
+            : `Add ${3 - count} more item${3 - count === 1 ? "" : "s"} to save 15% on your whole order.`}
         </p>
 
         {items.length === 0 ? (
@@ -54,16 +53,11 @@ function CheckoutPage() {
             <ul className="border-t border-ash mb-10">
               {items.map((i) => (
                 <li
-                  key={i.product.slug + i.size + String(i.subscribe)}
+                  key={i.product.slug + i.size}
                   className="flex justify-between gap-5 py-4 border-b border-ash"
                 >
                   <span className="text-ink" style={{ fontSize: 14 }}>
                     {i.product.name} · {i.size} × {i.quantity}
-                    {i.subscribe && (
-                      <span className="text-champagne ml-2" style={{ fontSize: 11, letterSpacing: "0.14em" }}>
-                        SUBSCRIPTION
-                      </span>
-                    )}
                   </span>
                   <span className="text-ink" style={{ fontSize: 14 }}>
                     ${(i.price * i.quantity).toFixed(2).replace(/\.00$/, "")}
@@ -71,10 +65,23 @@ function CheckoutPage() {
                 </li>
               ))}
             </ul>
-            <div className="flex justify-between items-baseline mb-10">
-              <span className="eyebrow">Subtotal</span>
-              <span className="font-display text-3xl text-ink">${subtotal.toFixed(2).replace(/\.00$/, "")}</span>
+            <div className="mb-10 space-y-3">
+              <div className="flex justify-between items-baseline">
+                <span className="eyebrow">Subtotal</span>
+                <span className="text-ink" style={{ fontSize: 14 }}>${subtotal.toFixed(2).replace(/\.00$/, "")}</span>
+              </div>
+              {bulkEligible && (
+                <div className="flex justify-between items-baseline text-champagne">
+                  <span className="eyebrow">Bulk discount · 15%</span>
+                  <span style={{ fontSize: 14 }}>−${discount.toFixed(2)}</span>
+                </div>
+              )}
+              <div className="flex justify-between items-baseline pt-3 border-t border-ash">
+                <span className="eyebrow">Total</span>
+                <span className="font-display text-3xl text-ink">${total.toFixed(2).replace(/\.00$/, "")}</span>
+              </div>
             </div>
+
 
             {mounted && (
               <GuestCheckout

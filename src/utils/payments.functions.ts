@@ -29,6 +29,9 @@ const BUNDLE_DISCOUNT_CENTS = 1000;
 
 const isScentPriceId = (id: string) => /_(8oz|16oz)_/.test(id);
 
+const FLAT_SHIPPING_CENTS = Math.round(FLAT_SHIPPING * 100);
+const FREE_SHIPPING_THRESHOLD_CENTS = Math.round(FREE_SHIPPING_THRESHOLD * 100);
+
 
 
 /** Guest checkout — no account required. Stripe collects the email. */

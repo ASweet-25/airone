@@ -1,4 +1,3 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { EmbeddedCheckoutProvider, EmbeddedCheckout } from "@stripe/react-stripe-js";
 import { useCallback, useMemo } from "react";
 import { getStripe, getStripeEnvironment } from "@/lib/stripe";
@@ -18,7 +17,8 @@ export function GuestCheckout({ lines, returnUrl }: Props) {
     if ("error" in result) throw new Error(result.error);
     if (!result.clientSecret) throw new Error("Checkout could not be started.");
     return result.clientSecret;
-  }, [lines, returnUrl]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [JSON.stringify(lines), returnUrl]);
 
   const options = useMemo(() => ({ fetchClientSecret }), [fetchClientSecret]);
 
@@ -30,5 +30,3 @@ export function GuestCheckout({ lines, returnUrl }: Props) {
     </div>
   );
 }
-
-export const Route = createFileRoute as never;

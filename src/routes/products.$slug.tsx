@@ -390,17 +390,19 @@ function ProductPage() {
             <p className="eyebrow">Pairs With</p>
             <p className="text-smoke mt-3" style={{ fontSize: 14 }}>
               {isSystem
-                ? `Every Aironé fragrance refill in the ${product.recommendedSize} bottle — the size this system takes.`
+                ? "Every Aironé scent, in 8 oz or 16 oz — $10 off each bottle bought with a system."
                 : `Systems built for the ${size.label} bottle you selected.`}
             </p>
           </div>
           {isSystem ? (
             <SwipeRow columns={4}>
-              {systemPairs.map(({ product: f, size: s }) => (
+              {scentOptions.map((f) => (
                 <div key={f.slug}>
                   <ProductCard product={f} />
                   <p className="mt-2 text-smoke" style={{ fontSize: 12, letterSpacing: "0.06em" }}>
-                    {s.label} · ${s.price}
+                    {f.sizes
+                      .map((s) => `${s.label} $${Math.max(0, s.price - BUNDLE_DISCOUNT)}`)
+                      .join(" · ")}
                   </p>
                 </div>
               ))}

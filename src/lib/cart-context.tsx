@@ -1,12 +1,14 @@
 import { createContext, useContext, useState, useCallback, type ReactNode } from "react";
 import type { Product } from "@/lib/mock-data";
 
+export const BULK_MIN_ITEMS = 3;
+export const BULK_DISCOUNT_RATE = 0.15;
+
 export interface CartItem {
   product: Product;
   size: string;
   price: number;
   quantity: number;
-  subscribe?: boolean;
 }
 
 interface CartContextValue {
@@ -15,17 +17,14 @@ interface CartContextValue {
   open: () => void;
   close: () => void;
   toggle: () => void;
-  addItem: (
-    product: Product,
-    size: string,
-    price: number,
-    quantity?: number,
-    subscribe?: boolean,
-  ) => void;
+  addItem: (product: Product, size: string, price: number, quantity?: number) => void;
   removeItem: (slug: string, size: string) => void;
   updateQty: (slug: string, size: string, qty: number) => void;
   count: number;
   subtotal: number;
+  bulkEligible: boolean;
+  discount: number;
+  total: number;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -35,20 +34,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
 
   const addItem = useCallback(
-    (product: Product, size: string, price: number, quantity = 1, subscribe = false) => {
+    (product: Product, size: string, price: number, quantity = 1) => {
       setItems((prev) => {
-        const ix = prev.findIndex(
-          (i) =>
-            i.product.slug === product.slug &&
-            i.size === size &&
-            Boolean(i.subscribe) === subscribe,
-        );
+        const ix = prev.findIndex((i) => i.product.slug === product.slug && i.size === size);
         if (ix >= 0) {
           const copy = [...prev];
           copy[ix] = { ...copy[ix], quantity: copy[ix].quantity + quantity };
           return copy;
         }
-        return [...prev, { product, size, price, quantity, subscribe }];
+        return [...prev, { product, size, price, quantity }];
       });
       setIsOpen(true);
     },
@@ -69,6 +63,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const count = items.reduce((s, i) => s + i.quantity, 0);
   const subtotal = items.reduce((s, i) => s + i.price * i.quantity, 0);
+  const bulkEligible = count >= BULK_MIN_ITEMS;
+  const discount = bulkEligible ? subtotal * BULK_DISCOUNT_RATE : 0;
+  const total = subtotal - discount;
 
   return (
     <CartContext.Provider
@@ -83,6 +80,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
         updateQty,
         count,
         subtotal,
+        bulkEligible,
+        discount,
+        total,
       }}
     >
       {children}

@@ -1,78 +1,46 @@
-## AIRONÉ Product Catalog Rebuild
+# Guest Subscriptions (No Account Required)
 
-Replace the current 21-product music-themed catalog with the authoritative product list. Three lines only: **Signature**, **Boutique Collection**, and **The System** (diffusers).
+Customers can subscribe to fragrance refills with just an email and card — no password, no login. Managing or cancelling happens through a secure link emailed to them.
 
----
+## How it works
 
-### 1. Signature Fragrances (replaces "Tracks")
+```text
+PDP "Subscribe & save 15%" → Add to bag → Checkout
+   → Stripe Checkout (email + card only)
+   → Stripe creates the customer + recurring subscription
+   → Confirmation page + receipt email with "Manage subscription" link
 
-Four products, keeping the internal `category: "tracks"` slug so existing routes/nav keep working. URL: `/collections/signature` (rename from `/collections/tracks`).
+Later:
+   /account → enter email → emailed one-time link → Stripe billing portal
+   (skip, pause, change address, cancel)
+```
 
-| Slug | Name | Tagline | Notes | Perfect For |
-|---|---|---|---|---|
-| `aironé-no-1` | Aironé No. 1 — Modern Luxury | Sophisticated. Effortlessly upscale. | Orange · Tropical Fruits · Leather · Cardamom · Vetiver · Violet · Sandalwood · Iris · Cedar | Living Rooms · Entryways · Offices · Open Concept Homes |
-| `aironé-no-2` | Aironé No. 2 — Timeless Woods | Warm. Grounded. Refined. | Cardamom · Cucumber · Amber · Leather · Violet · Musk · Sandalwood · Cedar · Fir | Offices · Libraries · Bedrooms · Luxury Homes |
-| `aironé-no-3` | Aironé No. 3 — Lasting Impression | Warm. Elegant. Memorable. | Saffron · Almond · Jasmine · Cedarwood · Ambergris · Caramel | Living Rooms · Master Bedrooms · Luxury Retail · Boutique Spaces |
-| `aironé-no-4` | Aironé No. 4 — Coastal Retreat | Fresh. Relaxing. Inviting. | Melon · Peach · Apple · Mimosa · Tuberose · Freesia · Lily of the Valley · Sandalwood · Musk · Moss | Bathrooms · Vacation Homes · Airbnb · Entryways · Hospitality |
+The subscription lives in Stripe, not in a user table. Email is the identity. Nobody can view another person's subscription without receiving the link in their inbox.
 
-Add a new `profile: string[]` field on `Product` to render the "Profile" chips (e.g. Bright Citrus / Soft Leather / Warm Woods) and a `perfectFor: string[]` field for the checkmark list. Both surface on the PDP and the collection card hover state.
+## Scope
 
-### 2. Boutique Collection (replaces "Features")
+Signature fragrance refills only (Aironé No. 1–4, 8 oz and 16 oz). Diffuser systems stay one-time purchase, as today. Every refill gets two prices in Stripe: one-time and a 15%-off recurring price billed every 6 weeks.
 
-Four placeholders — `category: "features"`, URL `/collections/boutique`:
+## What gets built
 
-- `boutique-no-01` — Boutique No. 01 — *Name coming soon* — collaborator "Aroma Country"
-- `boutique-no-02` — Boutique No. 02 — *Name coming soon* — collaborator "Aroma Country"
-- `boutique-no-03` — Boutique No. 03 — *Name coming soon* — collaborator "Aroma Country"
-- `boutique-no-04` — Boutique No. 04 — *Name coming soon* — collaborator "Aroma Country"
+1. **Enable Stripe payments** (Lovable's built-in Stripe — no Stripe account setup needed). Starts in test mode so we can run real checkouts with test cards.
+2. **Create products in Stripe**: 8 refill SKUs (4 scents x 2 sizes), each with a one-time price and a recurring 6-week price at 15% off.
+3. **Checkout flow**: the cart already tracks whether an item was chosen as subscribe or one-time. Checkout sends the matching Stripe price. Mixed carts (a refill subscription plus a one-time system) are split so the subscription bills recurring and the rest bills once.
+4. **Confirmation page** at `/checkout/success` that thanks the customer and explains when the next refill ships.
+5. **Manage page** at `/account`, replacing the current sign-in form: a single email field, "Email me a manage link". It always shows the same neutral confirmation whether or not the email has a subscription (so the page can't be used to probe for customers).
+6. **Portal link endpoint**: looks up the Stripe customer by email and emails a short-lived Stripe billing portal link. Rate-limited per email.
+7. **Copy updates**: PDP subscribe option and cart explain "no account needed — manage anytime by email".
 
-Each PDP shows a "Name coming soon" badge in place of a scent description; buy buttons are visible but the card carries a small "In development" chip so they don't feel finished.
+## Trade-offs worth knowing
 
-### 3. Drop "Genres" entirely
+- No order history page in the app; the Stripe portal is the customer's self-serve surface.
+- If a customer mistypes their email at checkout, they lose the management path until they contact you — the confirmation page will show their email prominently so mistakes get caught early.
+- Physical goods mean you handle shipping and tax registration; Stripe will calculate and collect tax at checkout, you file it.
 
-Delete all 6 GENRES products (HOUSE, LOFI, SOUL, NOIR, AMBIENT, VINYL). Remove the `/collections/genres` route file, drop the `"genres"` value from `ProductCategory`, and strip the Genres section from the homepage, header nav, and footer.
+## Technical notes
 
-### 4. The System — Diffusers (rename + prune)
-
-Keep 4, remove 2:
-
-| Old SKU | New name | Slug |
-|---|---|---|
-| j-d116 | **Aironé Essential** | `aironé-essential` |
-| j326 | **Aironé Studio** | `aironé-studio` |
-| H333L (was J-H333L) | **Aironé Home** | `aironé-home` |
-| j316 | **Aironé Estate** | `aironé-estate` |
-
-Delete SJ300F and SJ5000. Keep the current SKU visible as a small "Model: J-D116" line on the PDP for continuity.
-
-### 5. Nav, homepage, footer
-
-- **Header SHOP menu**: Signature · Boutique · The System · Gift Sets. Remove "Genres" and "Features" (Features → Boutique).
-- **Footer Shop column**: same three lines.
-- **Homepage**: replace the "Tracks / Genres / Features" three-card block with a two-card block (Signature + Boutique) plus a demoted diffuser row. The vinyl/mood tiles referencing GENRES are removed.
-- **Gift Sets**: the Track Sampler is retitled "The Signature Sampler" (4 × 2ml of No. 1–4).
-
-### Out of scope
-- New photography (existing scent JPEGs are reused as placeholders and re-mapped so No. 1 gets the citrus/leather image, No. 4 gets the fresh/floral, etc.).
-- Real pricing changes beyond what already exists — Signature keeps the current 50ml/100ml tiering, Boutique inherits the Features price band, diffusers keep their current prices.
-- Product detail page layout redesign (only new fields are wired into the existing layout).
-
----
-
-### Technical section
-
-**Files edited**
-- `src/lib/mock-data.ts` — rewrite `products` array; add `profile?: string[]` and `perfectFor?: string[]` fields on `Product`; narrow `ProductCategory` to `"tracks" | "features" | "diffusers" | "gift-sets"`.
-- `src/components/layout/Header.tsx` — rename menu items, drop Genres.
-- `src/components/layout/Footer.tsx` — same.
-- `src/routes/index.tsx` — remove Genres section, retitle Tracks → Signature, Features → Boutique.
-- `src/routes/products.$slug.tsx` — render `profile` chips and `perfectFor` checklist when present; show "Name coming soon" state for Boutique.
-- `src/routes/collections.tracks.tsx` — retitle to "Signature".
-- `src/routes/collections.features.tsx` — retitle to "Boutique Collection", add collaborator credit block.
-- `src/routes/collections.diffusers.tsx` — refresh copy for the 4-unit lineup.
-- `src/routes/samples.tsx` — rename Track Sampler references.
-
-**Files deleted**
-- `src/routes/collections.genres.tsx`
-
-**Slug redirects**: not adding programmatic redirects; the old `/products/track-i` etc. slugs simply 404 via the existing notFoundComponent. The site isn't published under real traffic yet.
+- Stripe Checkout in `subscription` mode with `customer_creation` and `customer_email`; no Supabase auth involved.
+- Checkout session creation and portal-link generation run in `createServerFn` handlers; the Stripe secret is never exposed client-side.
+- A `/api/public/webhooks/stripe` server route verifies the Stripe signature and records subscription events. This needs Lovable Cloud enabled for a small `subscriptions` table (email, Stripe IDs, status) to power the emailed-link lookup and for order records — I'll enable it as part of this work.
+- Transactional email for the portal link goes through Stripe's built-in emails where possible; if a custom send is needed, that's a separate step and I'll flag it.
+- Existing `cart-context` gains a `subscribe` flag per line item so the correct Stripe price is used at checkout.

@@ -229,10 +229,11 @@ function ProductPage() {
 
                 <p className="text-smoke mt-4" style={{ fontSize: 11, lineHeight: 1.7 }}>
                   {product.recommendedSize === "16 oz"
-                    ? "This system takes 16 oz bottles — two fill the canister completely."
-                    : "This system takes 8 oz bottles."}{" "}
+                    ? "This system's built-in container is sized for 16 oz refills — two pours fill it completely."
+                    : "This system's built-in container is sized for 8 oz refills."}{" "}
                   The $10 saving is applied at checkout.
                 </p>
+
               </div>
 
             ) : (

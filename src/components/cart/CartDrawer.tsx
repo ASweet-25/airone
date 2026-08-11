@@ -3,7 +3,7 @@ import { X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useCart } from "@/lib/cart-context";
 
-const FREE_SHIP_THRESHOLD = 150;
+import { FREE_SHIPPING_THRESHOLD as FREE_SHIP_THRESHOLD } from "@/lib/commerce";
 
 export function CartDrawer() {
   const { isOpen, close, items, removeItem, updateQty, subtotal, bulkEligible, discount, bundleDiscount, bundleCount, total, count } = useCart();

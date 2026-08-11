@@ -153,9 +153,11 @@ function ProductPage() {
               <div className="border border-ash bg-ivory px-5 py-5">
                 <p className="eyebrow mb-2">Add a Signature Scent</p>
                 <p className="text-smoke mb-5" style={{ fontSize: 12, lineHeight: 1.7 }}>
-                  Add any scent with your system and take <span className="text-champagne">$10 off</span> the
-                  bottle — or take the system on its own.
+                  Every system arrives with its refill container built in — the scent is fragrance oil you
+                  pour straight into it. Add one with your system and take{" "}
+                  <span className="text-champagne">$10 off</span> the refill, or take the system on its own.
                 </p>
+
 
                 <label className="eyebrow block mb-2" htmlFor="scent-select">
                   Scent

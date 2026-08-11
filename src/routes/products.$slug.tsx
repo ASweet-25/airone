@@ -410,8 +410,9 @@ function ProductPage() {
             <p className="eyebrow">Pairs With</p>
             <p className="text-smoke mt-3" style={{ fontSize: 14 }}>
               {isSystem
-                ? "Every Aironé scent, in 8 oz or 16 oz — $10 off each bottle bought with a system."
-                : `Systems built for the ${size.label} bottle you selected.`}
+                ? "Every Aironé scent, in 8 oz or 16 oz — pour it into the system's built-in container and take $10 off each refill."
+                : `Systems whose built-in container is sized for the ${size.label} refill you selected.`}
+
             </p>
           </div>
           {isSystem ? (

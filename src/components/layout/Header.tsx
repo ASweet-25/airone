@@ -277,10 +277,9 @@ export function Header({ transparentOnTop = false }: { transparentOnTop?: boolea
               <Link
                 to="/account/login"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2"
                 style={{ fontSize: 13, letterSpacing: "0.05em" }}
               >
-                <User size={16} strokeWidth={1.25} /> Account
+                Account
               </Link>
               <button
                 onClick={() => {

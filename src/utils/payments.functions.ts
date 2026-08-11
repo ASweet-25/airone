@@ -15,12 +15,11 @@ type PortalResult = { url: string } | { error: string };
 type SummaryResult =
   | {
       email: string | null;
-      isSubscription: boolean;
-      manageToken: string | null;
       amountTotal: number | null;
       currency: string | null;
     }
   | { error: string };
+
 
 const ID_RE = /^[a-zA-Z0-9_-]+$/;
 
@@ -127,7 +126,7 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
   });
 
 
-/** Reads a completed checkout session and mints a manage link for the guest. */
+/** Reads a completed checkout session for the confirmation page. */
 export const getCheckoutSummary = createServerFn({ method: "POST" })
   .inputValidator((data: { sessionId: string; environment: StripeEnv }) => {
     if (!/^[a-zA-Z0-9_]+$/.test(data.sessionId)) throw new Error("Invalid session id");
@@ -139,19 +138,9 @@ export const getCheckoutSummary = createServerFn({ method: "POST" })
       const session = await stripe.checkout.sessions.retrieve(data.sessionId);
       const email =
         session.customer_details?.email ?? (session.customer_email as string | null) ?? null;
-      const customerId =
-        typeof session.customer === "string" ? session.customer : (session.customer as any)?.id;
-      const isSubscription = session.mode === "subscription";
-
-      let manageToken: string | null = null;
-      if (isSubscription && email && customerId) {
-        manageToken = await mintPortalToken(email, customerId, data.environment);
-      }
 
       return {
         email,
-        isSubscription,
-        manageToken,
         amountTotal: session.amount_total ?? null,
         currency: session.currency ?? null,
       };
@@ -159,6 +148,7 @@ export const getCheckoutSummary = createServerFn({ method: "POST" })
       return { error: getStripeErrorMessage(error) };
     }
   });
+
 
 /**
  * Guest asks for a management link by email. Always reports success so the

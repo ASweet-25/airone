@@ -65,6 +65,7 @@ function ProductPage() {
   const product = Route.useLoaderData() as Product;
   const { addItem } = useCart();
   const [size, setSize] = useState(product.sizes[0]);
+  const [scent, setScent] = useState<{ product: Product; size: { label: string; price: number } } | null>(null);
   const [qty, setQty] = useState(1);
   const [openAccordion, setOpenAccordion] = useState<string | null>("notes");
   const finalPrice = size.price;
@@ -148,34 +149,76 @@ function ProductPage() {
             </div>
 
 
-            {/* Sizes */}
-            <div>
-              <p className="eyebrow mb-4">Refill Size</p>
-              <div className="flex flex-wrap gap-2">
-                {product.sizes.map((s) => {
-                  const active = s.label === size.label;
-                  return (
-                    <button
-                      key={s.label}
-                      onClick={() => setSize(s)}
-                      className={`px-5 py-2.5 border transition-colors ${
-                        active ? "bg-ink text-bone border-ink" : "bg-bone text-ink border-ash hover:border-ink"
-                      }`}
-                      style={{ fontSize: 13 }}
-                    >
-                      {s.label}
-                    </button>
-                  );
-                })}
+            {/* Sizes / scent options */}
+            {isSystem ? (
+              <div>
+                <p className="eyebrow mb-2">Add a Signature Fragrance</p>
+                <p className="text-smoke mb-4" style={{ fontSize: 12, lineHeight: 1.7 }}>
+                  Choose a {product.recommendedSize ?? "8 oz"} refill to ship with your system, or
+                  add the system on its own.
+                </p>
+                <div className="grid grid-cols-1 gap-2">
+                  <button
+                    onClick={() => setScent(null)}
+                    className={`flex items-center justify-between px-5 py-3 border text-left transition-colors ${
+                      !scent ? "bg-ink text-bone border-ink" : "bg-bone text-ink border-ash hover:border-ink"
+                    }`}
+                    style={{ fontSize: 13 }}
+                  >
+                    <span>No scent — system only</span>
+                    <span>+$0</span>
+                  </button>
+                  {systemPairs.map((pair) => {
+                    const active = scent?.product.slug === pair.product.slug;
+                    return (
+                      <button
+                        key={pair.product.slug}
+                        onClick={() => setScent(pair)}
+                        className={`flex items-center justify-between gap-4 px-5 py-3 border text-left transition-colors ${
+                          active ? "bg-ink text-bone border-ink" : "bg-bone text-ink border-ash hover:border-ink"
+                        }`}
+                        style={{ fontSize: 13 }}
+                      >
+                        <span>
+                          {pair.product.name}
+                          <span className={active ? "opacity-70" : "text-smoke"}>
+                            {" "}· {pair.product.tagline ?? pair.product.notesShort}
+                          </span>
+                        </span>
+                        <span className="shrink-0">+${pair.size.price}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              {!isSystem && (
+            ) : (
+              <div>
+                <p className="eyebrow mb-4">Refill Size</p>
+                <div className="flex flex-wrap gap-2">
+                  {product.sizes.map((s) => {
+                    const active = s.label === size.label;
+                    return (
+                      <button
+                        key={s.label}
+                        onClick={() => setSize(s)}
+                        className={`px-5 py-2.5 border transition-colors ${
+                          active ? "bg-ink text-bone border-ink" : "bg-bone text-ink border-ash hover:border-ink"
+                        }`}
+                        style={{ fontSize: 13 }}
+                      >
+                        {s.label}
+                      </button>
+                    );
+                  })}
+                </div>
                 <p className="text-smoke mt-4" style={{ fontSize: 12, lineHeight: 1.7 }}>
                   {size.label === "8 oz"
                     ? "Recommended for the Aironé Essential and Aironé Studio systems."
                     : "Recommended for the Aironé Home and Aironé Estate systems. One 16 oz refill fills roughly half the canister — two refills fill it completely."}
                 </p>
-              )}
-            </div>
+              </div>
+            )}
+
 
             {/* Bulk savings */}
             <div className="border border-ash bg-ivory px-5 py-4">
@@ -195,12 +238,14 @@ function ProductPage() {
               </div>
             </div>
             <button
-              onClick={() => addItem(product, size.label, finalPrice, qty)}
-
+              onClick={() => {
+                addItem(product, size.label, finalPrice, qty);
+                if (scent) addItem(scent.product, scent.size.label, scent.size.price, qty);
+              }}
               className="w-full h-14 bg-ink text-bone hover:bg-ember transition-colors uppercase"
               style={{ fontSize: 12, letterSpacing: "0.2em" }}
             >
-              Add to bag
+              Add to bag{scent ? ` · $${(finalPrice + scent.size.price) * qty}` : ""}
             </button>
             <p className="text-smoke text-center" style={{ fontSize: 12 }}>
               Free shipping over $150 · Returns within 30 days

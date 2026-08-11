@@ -152,44 +152,70 @@ function ProductPage() {
             {/* Sizes / scent options */}
             {isSystem ? (
               <div>
-                <p className="eyebrow mb-2">Add a Signature Fragrance</p>
+                <p className="eyebrow mb-2">Add a Signature Scent</p>
                 <p className="text-smoke mb-4" style={{ fontSize: 12, lineHeight: 1.7 }}>
-                  Choose a {product.recommendedSize ?? "8 oz"} refill to ship with your system, or
-                  add the system on its own.
+                  Add any scent with your system and take <span className="text-champagne">$10 off</span> the
+                  bottle. Choose 8 oz or 16 oz — or take the system on its own.
                 </p>
-                <div className="grid grid-cols-1 gap-2">
-                  <button
-                    onClick={() => setScent(null)}
-                    className={`flex items-center justify-between px-5 py-3 border text-left transition-colors ${
-                      !scent ? "bg-ink text-bone border-ink" : "bg-bone text-ink border-ash hover:border-ink"
-                    }`}
-                    style={{ fontSize: 13 }}
-                  >
-                    <span>No scent — system only</span>
-                    <span>+$0</span>
-                  </button>
-                  {systemPairs.map((pair) => {
-                    const active = scent?.product.slug === pair.product.slug;
-                    return (
-                      <button
-                        key={pair.product.slug}
-                        onClick={() => setScent(pair)}
-                        className={`flex items-center justify-between gap-4 px-5 py-3 border text-left transition-colors ${
-                          active ? "bg-ink text-bone border-ink" : "bg-bone text-ink border-ash hover:border-ink"
-                        }`}
-                        style={{ fontSize: 13 }}
-                      >
-                        <span>
-                          {pair.product.name}
-                          <span className={active ? "opacity-70" : "text-smoke"}>
-                            {" "}· {pair.product.tagline ?? pair.product.notesShort}
-                          </span>
+                <button
+                  onClick={() => setScent(null)}
+                  className={`mb-4 flex w-full items-center justify-between px-5 py-3 border text-left transition-colors ${
+                    !scent ? "bg-ink text-bone border-ink" : "bg-bone text-ink border-ash hover:border-ink"
+                  }`}
+                  style={{ fontSize: 13 }}
+                >
+                  <span>No scent — system only</span>
+                  <span>+$0</span>
+                </button>
+                <div className="space-y-3">
+                  {scentOptions.map((frag) => (
+                    <div key={frag.slug} className="border border-ash bg-ivory px-4 py-3">
+                      <div className="flex items-baseline justify-between gap-3">
+                        <p className="font-display text-ink" style={{ fontSize: 20 }}>
+                          {frag.name}
+                        </p>
+                        <span className="text-smoke shrink-0" style={{ fontSize: 11 }}>
+                          {frag.tagline ?? frag.notesShort}
                         </span>
-                        <span className="shrink-0">+${pair.size.price}</span>
-                      </button>
-                    );
-                  })}
+                      </div>
+                      <div className="mt-3 grid grid-cols-2 gap-2">
+                        {frag.sizes.map((s) => {
+                          const active =
+                            scent?.product.slug === frag.slug && scent?.size.label === s.label;
+                          const net = Math.max(0, s.price - BUNDLE_DISCOUNT);
+                          return (
+                            <button
+                              key={s.label}
+                              onClick={() => setScent({ product: frag, size: s })}
+                              className={`flex flex-col items-start gap-0.5 px-4 py-2.5 border text-left transition-colors ${
+                                active
+                                  ? "bg-ink text-bone border-ink"
+                                  : "bg-bone text-ink border-ash hover:border-ink"
+                              }`}
+                              style={{ fontSize: 13 }}
+                            >
+                              <span>{s.label}</span>
+                              <span className="flex items-baseline gap-2">
+                                <span className={active ? "opacity-60 line-through" : "text-smoke line-through"} style={{ fontSize: 11 }}>
+                                  ${s.price}
+                                </span>
+                                <span className={active ? "" : "text-champagne"} style={{ fontSize: 13 }}>
+                                  ${net}
+                                </span>
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
                 </div>
+                <p className="text-smoke mt-3" style={{ fontSize: 11, lineHeight: 1.7 }}>
+                  {product.recommendedSize === "16 oz"
+                    ? "This system takes 16 oz bottles — two fill the canister completely."
+                    : "This system takes 8 oz bottles."}{" "}
+                  The $10 saving is applied at checkout.
+                </p>
               </div>
             ) : (
               <div>

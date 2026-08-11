@@ -28,3 +28,9 @@ export function cartToLines(items: CartItem[]): CheckoutLine[] {
   }
   return lines;
 }
+
+/** Bag entries with no purchasable price id — surfaced instead of failing at Stripe. */
+export function unmappedItems(items: CartItem[]): CartItem[] {
+  return items.filter((item) => !priceIdFor(item.product.slug, item.size));
+}
+

@@ -131,6 +131,12 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
         mode: "payment",
         ui_mode: "embedded_page",
         return_url: data.returnUrl,
+        billing_address_collection: "required",
+        shipping_address_collection: {
+          allowed_countries: ["US", "CA", "GB", "AU", "IE", "FR", "DE", "IT", "ES", "NL"],
+        },
+        phone_number_collection: { enabled: true },
+
         ...(data.email ? { customer_email: data.email } : {}),
         ...(discounts ? { discounts } : {}),
         payment_intent_data: { description },

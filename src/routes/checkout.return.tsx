@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { getStripeEnvironment } from "@/lib/stripe";
-import { getCheckoutSummary, redeemPortalToken } from "@/utils/payments.functions";
+import { getCheckoutSummary } from "@/utils/payments.functions";
 
 export const Route = createFileRoute("/checkout/return")({
   validateSearch: (search: Record<string, unknown>): { session_id?: string } => ({

@@ -6,6 +6,7 @@ export interface CartItem {
   size: string;
   price: number;
   quantity: number;
+  subscribe?: boolean;
 }
 
 interface CartContextValue {
@@ -14,7 +15,13 @@ interface CartContextValue {
   open: () => void;
   close: () => void;
   toggle: () => void;
-  addItem: (product: Product, size: string, price: number, quantity?: number) => void;
+  addItem: (
+    product: Product,
+    size: string,
+    price: number,
+    quantity?: number,
+    subscribe?: boolean,
+  ) => void;
   removeItem: (slug: string, size: string) => void;
   updateQty: (slug: string, size: string, qty: number) => void;
   count: number;

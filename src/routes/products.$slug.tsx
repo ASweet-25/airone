@@ -150,72 +150,88 @@ function ProductPage() {
 
             {/* Sizes / scent options */}
             {isSystem ? (
-              <div>
+              <div className="border border-ash bg-ivory px-5 py-5">
                 <p className="eyebrow mb-2">Add a Signature Scent</p>
-                <p className="text-smoke mb-4" style={{ fontSize: 12, lineHeight: 1.7 }}>
+                <p className="text-smoke mb-5" style={{ fontSize: 12, lineHeight: 1.7 }}>
                   Add any scent with your system and take <span className="text-champagne">$10 off</span> the
-                  bottle. Choose 8 oz or 16 oz — or take the system on its own.
+                  bottle — or take the system on its own.
                 </p>
-                <button
-                  onClick={() => setScent(null)}
-                  className={`mb-4 flex w-full items-center justify-between px-5 py-3 border text-left transition-colors ${
-                    !scent ? "bg-ink text-bone border-ink" : "bg-bone text-ink border-ash hover:border-ink"
-                  }`}
-                  style={{ fontSize: 13 }}
+
+                <label className="eyebrow block mb-2" htmlFor="scent-select">
+                  Scent
+                </label>
+                <select
+                  id="scent-select"
+                  value={scent?.product.slug ?? ""}
+                  onChange={(e) => {
+                    const frag = scentOptions.find((f) => f.slug === e.target.value);
+                    if (!frag) return setScent(null);
+                    const keep = frag.sizes.find((s) => s.label === scent?.size.label);
+                    setScent({ product: frag, size: keep ?? frag.sizes[0] });
+                  }}
+                  className="w-full appearance-none border border-ash bg-bone px-4 py-3 text-ink focus:border-ink focus:outline-none"
+                  style={{ fontSize: 14 }}
                 >
-                  <span>No scent — system only</span>
-                  <span>+$0</span>
-                </button>
-                <div className="space-y-3">
+                  <option value="">No scent — system only</option>
                   {scentOptions.map((frag) => (
-                    <div key={frag.slug} className="border border-ash bg-ivory px-4 py-3">
-                      <div className="flex items-baseline justify-between gap-3">
-                        <p className="font-display text-ink" style={{ fontSize: 20 }}>
-                          {frag.name}
-                        </p>
-                        <span className="text-smoke shrink-0" style={{ fontSize: 11 }}>
-                          {frag.tagline ?? frag.notesShort}
-                        </span>
-                      </div>
-                      <div className="mt-3 grid grid-cols-2 gap-2">
-                        {frag.sizes.map((s) => {
-                          const active =
-                            scent?.product.slug === frag.slug && scent?.size.label === s.label;
-                          const net = Math.max(0, s.price - BUNDLE_DISCOUNT);
-                          return (
-                            <button
-                              key={s.label}
-                              onClick={() => setScent({ product: frag, size: s })}
-                              className={`flex flex-col items-start gap-0.5 px-4 py-2.5 border text-left transition-colors ${
-                                active
-                                  ? "bg-ink text-bone border-ink"
-                                  : "bg-bone text-ink border-ash hover:border-ink"
-                              }`}
-                              style={{ fontSize: 13 }}
-                            >
-                              <span>{s.label}</span>
-                              <span className="flex items-baseline gap-2">
-                                <span className={active ? "opacity-60 line-through" : "text-smoke line-through"} style={{ fontSize: 11 }}>
-                                  ${s.price}
-                                </span>
-                                <span className={active ? "" : "text-champagne"} style={{ fontSize: 13 }}>
-                                  ${net}
-                                </span>
-                              </span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
+                    <option key={frag.slug} value={frag.slug}>
+                      {frag.name}
+                      {frag.tagline ? ` — ${frag.tagline}` : ""}
+                    </option>
                   ))}
-                </div>
-                <p className="text-smoke mt-3" style={{ fontSize: 11, lineHeight: 1.7 }}>
+                </select>
+
+                {scent && (
+                  <div className="mt-5">
+                    <p className="eyebrow mb-3">Bottle Size</p>
+                    <div className="space-y-2" role="radiogroup" aria-label="Bottle size">
+                      {scent.product.sizes.map((s) => {
+                        const active = scent.size.label === s.label;
+                        const net = Math.max(0, s.price - BUNDLE_DISCOUNT);
+                        return (
+                          <button
+                            key={s.label}
+                            role="radio"
+                            aria-checked={active}
+                            onClick={() => setScent({ product: scent.product, size: s })}
+                            className={`flex w-full items-center justify-between gap-4 border px-4 py-3 text-left transition-colors ${
+                              active ? "border-ink bg-bone" : "border-ash bg-bone hover:border-ink"
+                            }`}
+                            style={{ fontSize: 13 }}
+                          >
+                            <span className="flex items-center gap-3">
+                              <span
+                                className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border ${
+                                  active ? "border-ink" : "border-ash"
+                                }`}
+                              >
+                                {active && <span className="h-2 w-2 rounded-full bg-ink" />}
+                              </span>
+                              <span className="text-ink">{s.label}</span>
+                            </span>
+                            <span className="flex items-baseline gap-2">
+                              <span className="text-smoke line-through" style={{ fontSize: 11 }}>
+                                ${s.price}
+                              </span>
+                              <span className="text-champagne" style={{ fontSize: 13 }}>
+                                ${net}
+                              </span>
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                <p className="text-smoke mt-4" style={{ fontSize: 11, lineHeight: 1.7 }}>
                   {product.recommendedSize === "16 oz"
                     ? "This system takes 16 oz bottles — two fill the canister completely."
                     : "This system takes 8 oz bottles."}{" "}
                   The $10 saving is applied at checkout.
                 </p>
               </div>
+
             ) : (
               <div>
                 <p className="eyebrow mb-4">Refill Size</p>

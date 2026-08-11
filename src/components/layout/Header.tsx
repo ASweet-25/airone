@@ -271,13 +271,6 @@ export function Header({ transparentOnTop = false }: { transparentOnTop?: boolea
             </nav>
 
             <div className="mt-14 pt-8 border-t border-ash flex items-center gap-8 text-ink">
-              <Link
-                to="/account/login"
-                onClick={() => setMobileOpen(false)}
-                style={{ fontSize: 13, letterSpacing: "0.05em" }}
-              >
-                Account
-              </Link>
               <button
                 onClick={() => {
                   setMobileOpen(false);

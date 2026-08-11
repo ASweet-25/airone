@@ -97,7 +97,6 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
         ...(mode === "payment"
           ? { payment_intent_data: { description } }
           : { subscription_data: { metadata: { guest: "true" } } }),
-        automatic_tax: { enabled: true },
         metadata: { guest: "true" },
       } as any);
 

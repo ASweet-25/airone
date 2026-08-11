@@ -3,6 +3,8 @@ import type { Product } from "@/lib/mock-data";
 
 export const BULK_MIN_ITEMS = 3;
 export const BULK_DISCOUNT_RATE = 0.15;
+/** $10 off each scent bought alongside a system. */
+export const BUNDLE_DISCOUNT = 10;
 
 export interface CartItem {
   product: Product;

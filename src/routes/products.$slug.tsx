@@ -153,9 +153,11 @@ function ProductPage() {
               <div className="border border-ash bg-ivory px-5 py-5">
                 <p className="eyebrow mb-2">Add a Signature Scent</p>
                 <p className="text-smoke mb-5" style={{ fontSize: 12, lineHeight: 1.7 }}>
-                  Add any scent with your system and take <span className="text-champagne">$10 off</span> the
-                  bottle — or take the system on its own.
+                  Every system arrives with its refill container built in — the scent is fragrance oil you
+                  pour straight into it. Add one with your system and take{" "}
+                  <span className="text-champagne">$10 off</span> the refill, or take the system on its own.
                 </p>
+
 
                 <label className="eyebrow block mb-2" htmlFor="scent-select">
                   Scent
@@ -183,8 +185,9 @@ function ProductPage() {
 
                 {scent && (
                   <div className="mt-5">
-                    <p className="eyebrow mb-3">Bottle Size</p>
-                    <div className="space-y-2" role="radiogroup" aria-label="Bottle size">
+                    <p className="eyebrow mb-3">Refill Volume</p>
+                    <div className="space-y-2" role="radiogroup" aria-label="Refill volume">
+
                       {scent.product.sizes.map((s) => {
                         const active = scent.size.label === s.label;
                         const net = Math.max(0, s.price - BUNDLE_DISCOUNT);
@@ -226,10 +229,11 @@ function ProductPage() {
 
                 <p className="text-smoke mt-4" style={{ fontSize: 11, lineHeight: 1.7 }}>
                   {product.recommendedSize === "16 oz"
-                    ? "This system takes 16 oz bottles — two fill the canister completely."
-                    : "This system takes 8 oz bottles."}{" "}
+                    ? "This system's built-in container is sized for 16 oz refills — two pours fill it completely."
+                    : "This system's built-in container is sized for 8 oz refills."}{" "}
                   The $10 saving is applied at checkout.
                 </p>
+
               </div>
 
             ) : (
@@ -255,7 +259,7 @@ function ProductPage() {
                 <p className="text-smoke mt-4" style={{ fontSize: 12, lineHeight: 1.7 }}>
                   {size.label === "8 oz"
                     ? "Recommended for the Aironé Essential and Aironé Studio systems."
-                    : "Recommended for the Aironé Home and Aironé Estate systems. One 16 oz refill fills roughly half the canister — two refills fill it completely."}
+                    : "Recommended for the Aironé Home and Aironé Estate systems. One 16 oz refill fills roughly half the built-in container — two refills fill it completely."}
                 </p>
               </div>
             )}
@@ -330,8 +334,8 @@ function ProductPage() {
                               {[
                                 "The 8 oz refill is recommended for the Aironé Essential and Aironé Studio systems.",
                                 "The 8 oz refill is not recommended for the larger Aironé Home and Aironé Estate systems.",
-                                "One 16 oz refill fills approximately half of the Home or Estate canister.",
-                                "Two 16 oz refills are needed to completely fill the canister.",
+                                "One 16 oz refill fills approximately half of the Home or Estate built-in container.",
+                                "Two 16 oz refills are needed to completely fill the built-in container.",
                               ].map((line) => (
                                 <li key={line} className="flex items-start gap-3">
                                   <span className="text-champagne leading-[1.5] shrink-0">✓</span>
@@ -406,8 +410,9 @@ function ProductPage() {
             <p className="eyebrow">Pairs With</p>
             <p className="text-smoke mt-3" style={{ fontSize: 14 }}>
               {isSystem
-                ? "Every Aironé scent, in 8 oz or 16 oz — $10 off each bottle bought with a system."
-                : `Systems built for the ${size.label} bottle you selected.`}
+                ? "Every Aironé scent, in 8 oz or 16 oz — pour it into the system's built-in container and take $10 off each refill."
+                : `Systems whose built-in container is sized for the ${size.label} refill you selected.`}
+
             </p>
           </div>
           {isSystem ? (

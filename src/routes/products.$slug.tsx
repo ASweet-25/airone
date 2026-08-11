@@ -9,11 +9,10 @@ import {
   getProduct,
   products,
   getSystemsForSize,
-  getFragrancesForSystem,
   type Product,
   type ProductCategory,
 } from "@/lib/mock-data";
-import { useCart } from "@/lib/cart-context";
+import { useCart, BUNDLE_DISCOUNT } from "@/lib/cart-context";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { SwipeRow } from "@/components/ui/SwipeRow";
 
@@ -76,7 +75,7 @@ function ProductPage() {
   // Pairings adapt to the selection: a fragrance size suggests the systems it feeds,
   // a system suggests every fragrance in the bottle size it takes.
   const pairs = isSystem ? [] : getSystemsForSize(size.label);
-  const systemPairs = isSystem ? getFragrancesForSystem(product.slug) : [];
+  const scentOptions = isSystem ? products.filter((p) => p.category === "tracks") : [];
 
   const cat = CATEGORY_META[product.category];
   const siblings = products.filter((p) => p.category === product.category);

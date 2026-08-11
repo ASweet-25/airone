@@ -1,5 +1,7 @@
-import { createContext, useContext, useState, useCallback, type ReactNode } from "react";
-import type { Product } from "@/lib/mock-data";
+import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from "react";
+import { products as catalog, type Product } from "@/lib/mock-data";
+
+const STORAGE_KEY = "airone.bag.v1";
 
 export const BULK_MIN_ITEMS = 3;
 export const BULK_DISCOUNT_RATE = 0.15;

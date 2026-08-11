@@ -24,15 +24,12 @@ export const Route = createFileRoute("/checkout/return")({
 
 interface Summary {
   email: string | null;
-  isSubscription: boolean;
-  manageToken: string | null;
 }
 
 function ReturnPage() {
   const { session_id: sessionId } = Route.useSearch();
   const [summary, setSummary] = useState<Summary | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [opening, setOpening] = useState(false);
 
   useEffect(() => {
     if (!sessionId) return;
@@ -54,23 +51,7 @@ function ReturnPage() {
     };
   }, [sessionId]);
 
-  const openPortal = async () => {
-    if (!summary?.manageToken) return;
-    setOpening(true);
-    try {
-      const result = await redeemPortalToken({
-        data: {
-          token: summary.manageToken,
-          returnUrl: window.location.origin + "/account",
-          environment: getStripeEnvironment(),
-        },
-      });
-      if ("error" in result) setError(result.error);
-      else window.open(result.url, "_blank", "noopener");
-    } finally {
-      setOpening(false);
-    }
-  };
+
 
   return (
     <div className="bg-bone min-h-screen">

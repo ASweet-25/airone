@@ -5,7 +5,7 @@ import { useCart } from "@/lib/cart-context";
 
 export const Route = createFileRoute("/cart")({
   component: () => {
-    const { items, subtotal, bulkEligible, discount, total, count } = useCart();
+    const { items, subtotal, bulkEligible, discount, bundleDiscount, bundleCount, total, count } = useCart();
 
     return (
       <div className="bg-bone min-h-screen">
@@ -44,6 +44,12 @@ export const Route = createFileRoute("/cart")({
                   <span className="eyebrow">Subtotal</span>
                   <span className="text-ink">${subtotal.toFixed(2).replace(/\.00$/, "")}</span>
                 </div>
+                {bundleCount > 0 && (
+                  <div className="flex justify-between items-baseline text-champagne">
+                    <span className="eyebrow">Scent + system · $10 off each</span>
+                    <span>−${bundleDiscount.toFixed(2)}</span>
+                  </div>
+                )}
                 {bulkEligible && (
                   <div className="flex justify-between items-baseline text-champagne">
                     <span className="eyebrow">Bulk discount · 15%</span>

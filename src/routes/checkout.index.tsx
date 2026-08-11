@@ -21,7 +21,7 @@ export const Route = createFileRoute("/checkout/")({
 });
 
 function CheckoutPage() {
-  const { items, subtotal, bulkEligible, discount, total, count } = useCart();
+  const { items, subtotal, bulkEligible, discount, bundleDiscount, bundleCount, total, count } = useCart();
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
@@ -70,6 +70,12 @@ function CheckoutPage() {
                 <span className="eyebrow">Subtotal</span>
                 <span className="text-ink" style={{ fontSize: 14 }}>${subtotal.toFixed(2).replace(/\.00$/, "")}</span>
               </div>
+              {bundleCount > 0 && (
+                <div className="flex justify-between items-baseline text-champagne">
+                  <span className="eyebrow">Scent + system · $10 off each</span>
+                  <span style={{ fontSize: 14 }}>−${bundleDiscount.toFixed(2)}</span>
+                </div>
+              )}
               {bulkEligible && (
                 <div className="flex justify-between items-baseline text-champagne">
                   <span className="eyebrow">Bulk discount · 15%</span>

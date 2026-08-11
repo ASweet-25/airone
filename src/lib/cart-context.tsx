@@ -3,6 +3,8 @@ import type { Product } from "@/lib/mock-data";
 
 export const BULK_MIN_ITEMS = 3;
 export const BULK_DISCOUNT_RATE = 0.15;
+/** $10 off each scent bought alongside a system. */
+export const BUNDLE_DISCOUNT = 10;
 
 export interface CartItem {
   product: Product;
@@ -24,6 +26,8 @@ interface CartContextValue {
   subtotal: number;
   bulkEligible: boolean;
   discount: number;
+  bundleDiscount: number;
+  bundleCount: number;
   total: number;
 }
 
@@ -65,7 +69,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const subtotal = items.reduce((s, i) => s + i.price * i.quantity, 0);
   const bulkEligible = count >= BULK_MIN_ITEMS;
   const discount = bulkEligible ? subtotal * BULK_DISCOUNT_RATE : 0;
-  const total = subtotal - discount;
+
+  const systemQty = items
+    .filter((i) => i.product.category === "diffusers")
+    .reduce((s, i) => s + i.quantity, 0);
+  const scentQty = items
+    .filter((i) => i.product.category !== "diffusers")
+    .reduce((s, i) => s + i.quantity, 0);
+  const bundleCount = Math.min(systemQty, scentQty);
+  const bundleDiscount = bundleCount * BUNDLE_DISCOUNT;
+
+  const total = Math.max(0, subtotal - discount - bundleDiscount);
 
   return (
     <CartContext.Provider
@@ -82,6 +96,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         subtotal,
         bulkEligible,
         discount,
+        bundleDiscount,
+        bundleCount,
         total,
       }}
     >

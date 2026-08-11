@@ -24,23 +24,12 @@ type SummaryResult =
 const ID_RE = /^[a-zA-Z0-9_-]+$/;
 
 const BULK_MIN_ITEMS = 3;
-const BULK_COUPON_ID = "airone_bulk15";
+const BULK_RATE = 0.15;
+/** $10 off each scent bought alongside a system. */
+const BUNDLE_DISCOUNT_CENTS = 1000;
 
-/** 15%-off-entire-order coupon, created once per Stripe environment. */
-async function ensureBulkCoupon(stripe: ReturnType<typeof createStripeClient>): Promise<string> {
-  try {
-    const existing = await stripe.coupons.retrieve(BULK_COUPON_ID);
-    return existing.id;
-  } catch {
-    const created = await stripe.coupons.create({
-      id: BULK_COUPON_ID,
-      name: "Bulk order — 15% off",
-      percent_off: 15,
-      duration: "once",
-    });
-    return created.id;
-  }
-}
+const isScentPriceId = (id: string) => /_(8oz|16oz)_/.test(id);
+
 
 
 async function mintPortalToken(
@@ -90,7 +79,7 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
         data.lines.map(async (line) => {
           const prices = await stripe.prices.list({ lookup_keys: [line.priceId] });
           if (!prices.data.length) throw new Error(`Price not found: ${line.priceId}`);
-          return { price: prices.data[0], quantity: line.quantity };
+          return { price: prices.data[0], quantity: line.quantity, priceId: line.priceId };
         }),
       );
 
@@ -101,12 +90,41 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
       const description =
         resolved.length > 1 ? `${product.name} + ${resolved.length - 1} more` : product.name;
 
-      // 15% off the entire purchase when 3 or more items are bought.
       const totalQuantity = resolved.reduce((sum, r) => sum + r.quantity, 0);
-      const discounts =
-        totalQuantity >= BULK_MIN_ITEMS
-          ? [{ coupon: await ensureBulkCoupon(stripe) }]
-          : undefined;
+      const subtotalCents = resolved.reduce(
+        (sum, r) => sum + (r.price.unit_amount ?? 0) * r.quantity,
+        0,
+      );
+
+      // $10 off each scent paired with a system.
+      const scentQty = resolved
+        .filter((r) => isScentPriceId(r.priceId))
+        .reduce((s, r) => s + r.quantity, 0);
+      const systemQty = totalQuantity - scentQty;
+      const bundleCount = Math.min(scentQty, systemQty);
+      const bundleCents = bundleCount * BUNDLE_DISCOUNT_CENTS;
+
+      // 15% off the entire purchase when 3 or more items are bought.
+      const bulkCents =
+        totalQuantity >= BULK_MIN_ITEMS ? Math.round(subtotalCents * BULK_RATE) : 0;
+
+      const discountCents = Math.min(bundleCents + bulkCents, Math.max(0, subtotalCents - 50));
+
+      let discounts: { coupon: string }[] | undefined;
+      if (discountCents > 0) {
+        const labels = [
+          bulkCents > 0 ? "15% bulk" : null,
+          bundleCount > 0 ? `$10 × ${bundleCount} scent bundle` : null,
+        ].filter(Boolean);
+        const coupon = await stripe.coupons.create({
+          name: `Aironé savings — ${labels.join(" + ")}`,
+          amount_off: discountCents,
+          currency: first.currency,
+          duration: "once",
+          max_redemptions: 1,
+        });
+        discounts = [{ coupon: coupon.id }];
+      }
 
       const session = await stripe.checkout.sessions.create({
         line_items: resolved.map((r) => ({ price: r.price.id, quantity: r.quantity })),
@@ -116,8 +134,13 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
         ...(data.email ? { customer_email: data.email } : {}),
         ...(discounts ? { discounts } : {}),
         payment_intent_data: { description },
-        metadata: { guest: "true", bulk_discount: discounts ? "true" : "false" },
+        metadata: {
+          guest: "true",
+          bulk_discount: bulkCents > 0 ? "true" : "false",
+          bundle_scents: String(bundleCount),
+        },
       } as any);
+
 
       return { clientSecret: session.client_secret ?? "" };
     } catch (error) {

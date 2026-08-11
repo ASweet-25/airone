@@ -1,6 +1,6 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Search, User, ShoppingBag, ChevronDown } from "lucide-react";
+import { Search, ShoppingBag, ChevronDown } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
 import { cn } from "@/lib/utils";
 
@@ -178,8 +178,8 @@ export function Header({ transparentOnTop = false }: { transparentOnTop?: boolea
             <button aria-label="Search" className="hidden sm:block hover:text-champagne transition-colors">
               <Search size={18} strokeWidth={1.25} />
             </button>
-            <Link to="/account/login" aria-label="Account" className="hover:text-champagne transition-colors">
-              <User size={18} strokeWidth={1.25} />
+            <Link to="/account/login" aria-label="Account" className="hover:text-champagne transition-colors" style={{ fontSize: 13, letterSpacing: "0.05em" }}>
+              Account
             </Link>
             <button
               aria-label="Cart"
@@ -277,10 +277,9 @@ export function Header({ transparentOnTop = false }: { transparentOnTop?: boolea
               <Link
                 to="/account/login"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2"
                 style={{ fontSize: 13, letterSpacing: "0.05em" }}
               >
-                <User size={16} strokeWidth={1.25} /> Account
+                Account
               </Link>
               <button
                 onClick={() => {

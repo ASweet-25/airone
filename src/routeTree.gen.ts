@@ -16,12 +16,15 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
+import { Route as CheckoutIndexRouteImport } from './routes/checkout.index'
 import { Route as AccountIndexRouteImport } from './routes/account.index'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as CollectionsSignatureRouteImport } from './routes/collections.signature'
 import { Route as CollectionsDiffusersRouteImport } from './routes/collections.diffusers'
+import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
 import { Route as AccountLoginRouteImport } from './routes/account.login'
+import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const StoryRoute = StoryRouteImport.update({
   id: '/story',
@@ -58,6 +61,11 @@ const CollectionsIndexRoute = CollectionsIndexRouteImport.update({
   path: '/collections/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckoutIndexRoute = CheckoutIndexRouteImport.update({
+  id: '/checkout/',
+  path: '/checkout/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AccountIndexRoute = AccountIndexRouteImport.update({
   id: '/account/',
   path: '/account/',
@@ -83,11 +91,22 @@ const CollectionsDiffusersRoute = CollectionsDiffusersRouteImport.update({
   path: '/collections/diffusers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
+  id: '/checkout/return',
+  path: '/checkout/return',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AccountLoginRoute = AccountLoginRouteImport.update({
   id: '/account/login',
   path: '/account/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicPaymentsWebhookRoute =
+  ApiPublicPaymentsWebhookRouteImport.update({
+    id: '/api/public/payments/webhook',
+    path: '/api/public/payments/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -96,13 +115,16 @@ export interface FileRoutesByFullPath {
   '/scent-quiz': typeof ScentQuizRoute
   '/story': typeof StoryRoute
   '/account/login': typeof AccountLoginRoute
+  '/checkout/return': typeof CheckoutReturnRoute
   '/collections/diffusers': typeof CollectionsDiffusersRoute
   '/collections/signature': typeof CollectionsSignatureRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/account/': typeof AccountIndexRoute
+  '/checkout/': typeof CheckoutIndexRoute
   '/collections/': typeof CollectionsIndexRoute
   '/journal/': typeof JournalIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -111,13 +133,16 @@ export interface FileRoutesByTo {
   '/scent-quiz': typeof ScentQuizRoute
   '/story': typeof StoryRoute
   '/account/login': typeof AccountLoginRoute
+  '/checkout/return': typeof CheckoutReturnRoute
   '/collections/diffusers': typeof CollectionsDiffusersRoute
   '/collections/signature': typeof CollectionsSignatureRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/account': typeof AccountIndexRoute
+  '/checkout': typeof CheckoutIndexRoute
   '/collections': typeof CollectionsIndexRoute
   '/journal': typeof JournalIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -127,13 +152,16 @@ export interface FileRoutesById {
   '/scent-quiz': typeof ScentQuizRoute
   '/story': typeof StoryRoute
   '/account/login': typeof AccountLoginRoute
+  '/checkout/return': typeof CheckoutReturnRoute
   '/collections/diffusers': typeof CollectionsDiffusersRoute
   '/collections/signature': typeof CollectionsSignatureRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
   '/account/': typeof AccountIndexRoute
+  '/checkout/': typeof CheckoutIndexRoute
   '/collections/': typeof CollectionsIndexRoute
   '/journal/': typeof JournalIndexRoute
+  '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -144,13 +172,16 @@ export interface FileRouteTypes {
     | '/scent-quiz'
     | '/story'
     | '/account/login'
+    | '/checkout/return'
     | '/collections/diffusers'
     | '/collections/signature'
     | '/journal/$slug'
     | '/products/$slug'
     | '/account/'
+    | '/checkout/'
     | '/collections/'
     | '/journal/'
+    | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -159,13 +190,16 @@ export interface FileRouteTypes {
     | '/scent-quiz'
     | '/story'
     | '/account/login'
+    | '/checkout/return'
     | '/collections/diffusers'
     | '/collections/signature'
     | '/journal/$slug'
     | '/products/$slug'
     | '/account'
+    | '/checkout'
     | '/collections'
     | '/journal'
+    | '/api/public/payments/webhook'
   id:
     | '__root__'
     | '/'
@@ -174,13 +208,16 @@ export interface FileRouteTypes {
     | '/scent-quiz'
     | '/story'
     | '/account/login'
+    | '/checkout/return'
     | '/collections/diffusers'
     | '/collections/signature'
     | '/journal/$slug'
     | '/products/$slug'
     | '/account/'
+    | '/checkout/'
     | '/collections/'
     | '/journal/'
+    | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -190,13 +227,16 @@ export interface RootRouteChildren {
   ScentQuizRoute: typeof ScentQuizRoute
   StoryRoute: typeof StoryRoute
   AccountLoginRoute: typeof AccountLoginRoute
+  CheckoutReturnRoute: typeof CheckoutReturnRoute
   CollectionsDiffusersRoute: typeof CollectionsDiffusersRoute
   CollectionsSignatureRoute: typeof CollectionsSignatureRoute
   JournalSlugRoute: typeof JournalSlugRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
   AccountIndexRoute: typeof AccountIndexRoute
+  CheckoutIndexRoute: typeof CheckoutIndexRoute
   CollectionsIndexRoute: typeof CollectionsIndexRoute
   JournalIndexRoute: typeof JournalIndexRoute
+  ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -250,6 +290,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CollectionsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkout/': {
+      id: '/checkout/'
+      path: '/checkout'
+      fullPath: '/checkout/'
+      preLoaderRoute: typeof CheckoutIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/account/': {
       id: '/account/'
       path: '/account'
@@ -285,11 +332,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CollectionsDiffusersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkout/return': {
+      id: '/checkout/return'
+      path: '/checkout/return'
+      fullPath: '/checkout/return'
+      preLoaderRoute: typeof CheckoutReturnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/account/login': {
       id: '/account/login'
       path: '/account/login'
       fullPath: '/account/login'
       preLoaderRoute: typeof AccountLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/payments/webhook': {
+      id: '/api/public/payments/webhook'
+      path: '/api/public/payments/webhook'
+      fullPath: '/api/public/payments/webhook'
+      preLoaderRoute: typeof ApiPublicPaymentsWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -302,13 +363,16 @@ const rootRouteChildren: RootRouteChildren = {
   ScentQuizRoute: ScentQuizRoute,
   StoryRoute: StoryRoute,
   AccountLoginRoute: AccountLoginRoute,
+  CheckoutReturnRoute: CheckoutReturnRoute,
   CollectionsDiffusersRoute: CollectionsDiffusersRoute,
   CollectionsSignatureRoute: CollectionsSignatureRoute,
   JournalSlugRoute: JournalSlugRoute,
   ProductsSlugRoute: ProductsSlugRoute,
   AccountIndexRoute: AccountIndexRoute,
+  CheckoutIndexRoute: CheckoutIndexRoute,
   CollectionsIndexRoute: CollectionsIndexRoute,
   JournalIndexRoute: JournalIndexRoute,
+  ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

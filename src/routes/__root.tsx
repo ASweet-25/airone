@@ -4,6 +4,7 @@ import { CartProvider } from "@/lib/cart-context";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { NewsletterPopup } from "@/components/ui/NewsletterPopup";
+import { PaymentTestModeBanner } from "@/components/payments/PaymentTestModeBanner";
 
 function NotFoundComponent() {
   return (
@@ -69,6 +70,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
 function RootComponent() {
   return (
     <CartProvider>
+      <PaymentTestModeBanner />
       <Outlet />
       <CartDrawer />
       <MobileTabBar />

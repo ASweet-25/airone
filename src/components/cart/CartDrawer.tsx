@@ -120,13 +120,17 @@ export function CartDrawer() {
                 <span className="eyebrow">Subtotal</span>
                 <span className="font-display text-3xl">${subtotal.toFixed(0)}</span>
               </div>
-              <button
-                disabled={items.length === 0}
-                className="w-full h-14 bg-ink text-bone hover:bg-ember transition-colors disabled:opacity-40 uppercase"
+              <Link
+                to="/checkout"
+                onClick={close}
+                aria-disabled={items.length === 0}
+                className={`flex h-14 w-full items-center justify-center bg-ink uppercase text-bone transition-colors hover:bg-ember ${
+                  items.length === 0 ? "pointer-events-none opacity-40" : ""
+                }`}
                 style={{ fontSize: 12, letterSpacing: "0.18em" }}
               >
                 Checkout
-              </button>
+              </Link>
               <Link
                 to="/cart"
                 onClick={close}

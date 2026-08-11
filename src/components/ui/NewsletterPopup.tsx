@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useRouterState } from "@tanstack/react-router";
 import { X } from "lucide-react";
 
 const KEY = "airone-list-dismissed";
@@ -8,6 +9,9 @@ const KEY = "airone-list-dismissed";
 export function NewsletterPopup() {
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // Never interrupt a payment in progress.
+  const suppressed = pathname.startsWith("/checkout") || pathname.startsWith("/cart");
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -15,6 +19,7 @@ export function NewsletterPopup() {
     const t = setTimeout(() => setOpen(true), 12000);
     return () => clearTimeout(t);
   }, []);
+
 
   const dismiss = () => {
     setOpen(false);
@@ -27,7 +32,7 @@ export function NewsletterPopup() {
 
   return (
     <AnimatePresence>
-      {open && (
+      {open && !suppressed && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

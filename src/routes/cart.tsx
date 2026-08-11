@@ -32,6 +32,11 @@ export const Route = createFileRoute("/cart")({
                       <div>
                       <p className="font-display text-2xl">{i.product.name}</p>
                       <p className="text-smoke" style={{ fontSize: 13 }}>{i.size} × {i.quantity}</p>
+                      {i.subscribe && (
+                        <p className="text-champagne mt-1" style={{ fontSize: 11, letterSpacing: "0.14em" }}>
+                          SUBSCRIPTION · RENEWS MONTHLY
+                        </p>
+                      )}
                       </div>
                     </div>
                     <p className="text-ink">${(i.price * i.quantity).toFixed(0)}</p>
@@ -42,6 +47,16 @@ export const Route = createFileRoute("/cart")({
                 <span className="eyebrow">Subtotal</span>
                 <span className="font-display text-4xl">${subtotal.toFixed(0)}</span>
               </div>
+              <Link
+                to="/checkout"
+                className="mt-10 flex h-14 w-full items-center justify-center bg-ink uppercase text-bone transition-colors hover:bg-ember"
+                style={{ fontSize: 12, letterSpacing: "0.18em" }}
+              >
+                Checkout
+              </Link>
+              <p className="mt-4 text-center text-smoke" style={{ fontSize: 12 }}>
+                No account required — subscriptions are managed by email.
+              </p>
             </>
           )}
         </section>

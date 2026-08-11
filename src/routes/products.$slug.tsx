@@ -185,8 +185,9 @@ function ProductPage() {
 
                 {scent && (
                   <div className="mt-5">
-                    <p className="eyebrow mb-3">Bottle Size</p>
-                    <div className="space-y-2" role="radiogroup" aria-label="Bottle size">
+                    <p className="eyebrow mb-3">Refill Volume</p>
+                    <div className="space-y-2" role="radiogroup" aria-label="Refill volume">
+
                       {scent.product.sizes.map((s) => {
                         const active = scent.size.label === s.label;
                         const net = Math.max(0, s.price - BUNDLE_DISCOUNT);

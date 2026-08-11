@@ -259,7 +259,7 @@ function ProductPage() {
                 <p className="text-smoke mt-4" style={{ fontSize: 12, lineHeight: 1.7 }}>
                   {size.label === "8 oz"
                     ? "Recommended for the Aironé Essential and Aironé Studio systems."
-                    : "Recommended for the Aironé Home and Aironé Estate systems. One 16 oz refill fills roughly half the canister — two refills fill it completely."}
+                    : "Recommended for the Aironé Home and Aironé Estate systems. One 16 oz refill fills roughly half the built-in container — two refills fill it completely."}
                 </p>
               </div>
             )}
@@ -334,8 +334,8 @@ function ProductPage() {
                               {[
                                 "The 8 oz refill is recommended for the Aironé Essential and Aironé Studio systems.",
                                 "The 8 oz refill is not recommended for the larger Aironé Home and Aironé Estate systems.",
-                                "One 16 oz refill fills approximately half of the Home or Estate canister.",
-                                "Two 16 oz refills are needed to completely fill the canister.",
+                                "One 16 oz refill fills approximately half of the Home or Estate built-in container.",
+                                "Two 16 oz refills are needed to completely fill the built-in container.",
                               ].map((line) => (
                                 <li key={line} className="flex items-start gap-3">
                                   <span className="text-champagne leading-[1.5] shrink-0">✓</span>

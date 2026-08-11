@@ -11,7 +11,6 @@ interface CheckoutLineInput {
 }
 
 type CheckoutResult = { clientSecret: string } | { error: string };
-type PortalResult = { url: string } | { error: string };
 type SummaryResult =
   | {
       email: string | null;
@@ -31,24 +30,6 @@ const BUNDLE_DISCOUNT_CENTS = 1000;
 const isScentPriceId = (id: string) => /_(8oz|16oz)_/.test(id);
 
 
-
-async function mintPortalToken(
-  email: string,
-  customerId: string,
-  environment: StripeEnv,
-): Promise<string> {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const token = `${crypto.randomUUID()}${crypto.randomUUID()}`.replace(/-/g, "");
-  const expiresAt = new Date(Date.now() + 1000 * 60 * 60 * 24 * 7).toISOString();
-  await supabaseAdmin.from("portal_tokens").insert({
-    token,
-    email,
-    stripe_customer_id: customerId,
-    expires_at: expiresAt,
-    environment,
-  });
-  return token;
-}
 
 /** Guest checkout — no account required. Stripe collects the email. */
 export const createGuestCheckout = createServerFn({ method: "POST" })
@@ -173,70 +154,6 @@ export const getCheckoutSummary = createServerFn({ method: "POST" })
         amountTotal: session.amount_total ?? null,
         currency: session.currency ?? null,
       };
-    } catch (error) {
-      return { error: getStripeErrorMessage(error) };
-    }
-  });
-
-
-/**
- * Guest asks for a management link by email. Always reports success so the
- * endpoint can't be used to discover which emails have subscriptions.
- */
-export const requestPortalLink = createServerFn({ method: "POST" })
-  .inputValidator((data: { email: string; environment: StripeEnv }) => {
-    const email = data.email.trim().toLowerCase();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error("Enter a valid email address");
-    return { ...data, email };
-  })
-  .handler(async ({ data }): Promise<{ ok: true }> => {
-    try {
-      const stripe = createStripeClient(data.environment);
-      const customers = await stripe.customers.list({ email: data.email, limit: 1 });
-      const customer = customers.data[0];
-      if (customer) {
-        const token = await mintPortalToken(data.email, customer.id, data.environment);
-        // Email delivery is wired once a sender domain is configured for the
-        // project. The token is stored and valid for 7 days either way.
-        console.log("Portal link minted for guest", { email: data.email, token });
-      }
-    } catch (error) {
-      console.error("requestPortalLink failed", getStripeErrorMessage(error));
-    }
-    return { ok: true };
-  });
-
-/** Exchanges a one-time token for a Stripe billing portal URL. */
-export const redeemPortalToken = createServerFn({ method: "POST" })
-  .inputValidator((data: { token: string; returnUrl?: string; environment: StripeEnv }) => {
-    if (!/^[a-zA-Z0-9]{16,128}$/.test(data.token)) throw new Error("Invalid link");
-    return data;
-  })
-  .handler(async ({ data }): Promise<PortalResult> => {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: row } = await supabaseAdmin
-      .from("portal_tokens")
-      .select("*")
-      .eq("token", data.token)
-      .eq("environment", data.environment)
-      .maybeSingle();
-
-    if (!row) return { error: "This link is no longer valid." };
-    if (new Date(row.expires_at as string).getTime() < Date.now()) {
-      return { error: "This link has expired. Request a new one." };
-    }
-
-    try {
-      const stripe = createStripeClient(data.environment);
-      const portal = await stripe.billingPortal.sessions.create({
-        customer: row.stripe_customer_id as string,
-        ...(data.returnUrl ? { return_url: data.returnUrl } : {}),
-      });
-      await supabaseAdmin
-        .from("portal_tokens")
-        .update({ used_at: new Date().toISOString() })
-        .eq("id", row.id as string);
-      return { url: portal.url };
     } catch (error) {
       return { error: getStripeErrorMessage(error) };
     }

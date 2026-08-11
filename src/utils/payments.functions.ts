@@ -75,29 +75,29 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
         }),
       );
 
-      const hasRecurring = resolved.some((r) => r.price.type === "recurring");
-      const mode = hasRecurring ? "subscription" : "payment";
+      const first = resolved[0].price;
+      const productId =
+        typeof first.product === "string" ? first.product : (first.product as any).id;
+      const product = await stripe.products.retrieve(productId);
+      const description =
+        resolved.length > 1 ? `${product.name} + ${resolved.length - 1} more` : product.name;
 
-      let description: string | undefined;
-      if (!hasRecurring) {
-        const first = resolved[0].price;
-        const productId =
-          typeof first.product === "string" ? first.product : (first.product as any).id;
-        const product = await stripe.products.retrieve(productId);
-        description =
-          resolved.length > 1 ? `${product.name} + ${resolved.length - 1} more` : product.name;
-      }
+      // 15% off the entire purchase when 3 or more items are bought.
+      const totalQuantity = resolved.reduce((sum, r) => sum + r.quantity, 0);
+      const discounts =
+        totalQuantity >= BULK_MIN_ITEMS
+          ? [{ coupon: await ensureBulkCoupon(stripe) }]
+          : undefined;
 
       const session = await stripe.checkout.sessions.create({
         line_items: resolved.map((r) => ({ price: r.price.id, quantity: r.quantity })),
-        mode,
+        mode: "payment",
         ui_mode: "embedded_page",
         return_url: data.returnUrl,
         ...(data.email ? { customer_email: data.email } : {}),
-        ...(mode === "payment"
-          ? { payment_intent_data: { description } }
-          : { subscription_data: { metadata: { guest: "true" } } }),
-        metadata: { guest: "true" },
+        ...(discounts ? { discounts } : {}),
+        payment_intent_data: { description },
+        metadata: { guest: "true", bulk_discount: discounts ? "true" : "false" },
       } as any);
 
       return { clientSecret: session.client_secret ?? "" };
@@ -105,6 +105,7 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
       return { error: getStripeErrorMessage(error) };
     }
   });
+
 
 /** Reads a completed checkout session and mints a manage link for the guest. */
 export const getCheckoutSummary = createServerFn({ method: "POST" })

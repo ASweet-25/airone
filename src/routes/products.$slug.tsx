@@ -182,7 +182,7 @@ function ProductPage() {
               <div className="border border-ash">
                 {[
                   { id: "once", label: "One-time purchase", sub: `$${size.price}` },
-                  { id: "sub", label: "Subscribe & save 15%", sub: "every 6 weeks" },
+                  { id: "sub", label: "Subscribe & save 15%", sub: "renews monthly · cancel anytime" },
                 ].map((opt, i) => {
                   const active = (opt.id === "sub") === subscribe;
                   return (

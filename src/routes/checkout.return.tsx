@@ -85,31 +85,11 @@ function ReturnPage() {
         {error && <p className="text-ember" style={{ fontSize: 14 }}>{error}</p>}
 
         {summary && (
-          <>
-            <p className="text-smoke" style={{ fontSize: 15, lineHeight: 1.8 }}>
-              Your order is confirmed{summary.email ? ` and a receipt is on its way to ${summary.email}` : ""}.
-            </p>
-
-            {summary.isSubscription && (
-              <div className="mt-12 border border-ash bg-ivory px-6 py-8 text-left">
-                <p className="eyebrow mb-3">Your subscription</p>
-                <p className="text-smoke" style={{ fontSize: 14, lineHeight: 1.8 }}>
-                  Refills renew monthly at 15% off. There is no account to create — use the button
-                  below to pause, skip, change your card, or cancel. You can always request a fresh
-                  link from the manage page using your email.
-                </p>
-                <button
-                  onClick={openPortal}
-                  disabled={opening || !summary.manageToken}
-                  className="mt-6 h-13 w-full bg-ink px-8 py-4 uppercase text-bone transition-colors hover:bg-ember disabled:opacity-40"
-                  style={{ fontSize: 12, letterSpacing: "0.2em" }}
-                >
-                  {opening ? "Opening…" : "Manage subscription"}
-                </button>
-              </div>
-            )}
-          </>
+          <p className="text-smoke" style={{ fontSize: 15, lineHeight: 1.8 }}>
+            Your order is confirmed{summary.email ? ` and a receipt is on its way to ${summary.email}` : ""}.
+          </p>
         )}
+
 
         <div className="mt-12">
           <Link to="/collections" className="link-champagne text-ink" style={{ fontSize: 13 }}>

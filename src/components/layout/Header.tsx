@@ -178,9 +178,6 @@ export function Header({ transparentOnTop = false }: { transparentOnTop?: boolea
             <button aria-label="Search" className="hidden sm:block hover:text-champagne transition-colors">
               <Search size={18} strokeWidth={1.25} />
             </button>
-            <Link to="/account/login" aria-label="Account" className="hover:text-champagne transition-colors" style={{ fontSize: 13, letterSpacing: "0.05em" }}>
-              Account
-            </Link>
             <button
               aria-label="Cart"
               onClick={open}
@@ -274,13 +271,6 @@ export function Header({ transparentOnTop = false }: { transparentOnTop?: boolea
             </nav>
 
             <div className="mt-14 pt-8 border-t border-ash flex items-center gap-8 text-ink">
-              <Link
-                to="/account/login"
-                onClick={() => setMobileOpen(false)}
-                style={{ fontSize: 13, letterSpacing: "0.05em" }}
-              >
-                Account
-              </Link>
               <button
                 onClick={() => {
                   setMobileOpen(false);

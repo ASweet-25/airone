@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { useCart } from "@/lib/cart-context";
-import { cartToLines } from "@/lib/price-map";
+import { cartToLines, unmappedItems } from "@/lib/price-map";
+import { shippingFor, FREE_SHIPPING_THRESHOLD } from "@/lib/commerce";
 import { GuestCheckout } from "@/components/checkout/GuestCheckout";
 
 export const Route = createFileRoute("/checkout/")({

@@ -26,6 +26,8 @@ interface CartContextValue {
   subtotal: number;
   bulkEligible: boolean;
   discount: number;
+  bundleDiscount: number;
+  bundleCount: number;
   total: number;
 }
 

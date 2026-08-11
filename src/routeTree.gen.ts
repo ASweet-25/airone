@@ -23,6 +23,7 @@ import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as CollectionsSignatureRouteImport } from './routes/collections.signature'
 import { Route as CollectionsDiffusersRouteImport } from './routes/collections.diffusers'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
+import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
 import { Route as AccountLoginRouteImport } from './routes/account.login'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
@@ -96,6 +97,11 @@ const CheckoutReturnRoute = CheckoutReturnRouteImport.update({
   path: '/checkout/return',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminOrdersRoute = AdminOrdersRouteImport.update({
+  id: '/admin/orders',
+  path: '/admin/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AccountLoginRoute = AccountLoginRouteImport.update({
   id: '/account/login',
   path: '/account/login',
@@ -115,6 +121,7 @@ export interface FileRoutesByFullPath {
   '/scent-quiz': typeof ScentQuizRoute
   '/story': typeof StoryRoute
   '/account/login': typeof AccountLoginRoute
+  '/admin/orders': typeof AdminOrdersRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/collections/diffusers': typeof CollectionsDiffusersRoute
   '/collections/signature': typeof CollectionsSignatureRoute
@@ -133,6 +140,7 @@ export interface FileRoutesByTo {
   '/scent-quiz': typeof ScentQuizRoute
   '/story': typeof StoryRoute
   '/account/login': typeof AccountLoginRoute
+  '/admin/orders': typeof AdminOrdersRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/collections/diffusers': typeof CollectionsDiffusersRoute
   '/collections/signature': typeof CollectionsSignatureRoute
@@ -152,6 +160,7 @@ export interface FileRoutesById {
   '/scent-quiz': typeof ScentQuizRoute
   '/story': typeof StoryRoute
   '/account/login': typeof AccountLoginRoute
+  '/admin/orders': typeof AdminOrdersRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/collections/diffusers': typeof CollectionsDiffusersRoute
   '/collections/signature': typeof CollectionsSignatureRoute
@@ -172,6 +181,7 @@ export interface FileRouteTypes {
     | '/scent-quiz'
     | '/story'
     | '/account/login'
+    | '/admin/orders'
     | '/checkout/return'
     | '/collections/diffusers'
     | '/collections/signature'
@@ -190,6 +200,7 @@ export interface FileRouteTypes {
     | '/scent-quiz'
     | '/story'
     | '/account/login'
+    | '/admin/orders'
     | '/checkout/return'
     | '/collections/diffusers'
     | '/collections/signature'
@@ -208,6 +219,7 @@ export interface FileRouteTypes {
     | '/scent-quiz'
     | '/story'
     | '/account/login'
+    | '/admin/orders'
     | '/checkout/return'
     | '/collections/diffusers'
     | '/collections/signature'
@@ -227,6 +239,7 @@ export interface RootRouteChildren {
   ScentQuizRoute: typeof ScentQuizRoute
   StoryRoute: typeof StoryRoute
   AccountLoginRoute: typeof AccountLoginRoute
+  AdminOrdersRoute: typeof AdminOrdersRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
   CollectionsDiffusersRoute: typeof CollectionsDiffusersRoute
   CollectionsSignatureRoute: typeof CollectionsSignatureRoute
@@ -339,6 +352,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheckoutReturnRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/orders': {
+      id: '/admin/orders'
+      path: '/admin/orders'
+      fullPath: '/admin/orders'
+      preLoaderRoute: typeof AdminOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/account/login': {
       id: '/account/login'
       path: '/account/login'
@@ -363,6 +383,7 @@ const rootRouteChildren: RootRouteChildren = {
   ScentQuizRoute: ScentQuizRoute,
   StoryRoute: StoryRoute,
   AccountLoginRoute: AccountLoginRoute,
+  AdminOrdersRoute: AdminOrdersRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,
   CollectionsDiffusersRoute: CollectionsDiffusersRoute,
   CollectionsSignatureRoute: CollectionsSignatureRoute,
@@ -377,12 +398,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

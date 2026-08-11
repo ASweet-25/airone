@@ -1,6 +1,6 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Plus, Minus } from "lucide-react";
+import { Plus, Minus, ChevronDown } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Breadcrumbs } from "@/components/layout/Breadcrumbs";
@@ -162,26 +162,34 @@ function ProductPage() {
                 <label className="eyebrow block mb-2" htmlFor="scent-select">
                   Scent
                 </label>
-                <select
-                  id="scent-select"
-                  value={scent?.product.slug ?? ""}
-                  onChange={(e) => {
-                    const frag = scentOptions.find((f) => f.slug === e.target.value);
-                    if (!frag) return setScent(null);
-                    const keep = frag.sizes.find((s) => s.label === scent?.size.label);
-                    setScent({ product: frag, size: keep ?? frag.sizes[0] });
-                  }}
-                  className="w-full appearance-none border border-ash bg-bone px-4 py-3 text-ink focus:border-ink focus:outline-none"
-                  style={{ fontSize: 14 }}
-                >
-                  <option value="">No scent — system only</option>
-                  {scentOptions.map((frag) => (
-                    <option key={frag.slug} value={frag.slug}>
-                      {frag.name}
-                      {frag.tagline ? ` — ${frag.tagline}` : ""}
-                    </option>
-                  ))}
-                </select>
+                <div className="relative">
+                  <select
+                    id="scent-select"
+                    value={scent?.product.slug ?? ""}
+                    onChange={(e) => {
+                      const frag = scentOptions.find((f) => f.slug === e.target.value);
+                      if (!frag) return setScent(null);
+                      const keep = frag.sizes.find((s) => s.label === scent?.size.label);
+                      setScent({ product: frag, size: keep ?? frag.sizes[0] });
+                    }}
+                    className="w-full appearance-none border border-ash bg-bone px-4 py-3 pr-10 text-ink focus:border-ink focus:outline-none"
+                    style={{ fontSize: 14 }}
+                  >
+                    <option value="">No scent — system only</option>
+                    {scentOptions.map((frag) => (
+                      <option key={frag.slug} value={frag.slug}>
+                        {frag.name}
+                        {frag.tagline ? ` — ${frag.tagline}` : ""}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    size={16}
+                    strokeWidth={1.5}
+                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-ink"
+                    aria-hidden="true"
+                  />
+                </div>
 
                 {scent && (
                   <div className="mt-5">

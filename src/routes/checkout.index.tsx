@@ -10,7 +10,7 @@ export const Route = createFileRoute("/checkout/")({
   head: () => ({
     meta: [
       { title: "Checkout — AIRONÉ" },
-      { name: "description", content: "Complete your AIRONÉ order. No account required — subscribe to refills or buy once." },
+      { name: "description", content: "Complete your AIRONÉ order. No account required — buy once, or save 15% on orders of 3 or more." },
       { property: "og:title", content: "Checkout — AIRONÉ" },
       { property: "og:description", content: "Complete your AIRONÉ order. No account required." },
       { property: "og:type", content: "website" },

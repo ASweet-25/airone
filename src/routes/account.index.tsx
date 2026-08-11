@@ -12,10 +12,10 @@ export const Route = createFileRoute("/account/")({
   }),
   head: () => ({
     meta: [
-      { title: "Manage your subscription — AIRONÉ" },
-      { name: "description", content: "Pause, skip, or cancel your AIRONÉ refill subscription. No account or password required." },
-      { property: "og:title", content: "Manage your subscription — AIRONÉ" },
-      { property: "og:description", content: "Pause, skip, or cancel your AIRONÉ refill subscription — no account required." },
+      { title: "Your orders — AIRONÉ" },
+      { name: "description", content: "View your AIRONÉ receipts and update billing details. No account or password required." },
+      { property: "og:title", content: "Your orders — AIRONÉ" },
+      { property: "og:description", content: "View your AIRONÉ receipts — no account required." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

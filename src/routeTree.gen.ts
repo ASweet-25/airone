@@ -23,7 +23,6 @@ import { Route as CollectionsSignatureRouteImport } from './routes/collections.s
 import { Route as CollectionsDiffusersRouteImport } from './routes/collections.diffusers'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
-import { Route as ApiPublicTaxSetupRouteImport } from './routes/api/public/tax-setup'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const StoryRoute = StoryRouteImport.update({
@@ -96,11 +95,6 @@ const AdminOrdersRoute = AdminOrdersRouteImport.update({
   path: '/admin/orders',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicTaxSetupRoute = ApiPublicTaxSetupRouteImport.update({
-  id: '/api/public/tax-setup',
-  path: '/api/public/tax-setup',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -123,7 +117,6 @@ export interface FileRoutesByFullPath {
   '/checkout/': typeof CheckoutIndexRoute
   '/collections/': typeof CollectionsIndexRoute
   '/journal/': typeof JournalIndexRoute
-  '/api/public/tax-setup': typeof ApiPublicTaxSetupRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesByTo {
@@ -141,7 +134,6 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutIndexRoute
   '/collections': typeof CollectionsIndexRoute
   '/journal': typeof JournalIndexRoute
-  '/api/public/tax-setup': typeof ApiPublicTaxSetupRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRoutesById {
@@ -160,7 +152,6 @@ export interface FileRoutesById {
   '/checkout/': typeof CheckoutIndexRoute
   '/collections/': typeof CollectionsIndexRoute
   '/journal/': typeof JournalIndexRoute
-  '/api/public/tax-setup': typeof ApiPublicTaxSetupRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
 }
 export interface FileRouteTypes {
@@ -180,7 +171,6 @@ export interface FileRouteTypes {
     | '/checkout/'
     | '/collections/'
     | '/journal/'
-    | '/api/public/tax-setup'
     | '/api/public/payments/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -198,7 +188,6 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/collections'
     | '/journal'
-    | '/api/public/tax-setup'
     | '/api/public/payments/webhook'
   id:
     | '__root__'
@@ -216,7 +205,6 @@ export interface FileRouteTypes {
     | '/checkout/'
     | '/collections/'
     | '/journal/'
-    | '/api/public/tax-setup'
     | '/api/public/payments/webhook'
   fileRoutesById: FileRoutesById
 }
@@ -235,7 +223,6 @@ export interface RootRouteChildren {
   CheckoutIndexRoute: typeof CheckoutIndexRoute
   CollectionsIndexRoute: typeof CollectionsIndexRoute
   JournalIndexRoute: typeof JournalIndexRoute
-  ApiPublicTaxSetupRoute: typeof ApiPublicTaxSetupRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
 }
 
@@ -339,13 +326,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminOrdersRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/tax-setup': {
-      id: '/api/public/tax-setup'
-      path: '/api/public/tax-setup'
-      fullPath: '/api/public/tax-setup'
-      preLoaderRoute: typeof ApiPublicTaxSetupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -371,7 +351,6 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutIndexRoute: CheckoutIndexRoute,
   CollectionsIndexRoute: CollectionsIndexRoute,
   JournalIndexRoute: JournalIndexRoute,
-  ApiPublicTaxSetupRoute: ApiPublicTaxSetupRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
 }
 export const routeTree = rootRouteImport

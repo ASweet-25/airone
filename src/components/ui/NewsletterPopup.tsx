@@ -32,7 +32,7 @@ export function NewsletterPopup() {
 
   return (
     <AnimatePresence>
-      {open && (
+      {open && !suppressed && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

@@ -17,14 +17,12 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
 import { Route as CheckoutIndexRouteImport } from './routes/checkout.index'
-import { Route as AccountIndexRouteImport } from './routes/account.index'
 import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 import { Route as CollectionsSignatureRouteImport } from './routes/collections.signature'
 import { Route as CollectionsDiffusersRouteImport } from './routes/collections.diffusers'
 import { Route as CheckoutReturnRouteImport } from './routes/checkout.return'
 import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
-import { Route as AccountLoginRouteImport } from './routes/account.login'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 
 const StoryRoute = StoryRouteImport.update({
@@ -67,11 +65,6 @@ const CheckoutIndexRoute = CheckoutIndexRouteImport.update({
   path: '/checkout/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AccountIndexRoute = AccountIndexRouteImport.update({
-  id: '/account/',
-  path: '/account/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ProductsSlugRoute = ProductsSlugRouteImport.update({
   id: '/products/$slug',
   path: '/products/$slug',
@@ -102,11 +95,6 @@ const AdminOrdersRoute = AdminOrdersRouteImport.update({
   path: '/admin/orders',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AccountLoginRoute = AccountLoginRouteImport.update({
-  id: '/account/login',
-  path: '/account/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -120,14 +108,12 @@ export interface FileRoutesByFullPath {
   '/samples': typeof SamplesRoute
   '/scent-quiz': typeof ScentQuizRoute
   '/story': typeof StoryRoute
-  '/account/login': typeof AccountLoginRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/collections/diffusers': typeof CollectionsDiffusersRoute
   '/collections/signature': typeof CollectionsSignatureRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
-  '/account/': typeof AccountIndexRoute
   '/checkout/': typeof CheckoutIndexRoute
   '/collections/': typeof CollectionsIndexRoute
   '/journal/': typeof JournalIndexRoute
@@ -139,14 +125,12 @@ export interface FileRoutesByTo {
   '/samples': typeof SamplesRoute
   '/scent-quiz': typeof ScentQuizRoute
   '/story': typeof StoryRoute
-  '/account/login': typeof AccountLoginRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/collections/diffusers': typeof CollectionsDiffusersRoute
   '/collections/signature': typeof CollectionsSignatureRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
-  '/account': typeof AccountIndexRoute
   '/checkout': typeof CheckoutIndexRoute
   '/collections': typeof CollectionsIndexRoute
   '/journal': typeof JournalIndexRoute
@@ -159,14 +143,12 @@ export interface FileRoutesById {
   '/samples': typeof SamplesRoute
   '/scent-quiz': typeof ScentQuizRoute
   '/story': typeof StoryRoute
-  '/account/login': typeof AccountLoginRoute
   '/admin/orders': typeof AdminOrdersRoute
   '/checkout/return': typeof CheckoutReturnRoute
   '/collections/diffusers': typeof CollectionsDiffusersRoute
   '/collections/signature': typeof CollectionsSignatureRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/products/$slug': typeof ProductsSlugRoute
-  '/account/': typeof AccountIndexRoute
   '/checkout/': typeof CheckoutIndexRoute
   '/collections/': typeof CollectionsIndexRoute
   '/journal/': typeof JournalIndexRoute
@@ -180,14 +162,12 @@ export interface FileRouteTypes {
     | '/samples'
     | '/scent-quiz'
     | '/story'
-    | '/account/login'
     | '/admin/orders'
     | '/checkout/return'
     | '/collections/diffusers'
     | '/collections/signature'
     | '/journal/$slug'
     | '/products/$slug'
-    | '/account/'
     | '/checkout/'
     | '/collections/'
     | '/journal/'
@@ -199,14 +179,12 @@ export interface FileRouteTypes {
     | '/samples'
     | '/scent-quiz'
     | '/story'
-    | '/account/login'
     | '/admin/orders'
     | '/checkout/return'
     | '/collections/diffusers'
     | '/collections/signature'
     | '/journal/$slug'
     | '/products/$slug'
-    | '/account'
     | '/checkout'
     | '/collections'
     | '/journal'
@@ -218,14 +196,12 @@ export interface FileRouteTypes {
     | '/samples'
     | '/scent-quiz'
     | '/story'
-    | '/account/login'
     | '/admin/orders'
     | '/checkout/return'
     | '/collections/diffusers'
     | '/collections/signature'
     | '/journal/$slug'
     | '/products/$slug'
-    | '/account/'
     | '/checkout/'
     | '/collections/'
     | '/journal/'
@@ -238,14 +214,12 @@ export interface RootRouteChildren {
   SamplesRoute: typeof SamplesRoute
   ScentQuizRoute: typeof ScentQuizRoute
   StoryRoute: typeof StoryRoute
-  AccountLoginRoute: typeof AccountLoginRoute
   AdminOrdersRoute: typeof AdminOrdersRoute
   CheckoutReturnRoute: typeof CheckoutReturnRoute
   CollectionsDiffusersRoute: typeof CollectionsDiffusersRoute
   CollectionsSignatureRoute: typeof CollectionsSignatureRoute
   JournalSlugRoute: typeof JournalSlugRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
-  AccountIndexRoute: typeof AccountIndexRoute
   CheckoutIndexRoute: typeof CheckoutIndexRoute
   CollectionsIndexRoute: typeof CollectionsIndexRoute
   JournalIndexRoute: typeof JournalIndexRoute
@@ -310,13 +284,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheckoutIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/account/': {
-      id: '/account/'
-      path: '/account'
-      fullPath: '/account/'
-      preLoaderRoute: typeof AccountIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/products/$slug': {
       id: '/products/$slug'
       path: '/products/$slug'
@@ -359,13 +326,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminOrdersRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/account/login': {
-      id: '/account/login'
-      path: '/account/login'
-      fullPath: '/account/login'
-      preLoaderRoute: typeof AccountLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -382,14 +342,12 @@ const rootRouteChildren: RootRouteChildren = {
   SamplesRoute: SamplesRoute,
   ScentQuizRoute: ScentQuizRoute,
   StoryRoute: StoryRoute,
-  AccountLoginRoute: AccountLoginRoute,
   AdminOrdersRoute: AdminOrdersRoute,
   CheckoutReturnRoute: CheckoutReturnRoute,
   CollectionsDiffusersRoute: CollectionsDiffusersRoute,
   CollectionsSignatureRoute: CollectionsSignatureRoute,
   JournalSlugRoute: JournalSlugRoute,
   ProductsSlugRoute: ProductsSlugRoute,
-  AccountIndexRoute: AccountIndexRoute,
   CheckoutIndexRoute: CheckoutIndexRoute,
   CollectionsIndexRoute: CollectionsIndexRoute,
   JournalIndexRoute: JournalIndexRoute,

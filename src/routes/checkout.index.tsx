@@ -3,7 +3,8 @@ import { useEffect, useState } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { useCart } from "@/lib/cart-context";
-import { cartToLines } from "@/lib/price-map";
+import { cartToLines, unmappedItems } from "@/lib/price-map";
+import { shippingFor, FREE_SHIPPING_THRESHOLD } from "@/lib/commerce";
 import { GuestCheckout } from "@/components/checkout/GuestCheckout";
 
 export const Route = createFileRoute("/checkout/")({
@@ -26,6 +27,9 @@ function CheckoutPage() {
   useEffect(() => setMounted(true), []);
 
   const lines = cartToLines(items);
+  const unavailable = unmappedItems(items);
+  const shipping = shippingFor(total);
+
 
   return (
     <div className="bg-bone min-h-screen">
@@ -82,14 +86,42 @@ function CheckoutPage() {
                   <span style={{ fontSize: 14 }}>−${discount.toFixed(2)}</span>
                 </div>
               )}
+              <div className="flex justify-between items-baseline">
+                <span className="eyebrow">Shipping</span>
+                <span
+                  className={shipping === 0 ? "text-champagne" : "text-ink"}
+                  style={{ fontSize: 14 }}
+                >
+                  {shipping === 0 ? "Complimentary" : `$${shipping.toFixed(2)}`}
+                </span>
+              </div>
               <div className="flex justify-between items-baseline pt-3 border-t border-ash">
                 <span className="eyebrow">Total</span>
-                <span className="font-display text-3xl text-ink">${total.toFixed(2).replace(/\.00$/, "")}</span>
+                <span className="font-display text-3xl text-ink">
+                  ${(total + shipping).toFixed(2).replace(/\.00$/, "")}
+                </span>
               </div>
+              <p className="text-smoke" style={{ fontSize: 12, lineHeight: 1.7 }}>
+                Sales tax is calculated from your shipping address at payment.
+                {shipping > 0
+                  ? ` Orders over $${FREE_SHIPPING_THRESHOLD} ship complimentary.`
+                  : ""}
+              </p>
             </div>
 
+            {unavailable.length > 0 && (
+              <div className="border border-ember/60 bg-ember/10 px-6 py-6 mb-8">
+                <p className="eyebrow mb-3">Unavailable</p>
+                <p className="text-ink" style={{ fontSize: 14, lineHeight: 1.7 }}>
+                  {unavailable.map((i) => `${i.product.name} · ${i.size}`).join(", ")} cannot be
+                  purchased right now. Please remove{" "}
+                  {unavailable.length === 1 ? "it" : "them"} from your bag to continue.
+                </p>
+              </div>
+            )}
 
-            {mounted && (
+            {mounted && unavailable.length === 0 && (
+
               <GuestCheckout
                 lines={lines}
                 returnUrl={`${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}`}

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { useCart } from "@/lib/cart-context";
 import { getStripeEnvironment } from "@/lib/stripe";
 import { getCheckoutSummary } from "@/utils/payments.functions";
 
@@ -30,6 +31,7 @@ function ReturnPage() {
   const { session_id: sessionId } = Route.useSearch();
   const [summary, setSummary] = useState<Summary | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const { clear } = useCart();
 
   useEffect(() => {
     if (!sessionId) return;
@@ -41,7 +43,11 @@ function ReturnPage() {
         });
         if (cancelled) return;
         if ("error" in result) setError(result.error);
-        else setSummary(result);
+        else {
+          setSummary(result);
+          // The order is paid — the bag has served its purpose.
+          clear();
+        }
       } catch (e) {
         if (!cancelled) setError(e instanceof Error ? e.message : "Something went wrong.");
       }
@@ -49,7 +55,7 @@ function ReturnPage() {
     return () => {
       cancelled = true;
     };
-  }, [sessionId]);
+  }, [sessionId, clear]);
 
 
 
@@ -68,6 +74,10 @@ function ReturnPage() {
         {summary && (
           <p className="text-smoke" style={{ fontSize: 15, lineHeight: 1.8 }}>
             Your order is confirmed{summary.email ? ` and a receipt is on its way to ${summary.email}` : ""}.
+            <br />
+            <span className="text-smoke" style={{ fontSize: 12 }}>
+              Order reference {sessionId?.slice(-10).toUpperCase()}
+            </span>
           </p>
         )}
 

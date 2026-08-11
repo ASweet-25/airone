@@ -6,7 +6,7 @@ import { useCart } from "@/lib/cart-context";
 const FREE_SHIP_THRESHOLD = 150;
 
 export function CartDrawer() {
-  const { isOpen, close, items, removeItem, updateQty, subtotal, bulkEligible, discount, total, count } = useCart();
+  const { isOpen, close, items, removeItem, updateQty, subtotal, bulkEligible, discount, bundleDiscount, bundleCount, total, count } = useCart();
   const remaining = Math.max(0, FREE_SHIP_THRESHOLD - subtotal);
   const progress = Math.min(100, (subtotal / FREE_SHIP_THRESHOLD) * 100);
 
@@ -121,6 +121,12 @@ export function CartDrawer() {
                   ? "15% bulk discount applied to your whole order."
                   : `Add ${3 - count} more item${3 - count === 1 ? "" : "s"} to save 15% on your whole order.`}
               </p>
+              {bundleCount > 0 && (
+                <div className="flex items-baseline justify-between mb-2 text-champagne" style={{ fontSize: 12 }}>
+                  <span className="eyebrow">Scent + system · $10 off each</span>
+                  <span>−${bundleDiscount.toFixed(2)}</span>
+                </div>
+              )}
               {bulkEligible && (
                 <div className="flex items-baseline justify-between mb-2 text-champagne" style={{ fontSize: 12 }}>
                   <span className="eyebrow">Bulk discount</span>
@@ -128,8 +134,8 @@ export function CartDrawer() {
                 </div>
               )}
               <div className="flex items-baseline justify-between mb-5">
-                <span className="eyebrow">{bulkEligible ? "Total" : "Subtotal"}</span>
-                <span className="font-display text-3xl">${(bulkEligible ? total : subtotal).toFixed(0)}</span>
+                <span className="eyebrow">{bulkEligible || bundleCount > 0 ? "Total" : "Subtotal"}</span>
+                <span className="font-display text-3xl">${(bulkEligible || bundleCount > 0 ? total : subtotal).toFixed(0)}</span>
               </div>
 
               <Link

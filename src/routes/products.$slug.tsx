@@ -65,6 +65,7 @@ function ProductPage() {
   const product = Route.useLoaderData() as Product;
   const { addItem } = useCart();
   const [size, setSize] = useState(product.sizes[0]);
+  const [scent, setScent] = useState<{ product: Product; size: { label: string; price: number } } | null>(null);
   const [qty, setQty] = useState(1);
   const [openAccordion, setOpenAccordion] = useState<string | null>("notes");
   const finalPrice = size.price;

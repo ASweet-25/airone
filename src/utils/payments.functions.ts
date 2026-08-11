@@ -107,7 +107,12 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
         discounts = [{ coupon: coupon.id }];
       }
 
-      const session = await stripe.checkout.sessions.create({
+      // Shipping: flat rate, free once the discounted order clears the threshold.
+      const payableCents = Math.max(0, subtotalCents - discountCents);
+      const shippingCents =
+        payableCents >= FREE_SHIPPING_THRESHOLD_CENTS ? 0 : FLAT_SHIPPING_CENTS;
+
+      const params: Record<string, unknown> = {
         line_items: resolved.map((r) => ({ price: r.price.id, quantity: r.quantity })),
         mode: "payment",
         ui_mode: "embedded_page",
@@ -116,8 +121,23 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
         shipping_address_collection: {
           allowed_countries: ["US", "CA", "GB", "AU", "IE", "FR", "DE", "IT", "ES", "NL"],
         },
+        shipping_options: [
+          {
+            shipping_rate_data: {
+              type: "fixed_amount",
+              display_name:
+                shippingCents === 0 ? "Complimentary shipping" : "Standard shipping",
+              fixed_amount: { amount: shippingCents, currency: first.currency },
+              delivery_estimate: {
+                minimum: { unit: "business_day", value: 3 },
+                maximum: { unit: "business_day", value: 7 },
+              },
+              tax_behavior: "exclusive",
+            },
+          },
+        ],
         phone_number_collection: { enabled: true },
-
+        automatic_tax: { enabled: true },
         ...(data.email ? { customer_email: data.email } : {}),
         ...(discounts ? { discounts } : {}),
         payment_intent_data: { description },
@@ -125,11 +145,25 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
           guest: "true",
           bulk_discount: bulkCents > 0 ? "true" : "false",
           bundle_scents: String(bundleCount),
+          shipping_cents: String(shippingCents),
         },
-      } as any);
+      };
 
+      let session;
+      try {
+        session = await stripe.checkout.sessions.create(params as any);
+      } catch (taxError) {
+        // Automatic tax needs an origin address and product tax codes in Stripe.
+        // Never block a sale on that: fall back to a session without tax.
+        const message = getStripeErrorMessage(taxError);
+        if (!/tax/i.test(message)) throw taxError;
+        console.error("automatic_tax unavailable, falling back:", message);
+        delete params["automatic_tax"];
+        session = await stripe.checkout.sessions.create(params as any);
+      }
 
       return { clientSecret: session.client_secret ?? "" };
+
     } catch (error) {
       return { error: getStripeErrorMessage(error) };
     }

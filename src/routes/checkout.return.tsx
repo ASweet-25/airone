@@ -12,7 +12,7 @@ export const Route = createFileRoute("/checkout/return")({
   head: () => ({
     meta: [
       { title: "Order confirmed — AIRONÉ" },
-      { name: "description", content: "Your AIRONÉ order is confirmed. Manage your refill subscription anytime — no account required." },
+      { name: "description", content: "Your AIRONÉ order is confirmed. A receipt is emailed after checkout — no account required." },
       { property: "og:title", content: "Order confirmed — AIRONÉ" },
       { property: "og:description", content: "Your AIRONÉ order is confirmed." },
       { property: "og:type", content: "website" },

@@ -238,12 +238,14 @@ function ProductPage() {
               </div>
             </div>
             <button
-              onClick={() => addItem(product, size.label, finalPrice, qty)}
-
+              onClick={() => {
+                addItem(product, size.label, finalPrice, qty);
+                if (scent) addItem(scent.product, scent.size.label, scent.size.price, qty);
+              }}
               className="w-full h-14 bg-ink text-bone hover:bg-ember transition-colors uppercase"
               style={{ fontSize: 12, letterSpacing: "0.2em" }}
             >
-              Add to bag
+              Add to bag{scent ? ` · $${(finalPrice + scent.size.price) * qty}` : ""}
             </button>
             <p className="text-smoke text-center" style={{ fontSize: 12 }}>
               Free shipping over $150 · Returns within 30 days

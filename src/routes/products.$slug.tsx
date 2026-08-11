@@ -218,7 +218,7 @@ function ProductPage() {
               </div>
             </div>
             <button
-              onClick={() => addItem(product, size.label, finalPrice, qty)}
+              onClick={() => addItem(product, size.label, finalPrice, qty, subscribe)}
               className="w-full h-14 bg-ink text-bone hover:bg-ember transition-colors uppercase"
               style={{ fontSize: 12, letterSpacing: "0.2em" }}
             >
@@ -427,7 +427,7 @@ function ProductPage() {
             </p>
           </div>
           <button
-            onClick={() => addItem(product, size.label, finalPrice, qty)}
+            onClick={() => addItem(product, size.label, finalPrice, qty, subscribe)}
             className="h-12 shrink-0 bg-ink px-6 uppercase text-bone transition-colors hover:bg-ember"
             style={{ fontSize: 11, letterSpacing: "0.2em" }}
           >

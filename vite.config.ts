@@ -6,4 +6,12 @@
 // You can pass additional config via defineConfig({ vite: { ... } }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-export default defineConfig();
+export default defineConfig({
+  vite: {
+    // Stripe's React bindings must share the app's React instance, otherwise
+    // the prebundled copy renders with a second React and hooks throw.
+    optimizeDeps: {
+      include: ["@stripe/react-stripe-js", "@stripe/stripe-js", "react", "react-dom"],
+    },
+  },
+});

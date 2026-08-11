@@ -27,6 +27,9 @@ function CheckoutPage() {
   useEffect(() => setMounted(true), []);
 
   const lines = cartToLines(items);
+  const unavailable = unmappedItems(items);
+  const shipping = shippingFor(total);
+
 
   return (
     <div className="bg-bone min-h-screen">

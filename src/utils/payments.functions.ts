@@ -24,23 +24,12 @@ type SummaryResult =
 const ID_RE = /^[a-zA-Z0-9_-]+$/;
 
 const BULK_MIN_ITEMS = 3;
-const BULK_COUPON_ID = "airone_bulk15";
+const BULK_RATE = 0.15;
+/** $10 off each scent bought alongside a system. */
+const BUNDLE_DISCOUNT_CENTS = 1000;
 
-/** 15%-off-entire-order coupon, created once per Stripe environment. */
-async function ensureBulkCoupon(stripe: ReturnType<typeof createStripeClient>): Promise<string> {
-  try {
-    const existing = await stripe.coupons.retrieve(BULK_COUPON_ID);
-    return existing.id;
-  } catch {
-    const created = await stripe.coupons.create({
-      id: BULK_COUPON_ID,
-      name: "Bulk order — 15% off",
-      percent_off: 15,
-      duration: "once",
-    });
-    return created.id;
-  }
-}
+const isScentPriceId = (id: string) => /_(8oz|16oz)_/.test(id);
+
 
 
 async function mintPortalToken(

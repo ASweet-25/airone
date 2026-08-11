@@ -6,7 +6,7 @@ import { useCart } from "@/lib/cart-context";
 const FREE_SHIP_THRESHOLD = 150;
 
 export function CartDrawer() {
-  const { isOpen, close, items, removeItem, updateQty, subtotal } = useCart();
+  const { isOpen, close, items, removeItem, updateQty, subtotal, bulkEligible, discount, total, count } = useCart();
   const remaining = Math.max(0, FREE_SHIP_THRESHOLD - subtotal);
   const progress = Math.min(100, (subtotal / FREE_SHIP_THRESHOLD) * 100);
 
@@ -116,10 +116,22 @@ export function CartDrawer() {
             </div>
 
             <div className="px-8 py-6 border-t border-ash bg-bone">
+              <p className="text-smoke mb-4" style={{ fontSize: 12, lineHeight: 1.6 }}>
+                {bulkEligible
+                  ? "15% bulk discount applied to your whole order."
+                  : `Add ${3 - count} more item${3 - count === 1 ? "" : "s"} to save 15% on your whole order.`}
+              </p>
+              {bulkEligible && (
+                <div className="flex items-baseline justify-between mb-2 text-champagne" style={{ fontSize: 12 }}>
+                  <span className="eyebrow">Bulk discount</span>
+                  <span>−${discount.toFixed(2)}</span>
+                </div>
+              )}
               <div className="flex items-baseline justify-between mb-5">
-                <span className="eyebrow">Subtotal</span>
-                <span className="font-display text-3xl">${subtotal.toFixed(0)}</span>
+                <span className="eyebrow">{bulkEligible ? "Total" : "Subtotal"}</span>
+                <span className="font-display text-3xl">${(bulkEligible ? total : subtotal).toFixed(0)}</span>
               </div>
+
               <Link
                 to="/checkout"
                 onClick={close}

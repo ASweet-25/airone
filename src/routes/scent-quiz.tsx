@@ -165,7 +165,7 @@ function QuizPage() {
               <div className="mt-16">
                 <p className="eyebrow mb-3">Carry it with</p>
                 <p className="text-smoke mb-8" style={{ fontSize: 14 }}>
-                  Systems sized for your space — both take the {bottle} bottle.
+                  Systems sized for your space — each has a built-in container that takes the {bottle} refill.
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 lg:gap-8">
                   {systems.map((s) => (

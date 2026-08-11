@@ -405,7 +405,7 @@ function ProductPage() {
             </p>
           </div>
           <button
-            onClick={() => addItem(product, size.label, finalPrice, qty, subscribe)}
+            onClick={() => addItem(product, size.label, finalPrice, qty)}
             className="h-12 shrink-0 bg-ink px-6 uppercase text-bone transition-colors hover:bg-ember"
             style={{ fontSize: 11, letterSpacing: "0.2em" }}
           >

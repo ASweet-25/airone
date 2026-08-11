@@ -147,6 +147,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         bundleDiscount,
         bundleCount,
         total,
+        clear: () => setItems([]),
+
       }}
     >
       {children}

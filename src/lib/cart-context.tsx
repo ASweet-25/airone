@@ -101,6 +101,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     [],
   );
 
+  const clear = useCallback(() => setItems([]), []);
+
   const removeItem = useCallback((slug: string, size: string) => {
     setItems((p) => p.filter((i) => !(i.product.slug === slug && i.size === size)));
   }, []);
@@ -147,7 +149,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         bundleDiscount,
         bundleCount,
         total,
-        clear: () => setItems([]),
+        clear,
 
       }}
     >

@@ -5,7 +5,8 @@ import { useCart } from "@/lib/cart-context";
 
 export const Route = createFileRoute("/cart")({
   component: () => {
-    const { items, subtotal } = useCart();
+    const { items, subtotal, bulkEligible, discount, total, count } = useCart();
+
     return (
       <div className="bg-bone min-h-screen">
         <Header />
@@ -32,21 +33,33 @@ export const Route = createFileRoute("/cart")({
                       <div>
                       <p className="font-display text-2xl">{i.product.name}</p>
                       <p className="text-smoke" style={{ fontSize: 13 }}>{i.size} × {i.quantity}</p>
-                      {i.subscribe && (
-                        <p className="text-champagne mt-1" style={{ fontSize: 11, letterSpacing: "0.14em" }}>
-                          SUBSCRIPTION · RENEWS MONTHLY
-                        </p>
-                      )}
                       </div>
                     </div>
                     <p className="text-ink">${(i.price * i.quantity).toFixed(0)}</p>
                   </li>
                 ))}
               </ul>
-              <div className="flex justify-between items-baseline mt-12">
-                <span className="eyebrow">Subtotal</span>
-                <span className="font-display text-4xl">${subtotal.toFixed(0)}</span>
+              <div className="mt-12 space-y-3">
+                <div className="flex justify-between items-baseline">
+                  <span className="eyebrow">Subtotal</span>
+                  <span className="text-ink">${subtotal.toFixed(2).replace(/\.00$/, "")}</span>
+                </div>
+                {bulkEligible && (
+                  <div className="flex justify-between items-baseline text-champagne">
+                    <span className="eyebrow">Bulk discount · 15%</span>
+                    <span>−${discount.toFixed(2)}</span>
+                  </div>
+                )}
+                <div className="flex justify-between items-baseline pt-3 border-t border-ash">
+                  <span className="eyebrow">Total</span>
+                  <span className="font-display text-4xl">${total.toFixed(2).replace(/\.00$/, "")}</span>
+                </div>
               </div>
+              <p className="mt-4 text-smoke" style={{ fontSize: 12, lineHeight: 1.7 }}>
+                {bulkEligible
+                  ? "15% off your entire purchase is applied at checkout."
+                  : `Add ${3 - count} more item${3 - count === 1 ? "" : "s"} to save 15% on your entire purchase.`}
+              </p>
               <Link
                 to="/checkout"
                 className="mt-10 flex h-14 w-full items-center justify-center bg-ink uppercase text-bone transition-colors hover:bg-ember"
@@ -55,8 +68,9 @@ export const Route = createFileRoute("/cart")({
                 Checkout
               </Link>
               <p className="mt-4 text-center text-smoke" style={{ fontSize: 12 }}>
-                No account required — subscriptions are managed by email.
+                No account required — a receipt is emailed after checkout.
               </p>
+
             </>
           )}
         </section>

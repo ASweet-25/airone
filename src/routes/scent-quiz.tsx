@@ -154,7 +154,8 @@ function QuizPage() {
                 {match?.longDescription}
               </p>
               <p className="mt-4 text-ink" style={{ fontSize: 14 }}>
-                Recommended bottle size: <strong>{bottle}</strong>
+                Recommended refill volume: <strong>{bottle}</strong>
+
               </p>
 
               <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-4 lg:gap-8">

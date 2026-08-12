@@ -236,11 +236,17 @@ function ProductPage() {
                 )}
 
                 <p className="text-smoke mt-4" style={{ fontSize: 11, lineHeight: 1.7 }}>
-                  {product.recommendedSize === "16 oz"
-                    ? "This system's built-in container is sized for 16 oz refills — two pours fill it completely."
-                    : "This system's built-in container is sized for 8 oz refills."}{" "}
+                  {product.tankMl
+                    ? `This system holds a ${product.tankMl} ml built-in scent tank. ` +
+                      (product.tankMl >= 1000
+                        ? "One 16 oz refill (473 ml) fills roughly half of it — two refills fill it completely."
+                        : product.tankMl >= 400
+                          ? "One 8 oz refill (237 ml) pours in with room to spare."
+                          : "Pour in what it takes to fill — one 8 oz refill (237 ml) covers roughly two full tanks.")
+                    : "The scent pours straight into the system's built-in container."}{" "}
                   The $10 saving is applied at checkout.
                 </p>
+
 
               </div>
 

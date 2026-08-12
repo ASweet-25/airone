@@ -195,6 +195,28 @@ export function OrderDetailDrawer({
     }
   }
 
+  async function resetFulfillment() {
+    if (!window.confirm("Reset fulfillment for this order? Status, tracking and notes are cleared."))
+      return;
+    setSaving(true);
+    setError(null);
+    const result = await deleteFulfillment({ data: { token, sessionIds: [sessionId] } });
+    setSaving(false);
+    if ("error" in result) {
+      setError(result.error);
+      return;
+    }
+    setStatus("new");
+    setCarrier("");
+    setTracking("");
+    setTrackingUrl("");
+    setNotes("");
+    setPriority(false);
+    setSavedAt(new Date().toLocaleTimeString());
+    onSaved?.();
+  }
+
+
   const link = order ? trackingLink(order) : null;
   const inputClass =
     "mt-1 w-full border border-ash/50 bg-ivory px-3 py-2 text-sm text-ink outline-none focus:border-champagne";

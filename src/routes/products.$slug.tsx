@@ -278,9 +278,10 @@ function ProductPage() {
                 </div>
                 <p className="text-smoke mt-4" style={{ fontSize: 12, lineHeight: 1.7 }}>
                   {size.label === "8 oz"
-                    ? "Recommended for the Aironé Essential and Aironé Studio systems."
-                    : "Recommended for the Aironé Home and Aironé Estate systems. One 16 oz refill fills roughly half the built-in container — two refills fill it completely."}
+                    ? "Recommended for the Aironé Essential (400 ml tank) and Aironé Studio (120 ml tank) — one 8 oz refill is 237 ml."
+                    : "Recommended for the Aironé Home and Aironé Estate (1,000 ml tank each). One 16 oz refill is 473 ml — roughly half a tank, so two refills fill it completely."}
                 </p>
+
               </div>
             )}
 

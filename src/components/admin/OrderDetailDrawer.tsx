@@ -1,36 +1,65 @@
 import { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { Check, Copy, ExternalLink, Printer, X } from "lucide-react";
 import {
   type AdminOrderDetail,
+  type FulfillmentStatus,
+  FULFILLMENT_STATUSES,
   getAdminOrder,
+  refundAdminOrder,
+  updateFulfillment,
 } from "@/utils/admin-orders.functions";
 import { getStripeEnvironment } from "@/lib/stripe";
+import { CARRIERS, STATUS_LABEL, money, trackingLink } from "@/components/admin/fulfillment";
 
-function money(cents: number | null | undefined, currency: string) {
-  if (cents == null) return "—";
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: currency.toUpperCase(),
-  }).format(cents / 100);
+function addressLines(address: AdminOrderDetail["shipping"]): string[] {
+  if (!address) return [];
+  return [
+    address.name,
+    address.line1,
+    address.line2,
+    [address.city, address.state, address.postalCode].filter(Boolean).join(", "),
+    address.country,
+  ].filter(Boolean) as string[];
 }
 
 function AddressBlock({
   label,
   address,
+  copyable,
 }: {
   label: string;
   address: AdminOrderDetail["shipping"];
+  copyable?: boolean;
 }) {
+  const [copied, setCopied] = useState(false);
+  const lines = addressLines(address);
+
   return (
     <div>
-      <p className="text-[11px] uppercase tracking-[0.2em] text-ash">{label}</p>
-      {address ? (
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-[11px] uppercase tracking-[0.2em] text-ash">{label}</p>
+        {copyable && lines.length > 0 && (
+          <button
+            type="button"
+            className="flex items-center gap-1 text-[11px] uppercase tracking-[0.15em] text-smoke hover:text-ink"
+            onClick={() => {
+              void navigator.clipboard.writeText(lines.join("\n"));
+              setCopied(true);
+              setTimeout(() => setCopied(false), 1500);
+            }}
+          >
+            {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+            {copied ? "Copied" : "Copy"}
+          </button>
+        )}
+      </div>
+      {lines.length ? (
         <address className="mt-2 not-italic text-sm leading-relaxed text-ink">
-          {address.name && <>{address.name}<br /></>}
-          {address.line1 && <>{address.line1}<br /></>}
-          {address.line2 && <>{address.line2}<br /></>}
-          {[address.city, address.state, address.postalCode].filter(Boolean).join(", ")}
-          {address.country && <><br />{address.country}</>}
+          {lines.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
         </address>
       ) : (
         <p className="mt-2 text-sm text-smoke">Not collected</p>
@@ -39,35 +68,136 @@ function AddressBlock({
   );
 }
 
+function printPackingSlip(order: AdminOrderDetail) {
+  const rows = order.lineItems
+    .map(
+      (item) =>
+        `<tr><td>${item.quantity} ×</td><td>${item.description}</td><td style="text-align:right">${money(item.amount, order.currency)}</td></tr>`,
+    )
+    .join("");
+  const ship = addressLines(order.shipping).join("<br/>") || "Not collected";
+  const html = `<!doctype html><html><head><title>Packing slip ${order.id}</title>
+<style>body{font-family:Georgia,serif;color:#111;padding:40px;max-width:640px}
+h1{letter-spacing:.3em;font-size:18px;text-transform:uppercase}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+td{padding:6px 0;border-bottom:1px solid #eee}
+.meta{font-size:12px;color:#666;line-height:1.7}</style></head>
+<body onload="window.print()">
+<h1>Aironé</h1>
+<p class="meta">Order ${order.id}<br/>${new Date(order.created).toLocaleString()}</p>
+<h3>Ship to</h3><p class="meta">${ship}${order.phone ? `<br/>${order.phone}` : ""}${order.email ? `<br/>${order.email}` : ""}</p>
+<table>${rows}</table>
+<p class="meta" style="margin-top:16px">Subtotal ${money(order.amountSubtotal, order.currency)} ·
+Shipping ${money(order.amountShipping, order.currency)} · Tax ${money(order.amountTax, order.currency)}<br/>
+<strong>Total ${money(order.amountTotal, order.currency)}</strong></p>
+<p class="meta">Thank you for choosing Aironé.</p>
+</body></html>`;
+  const win = window.open("", "_blank", "width=720,height=900");
+  if (win) {
+    win.document.write(html);
+    win.document.close();
+  }
+}
+
 export function OrderDetailDrawer({
   sessionId,
   token,
   onClose,
+  onSaved,
 }: {
   sessionId: string;
   token: string;
   onClose: () => void;
+  onSaved?: () => void;
 }) {
   const [order, setOrder] = useState<AdminOrderDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [savedAt, setSavedAt] = useState<string | null>(null);
+
+  const [status, setStatus] = useState<FulfillmentStatus>("new");
+  const [carrier, setCarrier] = useState("");
+  const [tracking, setTracking] = useState("");
+  const [trackingUrl, setTrackingUrl] = useState("");
+  const [notes, setNotes] = useState("");
+  const [priority, setPriority] = useState(false);
 
   useEffect(() => {
     let active = true;
     setOrder(null);
     setError(null);
-    getAdminOrder({
-      data: { token, sessionId, environment: getStripeEnvironment() },
-    })
+    getAdminOrder({ data: { token, sessionId, environment: getStripeEnvironment() } })
       .then((result) => {
         if (!active) return;
-        if ("error" in result) setError(result.error);
-        else setOrder(result.order);
+        if ("error" in result) {
+          setError(result.error);
+          return;
+        }
+        setOrder(result.order);
+        const f = result.order.fulfillment;
+        setStatus(f.status);
+        setCarrier(f.carrier ?? "");
+        setTracking(f.trackingNumber ?? "");
+        setTrackingUrl(f.trackingUrl ?? "");
+        setNotes(f.notes ?? "");
+        setPriority(f.priority);
       })
       .catch((e: unknown) => active && setError(e instanceof Error ? e.message : "Failed to load"));
     return () => {
       active = false;
     };
   }, [sessionId, token]);
+
+  async function save() {
+    setSaving(true);
+    setError(null);
+    try {
+      const result = await updateFulfillment({
+        data: {
+          token,
+          sessionId,
+          status,
+          carrier,
+          trackingNumber: tracking,
+          trackingUrl,
+          notes,
+          priority,
+        },
+      });
+      if ("error" in result) setError(result.error);
+      else {
+        setSavedAt(new Date().toLocaleTimeString());
+        onSaved?.();
+      }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Unable to save");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function refund() {
+    if (!order?.paymentIntentId) return;
+    if (!window.confirm("Refund this order in full? This cannot be undone.")) return;
+    setSaving(true);
+    const result = await refundAdminOrder({
+      data: {
+        token,
+        environment: getStripeEnvironment(),
+        paymentIntentId: order.paymentIntentId,
+      },
+    });
+    setSaving(false);
+    if ("error" in result) setError(result.error);
+    else {
+      setOrder({ ...order, refunded: true });
+      onSaved?.();
+    }
+  }
+
+  const link = order ? trackingLink(order) : null;
+  const inputClass =
+    "mt-1 w-full border border-ash/50 bg-ivory px-3 py-2 text-sm text-ink outline-none focus:border-champagne";
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
@@ -77,8 +207,8 @@ export function OrderDetailDrawer({
         className="absolute inset-0 bg-noir/60"
         onClick={onClose}
       />
-      <div className="relative h-full w-full max-w-md overflow-y-auto bg-ivory p-6 shadow-2xl sm:p-8">
-        <div className="flex items-start justify-between">
+      <div className="relative h-full w-full max-w-lg overflow-y-auto bg-ivory p-6 shadow-2xl sm:p-8">
+        <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-[11px] uppercase tracking-[0.2em] text-ash">Order</p>
             <p className="mt-1 font-mono text-xs break-all text-smoke">{sessionId}</p>
@@ -92,72 +222,215 @@ export function OrderDetailDrawer({
         {!order && !error && <p className="mt-6 text-sm text-smoke">Loading…</p>}
 
         {order && (
-          <div className="mt-6 space-y-7">
-            <div className="space-y-1">
-              <p className="text-lg text-ink">{order.email ?? "No email"}</p>
-              {order.name && <p className="text-sm text-smoke">{order.name}</p>}
-              <p className="text-sm text-smoke">
-                {new Date(order.created).toLocaleString()} · {order.paymentStatus}
-                {order.refunded ? " · refunded" : ""}
+          <div className="mt-6 space-y-8">
+            {/* Fulfillment control */}
+            <section className="border border-ash/40 bg-white p-4">
+              <div className="flex items-center justify-between">
+                <p className="text-[11px] uppercase tracking-[0.2em] text-ash">Fulfillment</p>
+                <label className="flex items-center gap-2 text-xs text-smoke">
+                  <input
+                    type="checkbox"
+                    checked={priority}
+                    onChange={(e) => setPriority(e.target.checked)}
+                  />
+                  Priority
+                </label>
+              </div>
+
+              <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                <label className="block text-xs uppercase tracking-[0.15em] text-smoke">
+                  Status
+                  <select
+                    value={status}
+                    onChange={(e) => setStatus(e.target.value as FulfillmentStatus)}
+                    className={inputClass}
+                  >
+                    {FULFILLMENT_STATUSES.map((value) => (
+                      <option key={value} value={value}>
+                        {STATUS_LABEL[value]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="block text-xs uppercase tracking-[0.15em] text-smoke">
+                  Carrier
+                  <select
+                    value={carrier}
+                    onChange={(e) => setCarrier(e.target.value)}
+                    className={inputClass}
+                  >
+                    <option value="">—</option>
+                    {CARRIERS.map((value) => (
+                      <option key={value} value={value}>
+                        {value}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="block text-xs uppercase tracking-[0.15em] text-smoke">
+                  Tracking number
+                  <input
+                    value={tracking}
+                    onChange={(e) => setTracking(e.target.value)}
+                    className={inputClass}
+                    placeholder="1Z…"
+                  />
+                </label>
+                <label className="block text-xs uppercase tracking-[0.15em] text-smoke">
+                  Tracking link (optional)
+                  <input
+                    value={trackingUrl}
+                    onChange={(e) => setTrackingUrl(e.target.value)}
+                    className={inputClass}
+                    placeholder="https://"
+                  />
+                </label>
+              </div>
+
+              <label className="mt-3 block text-xs uppercase tracking-[0.15em] text-smoke">
+                Internal notes
+                <textarea
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  rows={3}
+                  className={inputClass}
+                  placeholder="Packing, gift note, customer requests…"
+                />
+              </label>
+
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => void save()}
+                  disabled={saving}
+                  className="bg-noir px-5 py-2 text-xs uppercase tracking-[0.2em] text-champagne disabled:opacity-50"
+                >
+                  {saving ? "Saving…" : "Save"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => printPackingSlip(order)}
+                  className="flex items-center gap-2 border border-ash/50 px-4 py-2 text-xs uppercase tracking-[0.2em] text-ink"
+                >
+                  <Printer className="h-3.5 w-3.5" /> Packing slip
+                </button>
+                {link && (
+                  <a
+                    href={link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-1 text-xs uppercase tracking-[0.15em] text-smoke underline"
+                  >
+                    Track <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
+                {savedAt && <span className="text-xs text-smoke">Saved {savedAt}</span>}
+              </div>
+            </section>
+
+            {/* Customer */}
+            <section className="space-y-2">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-ash">Customer</p>
+              <p className="text-sm text-ink">{order.name ?? "—"}</p>
+              {order.email && (
+                <a href={`mailto:${order.email}`} className="block text-sm text-smoke underline">
+                  {order.email}
+                </a>
+              )}
+              {order.phone && (
+                <a href={`tel:${order.phone}`} className="block text-sm text-smoke underline">
+                  {order.phone}
+                </a>
+              )}
+              <p className="text-xs text-smoke">
+                Placed {new Date(order.created).toLocaleString()}
               </p>
+            </section>
+
+            <div className="grid gap-6 sm:grid-cols-2">
+              <AddressBlock label="Ship to" address={order.shipping} copyable />
+              <AddressBlock label="Bill to" address={order.billing} />
             </div>
 
-            <div className="grid grid-cols-2 gap-6">
-              <AddressBlock label="Shipping" address={order.shipping} />
-              <AddressBlock label="Billing" address={order.billing} />
-            </div>
-
-            <div>
+            {/* Items */}
+            <section>
               <p className="text-[11px] uppercase tracking-[0.2em] text-ash">Items</p>
-              <ul className="mt-3 space-y-2">
-                {order.lineItems.map((item, i) => (
-                  <li key={i} className="flex justify-between gap-4 text-sm text-ink">
-                    <span>
-                      {item.description}
-                      <span className="text-smoke"> × {item.quantity}</span>
+              <ul className="mt-2 space-y-2 text-sm">
+                {order.lineItems.map((item, index) => (
+                  <li key={`${item.description}-${index}`} className="flex justify-between gap-4">
+                    <span className="text-ink">
+                      {item.quantity} × {item.description}
                     </span>
-                    <span className="tabular-nums">{money(item.amount, order.currency)}</span>
+                    <span className="tabular-nums text-smoke">
+                      {money(item.amount, order.currency)}
+                    </span>
                   </li>
                 ))}
-                {order.lineItems.length === 0 && (
-                  <li className="text-sm text-smoke">No line items</li>
-                )}
               </ul>
-            </div>
-
-            <div className="space-y-1 border-t border-ash/30 pt-4 text-sm">
-              <div className="flex justify-between text-smoke">
-                <span>Subtotal</span>
-                <span className="tabular-nums">{money(order.amountSubtotal, order.currency)}</span>
-              </div>
-              {(order.discountTotal ?? 0) > 0 && (
-                <div className="flex justify-between text-smoke">
-                  <span>{order.discountLabels[0] ?? "Discount"}</span>
-                  <span className="tabular-nums">
-                    −{money(order.discountTotal, order.currency)}
-                  </span>
+              <dl className="mt-4 space-y-1 border-t border-ash/30 pt-3 text-sm">
+                <div className="flex justify-between">
+                  <dt className="text-smoke">Subtotal</dt>
+                  <dd className="tabular-nums text-ink">
+                    {money(order.amountSubtotal, order.currency)}
+                  </dd>
                 </div>
-              )}
-              <div className="flex justify-between pt-1 text-ink">
-                <span>Total</span>
-                <span className="tabular-nums">{money(order.amountTotal, order.currency)}</span>
-              </div>
-            </div>
+                {order.discountTotal ? (
+                  <div className="flex justify-between">
+                    <dt className="text-smoke">
+                      Discount {order.discountLabels.length ? `· ${order.discountLabels.join(", ")}` : ""}
+                    </dt>
+                    <dd className="tabular-nums text-ink">
+                      −{money(order.discountTotal, order.currency)}
+                    </dd>
+                  </div>
+                ) : null}
+                <div className="flex justify-between">
+                  <dt className="text-smoke">Shipping</dt>
+                  <dd className="tabular-nums text-ink">
+                    {money(order.amountShipping, order.currency)}
+                  </dd>
+                </div>
+                <div className="flex justify-between">
+                  <dt className="text-smoke">Tax</dt>
+                  <dd className="tabular-nums text-ink">{money(order.amountTax, order.currency)}</dd>
+                </div>
+                <div className="flex justify-between border-t border-ash/30 pt-2">
+                  <dt className="text-ink">Total</dt>
+                  <dd className="tabular-nums text-ink">
+                    {money(order.amountTotal, order.currency)}
+                  </dd>
+                </div>
+              </dl>
+            </section>
 
-            <div className="space-y-2 border-t border-ash/30 pt-4 text-xs text-smoke">
-              {order.paymentMethod && <p>Paid with {order.paymentMethod}</p>}
-              {order.paymentIntentId && (
-                <p className="font-mono break-all">{order.paymentIntentId}</p>
+            {/* Payment */}
+            <section className="space-y-1 text-sm">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-ash">Payment</p>
+              <p className="text-ink">
+                {order.refunded ? "Refunded" : order.paymentStatus}
+                {order.paymentMethod ? ` · ${order.paymentMethod}` : ""}
+              </p>
+              {order.receiptUrl && (
+                <a
+                  href={order.receiptUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-smoke underline"
+                >
+                  Stripe receipt <ExternalLink className="h-3 w-3" />
+                </a>
               )}
-              <a
-                className="inline-block underline"
-                href={`https://dashboard.stripe.com/payments/${order.paymentIntentId ?? ""}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Open in Stripe
-              </a>
-            </div>
+              {!order.refunded && order.paymentIntentId && order.paymentStatus === "paid" && (
+                <button
+                  type="button"
+                  onClick={() => void refund()}
+                  disabled={saving}
+                  className="mt-3 block border border-ember/50 px-4 py-2 text-xs uppercase tracking-[0.2em] text-ember disabled:opacity-50"
+                >
+                  Refund order
+                </button>
+              )}
+            </section>
           </div>
         )}
       </div>

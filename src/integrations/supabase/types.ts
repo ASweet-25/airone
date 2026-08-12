@@ -50,6 +50,48 @@ export type Database = {
         }
         Relationships: []
       }
+      order_fulfillment: {
+        Row: {
+          carrier: string | null
+          created_at: string
+          delivered_at: string | null
+          notes: string | null
+          priority: boolean
+          session_id: string
+          shipped_at: string | null
+          status: string
+          tracking_number: string | null
+          tracking_url: string | null
+          updated_at: string
+        }
+        Insert: {
+          carrier?: string | null
+          created_at?: string
+          delivered_at?: string | null
+          notes?: string | null
+          priority?: boolean
+          session_id: string
+          shipped_at?: string | null
+          status?: string
+          tracking_number?: string | null
+          tracking_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          carrier?: string | null
+          created_at?: string
+          delivered_at?: string | null
+          notes?: string | null
+          priority?: boolean
+          session_id?: string
+          shipped_at?: string | null
+          status?: string
+          tracking_number?: string | null
+          tracking_url?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

@@ -11,6 +11,18 @@ import {
   noteFailedAttempt,
 } from "@/lib/admin.server";
 
+export const FULFILLMENT_STATUSES = [
+  "new",
+  "processing",
+  "packed",
+  "shipped",
+  "delivered",
+  "on_hold",
+  "cancelled",
+] as const;
+
+export type FulfillmentStatus = (typeof FULFILLMENT_STATUSES)[number];
+
 export interface AdminAddress {
   name: string | null;
   line1: string | null;
@@ -21,18 +33,36 @@ export interface AdminAddress {
   country: string | null;
 }
 
+export interface Fulfillment {
+  status: FulfillmentStatus;
+  carrier: string | null;
+  trackingNumber: string | null;
+  trackingUrl: string | null;
+  notes: string | null;
+  priority: boolean;
+  shippedAt: string | null;
+  deliveredAt: string | null;
+  updatedAt: string | null;
+}
+
 export interface AdminOrderRow {
   id: string;
   created: string;
   email: string | null;
   name: string | null;
+  phone: string | null;
   amountTotal: number | null;
   currency: string;
   paymentStatus: string;
   status: string;
   refunded: boolean;
+  amountRefunded: number;
+  itemCount: number;
+  itemSummary: string;
   shippingCity: string | null;
+  shippingState: string | null;
   shippingCountry: string | null;
+  fulfillment: Fulfillment;
 }
 
 export interface AdminOrderDetail extends AdminOrderRow {
@@ -40,18 +70,38 @@ export interface AdminOrderDetail extends AdminOrderRow {
   billing: AdminAddress | null;
   paymentMethod: string | null;
   paymentIntentId: string | null;
+  receiptUrl: string | null;
   amountSubtotal: number | null;
+  amountShipping: number | null;
+  amountTax: number | null;
   discountTotal: number | null;
   discountLabels: string[];
   lineItems: { description: string; quantity: number; unitAmount: number | null; amount: number }[];
 }
 
 type ListResult =
-  | { orders: AdminOrderRow[]; hasMore: boolean; nextCursor: string | null }
+  | {
+      orders: AdminOrderRow[];
+      hasMore: boolean;
+      nextCursor: string | null;
+      totals: { grossCents: number; paidCount: number; awaitingCount: number; currency: string };
+    }
   | { error: string };
 type DetailResult = { order: AdminOrderDetail } | { error: string };
 
 const ID_RE = /^[a-zA-Z0-9_]+$/;
+
+const DEFAULT_FULFILLMENT: Fulfillment = {
+  status: "new",
+  carrier: null,
+  trackingNumber: null,
+  trackingUrl: null,
+  notes: null,
+  priority: false,
+  shippedAt: null,
+  deliveredAt: null,
+  updatedAt: null,
+};
 
 function toAddress(source: any): AdminAddress | null {
   if (!source) return null;
@@ -85,22 +135,63 @@ function chargeOf(session: any) {
     : null;
 }
 
-function toRow(session: any): AdminOrderRow {
+function rowFulfillment(record: any): Fulfillment {
+  if (!record) return DEFAULT_FULFILLMENT;
+  return {
+    status: (record.status ?? "new") as FulfillmentStatus,
+    carrier: record.carrier ?? null,
+    trackingNumber: record.tracking_number ?? null,
+    trackingUrl: record.tracking_url ?? null,
+    notes: record.notes ?? null,
+    priority: Boolean(record.priority),
+    shippedAt: record.shipped_at ?? null,
+    deliveredAt: record.delivered_at ?? null,
+    updatedAt: record.updated_at ?? null,
+  };
+}
+
+function toRow(session: any, fulfillment: Fulfillment): AdminOrderRow {
   const shipping = toAddress(shippingOf(session));
   const charge = chargeOf(session);
+  const items = session.line_items?.data ?? [];
   return {
     id: session.id,
     created: new Date(session.created * 1000).toISOString(),
     email: session.customer_details?.email ?? session.customer_email ?? null,
     name: session.customer_details?.name ?? shipping?.name ?? null,
+    phone: session.customer_details?.phone ?? null,
     amountTotal: session.amount_total ?? null,
     currency: session.currency ?? "usd",
     paymentStatus: session.payment_status ?? "unknown",
     status: session.status ?? "unknown",
     refunded: Boolean(charge?.refunded) || (charge?.amount_refunded ?? 0) > 0,
+    amountRefunded: charge?.amount_refunded ?? 0,
+    itemCount: items.reduce((sum: number, item: any) => sum + (item.quantity ?? 1), 0),
+    itemSummary: items
+      .map((item: any) => `${item.quantity ?? 1} × ${item.description ?? "Item"}`)
+      .join(", "),
     shippingCity: shipping?.city ?? null,
+    shippingState: shipping?.state ?? null,
     shippingCountry: shipping?.country ?? null,
+    fulfillment,
   };
+}
+
+/** Fulfillment records live in our own table, keyed by Stripe session id. */
+async function loadFulfillment(sessionIds: string[]): Promise<Map<string, Fulfillment>> {
+  const map = new Map<string, Fulfillment>();
+  if (!sessionIds.length) return map;
+  try {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data } = await supabaseAdmin
+      .from("order_fulfillment")
+      .select("*")
+      .in("session_id", sessionIds);
+    for (const record of data ?? []) map.set((record as any).session_id, rowFulfillment(record));
+  } catch (error) {
+    console.error("fulfillment lookup failed", error);
+  }
+  return map;
 }
 
 /** Exchange the passcode for a signed admin token. */
@@ -125,17 +216,20 @@ export const adminLogin = createServerFn({ method: "POST" })
     }
   });
 
-/** Live order list straight from Stripe. */
+/** Live order list straight from Stripe, merged with our fulfillment records. */
 export const listAdminOrders = createServerFn({ method: "POST" })
   .inputValidator(
     (data: {
       token: string;
       environment: StripeEnv;
-      email?: string;
       cursor?: string;
-      status?: "all" | "paid" | "unpaid";
+      limit?: number;
+      status?: "all" | "paid" | "unpaid" | "refunded";
     }) => {
       if (data.cursor && !ID_RE.test(data.cursor)) throw new Error("Invalid cursor");
+      if (data.limit != null && (!Number.isInteger(data.limit) || data.limit < 1 || data.limit > 100)) {
+        throw new Error("Invalid limit");
+      }
       return data;
     },
   )
@@ -144,26 +238,39 @@ export const listAdminOrders = createServerFn({ method: "POST" })
       await assertAdminSession(data.token);
       const stripe = createStripeClient(data.environment);
 
-      const email = data.email?.trim().toLowerCase();
-      if (email && ID_RE.test(email.replace(/[@.\-+]/g, "_")) === false) {
-        return { orders: [], hasMore: false, nextCursor: null };
-      }
-
       const list = await stripe.checkout.sessions.list({
-        limit: 25,
+        limit: data.limit ?? 50,
         ...(data.cursor ? { starting_after: data.cursor } : {}),
-        ...(email ? ({ customer_details: { email } } as any) : {}),
-        expand: ["data.payment_intent.latest_charge"],
+        expand: ["data.payment_intent.latest_charge", "data.line_items"],
       });
 
-      let orders = list.data.map(toRow);
+      const fulfillment = await loadFulfillment(list.data.map((session) => session.id));
+      let orders = list.data.map((session) =>
+        toRow(session, fulfillment.get(session.id) ?? DEFAULT_FULFILLMENT),
+      );
+
+      const totals = orders.reduce(
+        (acc, order) => {
+          if (order.paymentStatus === "paid") {
+            acc.paidCount += 1;
+            acc.grossCents += (order.amountTotal ?? 0) - order.amountRefunded;
+          } else {
+            acc.awaitingCount += 1;
+          }
+          return acc;
+        },
+        { grossCents: 0, paidCount: 0, awaitingCount: 0, currency: orders[0]?.currency ?? "usd" },
+      );
+
       if (data.status === "paid") orders = orders.filter((o) => o.paymentStatus === "paid");
       if (data.status === "unpaid") orders = orders.filter((o) => o.paymentStatus !== "paid");
+      if (data.status === "refunded") orders = orders.filter((o) => o.refunded);
 
       return {
         orders,
         hasMore: list.has_more,
         nextCursor: list.data.length ? (list.data[list.data.length - 1]?.id ?? null) : null,
+        totals,
       };
     } catch (error) {
       if (error instanceof Error && /authoriz|expired|attempts/i.test(error.message)) {
@@ -194,10 +301,11 @@ export const getAdminOrder = createServerFn({ method: "POST" })
       const charge = chargeOf(session);
       const card = charge?.payment_method_details?.card;
       const discounts = session.total_details?.breakdown?.discounts ?? [];
+      const fulfillment = await loadFulfillment([session.id]);
 
       return {
         order: {
-          ...toRow(session),
+          ...toRow(session, fulfillment.get(session.id) ?? DEFAULT_FULFILLMENT),
           shipping: toAddress(shippingOf(session)),
           billing: toAddress(charge?.billing_details ?? session.customer_details),
           paymentMethod: card ? `${card.brand} ···· ${card.last4}` : null,
@@ -205,7 +313,10 @@ export const getAdminOrder = createServerFn({ method: "POST" })
             typeof session.payment_intent === "string"
               ? session.payment_intent
               : (session.payment_intent?.id ?? null),
+          receiptUrl: charge?.receipt_url ?? null,
           amountSubtotal: session.amount_subtotal ?? null,
+          amountShipping: session.total_details?.amount_shipping ?? 0,
+          amountTax: session.total_details?.amount_tax ?? 0,
           discountTotal: session.total_details?.amount_discount ?? 0,
           discountLabels: discounts
             .map((d: any) => d.discount?.coupon?.name ?? d.discount?.coupon?.id)
@@ -218,6 +329,101 @@ export const getAdminOrder = createServerFn({ method: "POST" })
           })),
         },
       };
+    } catch (error) {
+      if (error instanceof Error && /authoriz|expired/i.test(error.message)) {
+        return { error: error.message };
+      }
+      return { error: getStripeErrorMessage(error) };
+    }
+  });
+
+/** Create or update the fulfillment record for an order. */
+export const updateFulfillment = createServerFn({ method: "POST" })
+  .inputValidator(
+    (data: {
+      token: string;
+      sessionId: string;
+      status?: FulfillmentStatus;
+      carrier?: string | null;
+      trackingNumber?: string | null;
+      trackingUrl?: string | null;
+      notes?: string | null;
+      priority?: boolean;
+    }) => {
+      if (!ID_RE.test(data.sessionId)) throw new Error("Invalid order id");
+      if (data.status && !FULFILLMENT_STATUSES.includes(data.status)) {
+        throw new Error("Invalid status");
+      }
+      for (const field of ["carrier", "trackingNumber", "trackingUrl", "notes"] as const) {
+        const value = data[field];
+        if (value != null && (typeof value !== "string" || value.length > 2000)) {
+          throw new Error(`Invalid ${field}`);
+        }
+      }
+      if (data.trackingUrl && !/^https?:\/\//i.test(data.trackingUrl)) {
+        throw new Error("Tracking link must start with http");
+      }
+      return data;
+    },
+  )
+  .handler(async ({ data }): Promise<{ fulfillment: Fulfillment } | { error: string }> => {
+    try {
+      await assertAdminSession(data.token);
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+      const now = new Date().toISOString();
+      const patch: Record<string, unknown> = { session_id: data.sessionId };
+      if (data.status) {
+        patch["status"] = data.status;
+        if (data.status === "shipped") patch["shipped_at"] = now;
+        if (data.status === "delivered") patch["delivered_at"] = now;
+      }
+      if (data.carrier !== undefined) patch["carrier"] = data.carrier || null;
+      if (data.trackingNumber !== undefined) patch["tracking_number"] = data.trackingNumber || null;
+      if (data.trackingUrl !== undefined) patch["tracking_url"] = data.trackingUrl || null;
+      if (data.notes !== undefined) patch["notes"] = data.notes || null;
+      if (data.priority !== undefined) patch["priority"] = data.priority;
+
+      const { data: saved, error } = await supabaseAdmin
+        .from("order_fulfillment")
+        .upsert(patch as any, { onConflict: "session_id" })
+        .select("*")
+        .single();
+      if (error) return { error: error.message };
+      return { fulfillment: rowFulfillment(saved) };
+    } catch (error) {
+      return { error: error instanceof Error ? error.message : "Unable to save" };
+    }
+  });
+
+/** Refund an order in full or in part. */
+export const refundAdminOrder = createServerFn({ method: "POST" })
+  .inputValidator(
+    (data: {
+      token: string;
+      environment: StripeEnv;
+      paymentIntentId: string;
+      amountCents?: number;
+    }) => {
+      if (!ID_RE.test(data.paymentIntentId)) throw new Error("Invalid payment id");
+      if (
+        data.amountCents != null &&
+        (!Number.isInteger(data.amountCents) || data.amountCents < 1)
+      ) {
+        throw new Error("Invalid refund amount");
+      }
+      return data;
+    },
+  )
+  .handler(async ({ data }): Promise<{ ok: true } | { error: string }> => {
+    try {
+      await assertAdminSession(data.token);
+      const stripe = createStripeClient(data.environment);
+      await stripe.refunds.create({
+        payment_intent: data.paymentIntentId,
+        ...(data.amountCents ? { amount: data.amountCents } : {}),
+      });
+      return { ok: true };
     } catch (error) {
       if (error instanceof Error && /authoriz|expired/i.test(error.message)) {
         return { error: error.message };

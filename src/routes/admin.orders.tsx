@@ -117,6 +117,12 @@ function AdminOrdersPage() {
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<Tab>("open");
   const [selected, setSelected] = useState<string | null>(null);
+  const [checked, setChecked] = useState<string[]>([]);
+  const [bulkStatus, setBulkStatus] = useState<FulfillmentStatus | "">("");
+  const [bulkCarrier, setBulkCarrier] = useState("");
+  const [bulkNotes, setBulkNotes] = useState("");
+  const [bulkBusy, setBulkBusy] = useState(false);
+
 
   useEffect(() => {
     setToken(sessionStorage.getItem(TOKEN_KEY));

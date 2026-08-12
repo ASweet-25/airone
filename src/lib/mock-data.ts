@@ -42,6 +42,7 @@ export interface Product {
   perfectFor?: string[]; // Checklist rooms/use-cases
   spaces?: SpaceTag[]; // Where the system is best used
   recommendedSize?: string; // Fragrance refill bottle size a system takes
+  tankMl?: number; // Built-in scent tank capacity, in millilitres
   inspiration?: { line: string; caption: string; tint: string }; // Per-scent inspiration panel
   comingSoon?: boolean; // Show "Name coming soon" state
 }
@@ -179,13 +180,14 @@ export const products: Product[] = [
     family: [],
     spaces: ["Bedroom", "Bathroom", "Entryway"],
     recommendedSize: "8 oz",
+    tankMl: 400,
     intensity: 2,
     perfectFor: ["Bedrooms", "Studies", "Personal Spaces"],
     notes: { top: [], heart: [], base: [] },
     notesShort: "compact · waterless · personal",
     description: "Compact, waterless scent diffuser for personal spaces.",
     longDescription:
-      "A discreet nebulizing diffuser engineered for bedrooms, studies, and intimate spaces. Cold-air diffusion preserves the integrity of every note.",
+      "A discreet nebulizing diffuser engineered for bedrooms, studies, and intimate spaces. Cold-air diffusion preserves the integrity of every note. The built-in scent tank holds 400 ml.",
     price: 149,
     sizes: [{ label: "Essential", price: 149 }],
     image: diffJd116,
@@ -200,13 +202,14 @@ export const products: Product[] = [
     family: [],
     spaces: ["Bedroom", "Entryway", "Lobby"],
     recommendedSize: "8 oz",
+    tankMl: 120,
     intensity: 3,
     perfectFor: ["Home Offices", "Studios", "Retail Counters"],
     notes: { top: [], heart: [], base: [] },
     notesShort: "desktop · precision atomization",
     description: "Refined desktop diffuser with precision atomization.",
     longDescription:
-      "A marble-faced desktop unit. Whisper-silent operation with precise atomization for rooms up to 800 sq ft.",
+      "A marble-faced desktop unit. Whisper-silent operation with precise atomization for rooms up to 800 sq ft. The built-in scent tank holds 120 ml.",
     price: 159,
     sizes: [{ label: "Studio", price: 159 }],
     image: diffJ326,
@@ -221,13 +224,14 @@ export const products: Product[] = [
     family: [],
     spaces: ["HVAC", "Bedroom", "Bathroom"],
     recommendedSize: "16 oz",
+    tankMl: 1000,
     intensity: 5,
     perfectFor: ["Whole-Home Scenting", "Residential HVAC"],
     notes: { top: [], heart: [], base: [] },
     notesShort: "HVAC · whole-home · high performance",
     description: "High performance HVAC scent system for the whole home.",
     longDescription:
-      "Connects directly to residential HVAC ductwork for uniform diffusion across the entire home — up to 8,000 sq ft.",
+      "Connects directly to residential HVAC ductwork for uniform diffusion across the entire home — up to 8,000 sq ft. The built-in scent tank holds 1,000 ml.",
     price: 449,
     sizes: [{ label: "Home", price: 449 }],
     image: diffJh333l,
@@ -242,13 +246,14 @@ export const products: Product[] = [
     family: [],
     spaces: ["Lobby", "Entryway", "HVAC"],
     recommendedSize: "16 oz",
+    tankMl: 1000,
     intensity: 4,
     perfectFor: ["Grand Entryways", "Estates", "Hotel Lobbies"],
     notes: { top: [], heart: [], base: [] },
     notesShort: "floor-standing · estate · lobby",
     description: "Floor-standing aroma tower for estates and grand entryways.",
     longDescription:
-      "A floor-standing tower built for estates, hotel lobbies, showrooms, and grand entryways. Coverage up to 3,000 sq ft.",
+      "A floor-standing tower built for estates, hotel lobbies, showrooms, and grand entryways. Coverage up to 3,000 sq ft. The built-in scent tank holds 1,000 ml.",
     price: 329,
     sizes: [{ label: "Estate", price: 329 }],
     image: diffJ316,

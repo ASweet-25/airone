@@ -1,11 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Download, Flag, RefreshCw } from "lucide-react";
 import { OrderDetailDrawer } from "@/components/admin/OrderDetailDrawer";
 import {
   type AdminOrderRow,
+  type FulfillmentStatus,
   adminLogin,
   listAdminOrders,
+  updateFulfillment,
 } from "@/utils/admin-orders.functions";
+import {
+  STATUS_CLASS,
+  STATUS_LABEL,
+  downloadCsv,
+  money,
+  ordersToCsv,
+} from "@/components/admin/fulfillment";
 import { getStripeEnvironment } from "@/lib/stripe";
 
 export const Route = createFileRoute("/admin/orders")({
@@ -21,13 +31,16 @@ export const Route = createFileRoute("/admin/orders")({
 
 const TOKEN_KEY = "airone_admin_token";
 
-function money(cents: number | null, currency: string) {
-  if (cents == null) return "—";
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: currency.toUpperCase(),
-  }).format(cents / 100);
-}
+type Tab = "open" | "shipped" | "all" | "refunded";
+
+const TABS: { id: Tab; label: string }[] = [
+  { id: "open", label: "To fulfill" },
+  { id: "shipped", label: "Shipped" },
+  { id: "refunded", label: "Refunded" },
+  { id: "all", label: "All" },
+];
+
+const OPEN_STATUSES: FulfillmentStatus[] = ["new", "processing", "packed", "on_hold"];
 
 function Unlock({ onToken }: { onToken: (token: string) => void }) {
   const [passcode, setPasscode] = useState("");
@@ -77,15 +90,29 @@ function Unlock({ onToken }: { onToken: (token: string) => void }) {
   );
 }
 
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="border border-ash/40 bg-white px-4 py-3">
+      <p className="text-[10px] uppercase tracking-[0.2em] text-ash">{label}</p>
+      <p className="mt-1 font-serif text-xl text-ink">{value}</p>
+    </div>
+  );
+}
+
 function AdminOrdersPage() {
   const [token, setToken] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [orders, setOrders] = useState<AdminOrderRow[]>([]);
+  const [totals, setTotals] = useState({
+    grossCents: 0,
+    paidCount: 0,
+    awaitingCount: 0,
+    currency: "usd",
+  });
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [email, setEmail] = useState("");
-  const [search, setSearch] = useState("");
-  const [status, setStatus] = useState<"all" | "paid" | "unpaid">("all");
+  const [query, setQuery] = useState("");
+  const [tab, setTab] = useState<Tab>("open");
   const [selected, setSelected] = useState<string | null>(null);
 
   useEffect(() => {
@@ -99,12 +126,7 @@ function AdminOrdersPage() {
     setError(null);
     try {
       const result = await listAdminOrders({
-        data: {
-          token,
-          environment: getStripeEnvironment(),
-          status,
-          ...(search ? { email: search } : {}),
-        },
+        data: { token, environment: getStripeEnvironment(), limit: 100 },
       });
       if ("error" in result) {
         setError(result.error);
@@ -114,23 +136,89 @@ function AdminOrdersPage() {
         }
       } else {
         setOrders(result.orders);
+        setTotals(result.totals);
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to load orders");
     } finally {
       setLoading(false);
     }
-  }, [token, status, search]);
+  }, [token]);
 
   useEffect(() => {
     void load();
   }, [load]);
 
+  async function quickStatus(order: AdminOrderRow, status: FulfillmentStatus) {
+    if (!token) return;
+    setOrders((prev) =>
+      prev.map((o) => (o.id === order.id ? { ...o, fulfillment: { ...o.fulfillment, status } } : o)),
+    );
+    const result = await updateFulfillment({ data: { token, sessionId: order.id, status } });
+    if ("error" in result) setError(result.error);
+  }
+
+  async function togglePriority(order: AdminOrderRow) {
+    if (!token) return;
+    const priority = !order.fulfillment.priority;
+    setOrders((prev) =>
+      prev.map((o) =>
+        o.id === order.id ? { ...o, fulfillment: { ...o.fulfillment, priority } } : o,
+      ),
+    );
+    const result = await updateFulfillment({ data: { token, sessionId: order.id, priority } });
+    if ("error" in result) setError(result.error);
+  }
+
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    let rows = orders.filter((order) => {
+      if (tab === "refunded") return order.refunded;
+      if (tab === "shipped")
+        return ["shipped", "delivered"].includes(order.fulfillment.status);
+      if (tab === "open")
+        return (
+          order.paymentStatus === "paid" &&
+          !order.refunded &&
+          OPEN_STATUSES.includes(order.fulfillment.status)
+        );
+      return true;
+    });
+    if (q) {
+      rows = rows.filter((order) =>
+        [
+          order.email,
+          order.name,
+          order.id,
+          order.phone,
+          order.itemSummary,
+          order.fulfillment.trackingNumber,
+          order.shippingCity,
+        ]
+          .filter(Boolean)
+          .some((value) => String(value).toLowerCase().includes(q)),
+      );
+    }
+    return [...rows].sort((a, b) => {
+      if (a.fulfillment.priority !== b.fulfillment.priority) return a.fulfillment.priority ? -1 : 1;
+      return b.created.localeCompare(a.created);
+    });
+  }, [orders, query, tab]);
+
+  const openCount = useMemo(
+    () =>
+      orders.filter(
+        (o) =>
+          o.paymentStatus === "paid" && !o.refunded && OPEN_STATUSES.includes(o.fulfillment.status),
+      ).length,
+    [orders],
+  );
+
   if (!ready) return null;
   if (!token) return <Unlock onToken={setToken} />;
 
   return (
-    <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
+    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-serif text-2xl text-ink">Orders</h1>
@@ -138,92 +226,153 @@ function AdminOrdersPage() {
             Live from Stripe · {getStripeEnvironment()}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            sessionStorage.removeItem(TOKEN_KEY);
-            setToken(null);
-          }}
-          className="text-xs uppercase tracking-[0.2em] text-smoke underline"
-        >
-          Lock
-        </button>
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => downloadCsv(`airone-orders-${Date.now()}.csv`, ordersToCsv(visible))}
+            disabled={!visible.length}
+            className="flex items-center gap-2 border border-ash/50 px-4 py-2 text-xs uppercase tracking-[0.2em] text-ink disabled:opacity-40"
+          >
+            <Download className="h-3.5 w-3.5" /> Export
+          </button>
+          <button
+            type="button"
+            onClick={() => void load()}
+            className="flex items-center gap-2 border border-ash/50 px-4 py-2 text-xs uppercase tracking-[0.2em] text-ink"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} /> Refresh
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              sessionStorage.removeItem(TOKEN_KEY);
+              setToken(null);
+            }}
+            className="text-xs uppercase tracking-[0.2em] text-smoke underline"
+          >
+            Lock
+          </button>
+        </div>
       </div>
 
-      <form
-        className="mt-6 flex flex-wrap gap-3"
-        onSubmit={(e) => {
-          e.preventDefault();
-          setSearch(email.trim().toLowerCase());
-        }}
-      >
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <Stat label="Awaiting fulfillment" value={String(openCount)} />
+        <Stat label="Paid orders" value={String(totals.paidCount)} />
+        <Stat label="Net revenue" value={money(totals.grossCents, totals.currency)} />
+        <Stat label="Incomplete checkouts" value={String(totals.awaitingCount)} />
+      </div>
+
+      <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap gap-1">
+          {TABS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setTab(item.id)}
+              className={`px-4 py-2 text-xs uppercase tracking-[0.2em] ${
+                tab === item.id
+                  ? "bg-noir text-champagne"
+                  : "border border-ash/40 text-smoke hover:text-ink"
+              }`}
+            >
+              {item.label}
+              {item.id === "open" && openCount > 0 ? ` (${openCount})` : ""}
+            </button>
+          ))}
+        </div>
         <input
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="Search by customer email"
-          className="min-w-[220px] flex-1 border border-ash/50 bg-ivory px-3 py-2 text-sm text-ink outline-none focus:border-champagne"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search email, name, item, tracking, order id"
+          className="min-w-[240px] flex-1 border border-ash/50 bg-ivory px-3 py-2 text-sm text-ink outline-none focus:border-champagne"
         />
-        <select
-          value={status}
-          onChange={(e) => setStatus(e.target.value as typeof status)}
-          className="border border-ash/50 bg-ivory px-3 py-2 text-sm text-ink"
-        >
-          <option value="all">All payments</option>
-          <option value="paid">Paid</option>
-          <option value="unpaid">Unpaid</option>
-        </select>
-        <button
-          type="submit"
-          className="bg-noir px-5 py-2 text-xs uppercase tracking-[0.2em] text-champagne"
-        >
-          Search
-        </button>
-        <button
-          type="button"
-          onClick={() => void load()}
-          className="border border-ash/50 px-5 py-2 text-xs uppercase tracking-[0.2em] text-ink"
-        >
-          Refresh
-        </button>
-      </form>
+      </div>
 
       {error && <p className="mt-6 text-sm text-ember">{error}</p>}
-      {loading && <p className="mt-6 text-sm text-smoke">Loading orders…</p>}
-      {!loading && !error && orders.length === 0 && (
-        <p className="mt-6 text-sm text-smoke">No orders found.</p>
+      {loading && !orders.length && <p className="mt-6 text-sm text-smoke">Loading orders…</p>}
+      {!loading && !error && visible.length === 0 && (
+        <p className="mt-6 text-sm text-smoke">No orders in this view.</p>
       )}
 
-      {orders.length > 0 && (
+      {visible.length > 0 && (
         <div className="mt-6 overflow-x-auto">
-          <table className="w-full min-w-[640px] text-left text-sm">
+          <table className="w-full min-w-[900px] text-left text-sm">
             <thead>
               <tr className="border-b border-ash/40 text-[11px] uppercase tracking-[0.18em] text-ash">
+                <th className="py-2 pr-3 font-normal"> </th>
                 <th className="py-2 pr-4 font-normal">Date</th>
                 <th className="py-2 pr-4 font-normal">Customer</th>
+                <th className="py-2 pr-4 font-normal">Items</th>
                 <th className="py-2 pr-4 font-normal">Ship to</th>
-                <th className="py-2 pr-4 font-normal">Status</th>
+                <th className="py-2 pr-4 font-normal">Payment</th>
+                <th className="py-2 pr-4 font-normal">Fulfillment</th>
                 <th className="py-2 text-right font-normal">Total</th>
               </tr>
             </thead>
             <tbody>
-              {orders.map((order) => (
+              {visible.map((order) => (
                 <tr
                   key={order.id}
                   onClick={() => setSelected(order.id)}
-                  className="cursor-pointer border-b border-ash/20 hover:bg-ash/10"
+                  className="cursor-pointer border-b border-ash/20 align-top hover:bg-ash/10"
                 >
+                  <td className="py-3 pr-3">
+                    <button
+                      type="button"
+                      aria-label="Toggle priority"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        void togglePriority(order);
+                      }}
+                      className={order.fulfillment.priority ? "text-ember" : "text-ash/50"}
+                    >
+                      <Flag className="h-4 w-4" />
+                    </button>
+                  </td>
                   <td className="py-3 pr-4 text-smoke">
                     {new Date(order.created).toLocaleDateString()}
+                    <span className="block text-xs text-ash">
+                      {new Date(order.created).toLocaleTimeString([], {
+                        hour: "numeric",
+                        minute: "2-digit",
+                      })}
+                    </span>
                   </td>
                   <td className="py-3 pr-4 text-ink">
                     {order.email ?? "—"}
                     {order.name && <span className="block text-xs text-smoke">{order.name}</span>}
+                    {order.phone && <span className="block text-xs text-ash">{order.phone}</span>}
+                  </td>
+                  <td className="max-w-[220px] py-3 pr-4 text-xs text-smoke">
+                    {order.itemSummary || "—"}
                   </td>
                   <td className="py-3 pr-4 text-smoke">
-                    {[order.shippingCity, order.shippingCountry].filter(Boolean).join(", ") || "—"}
+                    {[order.shippingCity, order.shippingState, order.shippingCountry]
+                      .filter(Boolean)
+                      .join(", ") || "—"}
                   </td>
                   <td className="py-3 pr-4 text-smoke">
                     {order.refunded ? "refunded" : order.paymentStatus}
+                  </td>
+                  <td className="py-3 pr-4" onClick={(e) => e.stopPropagation()}>
+                    <select
+                      value={order.fulfillment.status}
+                      onChange={(e) =>
+                        void quickStatus(order, e.target.value as FulfillmentStatus)
+                      }
+                      className={`border px-2 py-1 text-[11px] uppercase tracking-[0.12em] ${STATUS_CLASS[order.fulfillment.status]}`}
+                    >
+                      {(Object.keys(STATUS_LABEL) as FulfillmentStatus[]).map((value) => (
+                        <option key={value} value={value}>
+                          {STATUS_LABEL[value]}
+                        </option>
+                      ))}
+                    </select>
+                    {order.fulfillment.trackingNumber && (
+                      <span className="mt-1 block font-mono text-[11px] text-ash">
+                        {order.fulfillment.trackingNumber}
+                      </span>
+                    )}
                   </td>
                   <td className="py-3 text-right tabular-nums text-ink">
                     {money(order.amountTotal, order.currency)}
@@ -240,6 +389,7 @@ function AdminOrdersPage() {
           sessionId={selected}
           token={token}
           onClose={() => setSelected(null)}
+          onSaved={() => void load()}
         />
       )}
     </div>

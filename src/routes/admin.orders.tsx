@@ -363,6 +363,106 @@ function AdminOrdersPage() {
         />
       </div>
 
+      {checked.length > 0 && (
+        <div className="mt-6 flex flex-wrap items-center gap-3 border border-noir/20 bg-ink/5 px-4 py-3">
+          <span className="text-xs uppercase tracking-[0.2em] text-ink">
+            {checked.length} selected
+          </span>
+          <select
+            value={bulkStatus}
+            onChange={(e) => {
+              const value = e.target.value as FulfillmentStatus | "";
+              setBulkStatus(value);
+              if (value) void applyBulk({ status: value });
+            }}
+            disabled={bulkBusy}
+            className="border border-ash/50 bg-white px-2 py-1.5 text-xs uppercase tracking-[0.12em] text-ink"
+          >
+            <option value="">Set status…</option>
+            {(Object.keys(STATUS_LABEL) as FulfillmentStatus[]).map((value) => (
+              <option key={value} value={value}>
+                {STATUS_LABEL[value]}
+              </option>
+            ))}
+          </select>
+          <div className="flex items-center gap-1">
+            <input
+              value={bulkCarrier}
+              onChange={(e) => setBulkCarrier(e.target.value)}
+              placeholder="Carrier"
+              className="w-28 border border-ash/50 bg-white px-2 py-1.5 text-xs text-ink outline-none focus:border-champagne"
+            />
+            <button
+              type="button"
+              disabled={bulkBusy || !bulkCarrier.trim()}
+              onClick={() => void applyBulk({ carrier: bulkCarrier.trim() })}
+              className="border border-ash/50 px-3 py-1.5 text-xs uppercase tracking-[0.15em] text-ink disabled:opacity-40"
+            >
+              Apply
+            </button>
+          </div>
+          <div className="flex items-center gap-1">
+            <input
+              value={bulkNotes}
+              onChange={(e) => setBulkNotes(e.target.value)}
+              placeholder="Internal note"
+              className="w-44 border border-ash/50 bg-white px-2 py-1.5 text-xs text-ink outline-none focus:border-champagne"
+            />
+            <button
+              type="button"
+              disabled={bulkBusy || !bulkNotes.trim()}
+              onClick={() => void applyBulk({ notes: bulkNotes.trim() })}
+              className="border border-ash/50 px-3 py-1.5 text-xs uppercase tracking-[0.15em] text-ink disabled:opacity-40"
+            >
+              Apply
+            </button>
+          </div>
+          <button
+            type="button"
+            disabled={bulkBusy}
+            onClick={() => void applyBulk({ priority: true })}
+            className="flex items-center gap-1.5 border border-ash/50 px-3 py-1.5 text-xs uppercase tracking-[0.15em] text-ink disabled:opacity-40"
+          >
+            <Flag className="h-3.5 w-3.5" /> Flag
+          </button>
+          <button
+            type="button"
+            disabled={bulkBusy}
+            onClick={() => void applyBulk({ priority: false })}
+            className="border border-ash/50 px-3 py-1.5 text-xs uppercase tracking-[0.15em] text-smoke disabled:opacity-40"
+          >
+            Unflag
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              downloadCsv(
+                `airone-orders-selected-${Date.now()}.csv`,
+                ordersToCsv(visible.filter((o) => checked.includes(o.id))),
+              )
+            }
+            className="flex items-center gap-1.5 border border-ash/50 px-3 py-1.5 text-xs uppercase tracking-[0.15em] text-ink"
+          >
+            <Download className="h-3.5 w-3.5" /> Export
+          </button>
+          <button
+            type="button"
+            disabled={bulkBusy}
+            onClick={() => void removeFulfillment()}
+            className="flex items-center gap-1.5 border border-ember/40 px-3 py-1.5 text-xs uppercase tracking-[0.15em] text-ember disabled:opacity-40"
+          >
+            <Trash2 className="h-3.5 w-3.5" /> Reset
+          </button>
+          <button
+            type="button"
+            onClick={() => setChecked([])}
+            className="ml-auto flex items-center gap-1 text-xs uppercase tracking-[0.15em] text-smoke"
+          >
+            <X className="h-3.5 w-3.5" /> Clear
+          </button>
+        </div>
+      )}
+
       {error && <p className="mt-6 text-sm text-ember">{error}</p>}
       {loading && !orders.length && <p className="mt-6 text-sm text-smoke">Loading orders…</p>}
       {!loading && !error && visible.length === 0 && (
@@ -374,6 +474,17 @@ function AdminOrdersPage() {
           <table className="w-full min-w-[900px] text-left text-sm">
             <thead>
               <tr className="border-b border-ash/40 text-[11px] uppercase tracking-[0.18em] text-ash">
+                <th className="py-2 pr-3 font-normal">
+                  <input
+                    type="checkbox"
+                    aria-label="Select all"
+                    checked={visible.length > 0 && visible.every((o) => checked.includes(o.id))}
+                    onChange={(e) =>
+                      setChecked(e.target.checked ? visible.map((o) => o.id) : [])
+                    }
+                    className="h-4 w-4 accent-[var(--ink)]"
+                  />
+                </th>
                 <th className="py-2 pr-3 font-normal"> </th>
                 <th className="py-2 pr-4 font-normal">Date</th>
                 <th className="py-2 pr-4 font-normal">Customer</th>
@@ -389,10 +500,22 @@ function AdminOrdersPage() {
                 <tr
                   key={order.id}
                   onClick={() => setSelected(order.id)}
-                  className="cursor-pointer border-b border-ash/20 align-top hover:bg-ash/10"
+                  className={`cursor-pointer border-b border-ash/20 align-top hover:bg-ash/10 ${
+                    checked.includes(order.id) ? "bg-champagne/10" : ""
+                  }`}
                 >
+                  <td className="py-3 pr-3" onClick={(e) => e.stopPropagation()}>
+                    <input
+                      type="checkbox"
+                      aria-label="Select order"
+                      checked={checked.includes(order.id)}
+                      onChange={() => toggleChecked(order.id)}
+                      className="h-4 w-4 accent-[var(--ink)]"
+                    />
+                  </td>
                   <td className="py-3 pr-3">
                     <button
+
                       type="button"
                       aria-label="Toggle priority"
                       onClick={(e) => {

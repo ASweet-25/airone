@@ -6,6 +6,7 @@ import {
   FULFILLMENT_STATUSES,
   getAdminOrder,
   refundAdminOrder,
+  deleteFulfillment,
   updateFulfillment,
 } from "@/utils/admin-orders.functions";
 import { getStripeEnvironment } from "@/lib/stripe";
@@ -195,6 +196,28 @@ export function OrderDetailDrawer({
     }
   }
 
+  async function resetFulfillment() {
+    if (!window.confirm("Reset fulfillment for this order? Status, tracking and notes are cleared."))
+      return;
+    setSaving(true);
+    setError(null);
+    const result = await deleteFulfillment({ data: { token, sessionIds: [sessionId] } });
+    setSaving(false);
+    if ("error" in result) {
+      setError(result.error);
+      return;
+    }
+    setStatus("new");
+    setCarrier("");
+    setTracking("");
+    setTrackingUrl("");
+    setNotes("");
+    setPriority(false);
+    setSavedAt(new Date().toLocaleTimeString());
+    onSaved?.();
+  }
+
+
   const link = order ? trackingLink(order) : null;
   const inputClass =
     "mt-1 w-full border border-ash/50 bg-ivory px-3 py-2 text-sm text-ink outline-none focus:border-champagne";
@@ -324,7 +347,16 @@ export function OrderDetailDrawer({
                     Track <ExternalLink className="h-3 w-3" />
                   </a>
                 )}
+                <button
+                  type="button"
+                  onClick={() => void resetFulfillment()}
+                  disabled={saving}
+                  className="border border-ember/40 px-4 py-2 text-xs uppercase tracking-[0.2em] text-ember disabled:opacity-40"
+                >
+                  Reset
+                </button>
                 {savedAt && <span className="text-xs text-smoke">Saved {savedAt}</span>}
+
               </div>
             </section>
 

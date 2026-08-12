@@ -347,7 +347,16 @@ export function OrderDetailDrawer({
                     Track <ExternalLink className="h-3 w-3" />
                   </a>
                 )}
+                <button
+                  type="button"
+                  onClick={() => void resetFulfillment()}
+                  disabled={saving}
+                  className="border border-ember/40 px-4 py-2 text-xs uppercase tracking-[0.2em] text-ember disabled:opacity-40"
+                >
+                  Reset
+                </button>
                 {savedAt && <span className="text-xs text-smoke">Saved {savedAt}</span>}
+
               </div>
             </section>
 

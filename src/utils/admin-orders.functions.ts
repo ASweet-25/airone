@@ -431,3 +431,100 @@ export const refundAdminOrder = createServerFn({ method: "POST" })
       return { error: getStripeErrorMessage(error) };
     }
   });
+
+const MAX_BULK = 200;
+
+function validateSessionIds(ids: unknown): string[] {
+  if (!Array.isArray(ids) || ids.length === 0) throw new Error("Select at least one order");
+  if (ids.length > MAX_BULK) throw new Error("Too many orders selected");
+  return ids.map((id) => {
+    if (typeof id !== "string" || !ID_RE.test(id)) throw new Error("Invalid order id");
+    return id;
+  });
+}
+
+/** Apply the same fulfillment changes to many orders at once. */
+export const bulkUpdateFulfillment = createServerFn({ method: "POST" })
+  .inputValidator(
+    (data: {
+      token: string;
+      sessionIds: string[];
+      status?: FulfillmentStatus;
+      carrier?: string | null;
+      trackingUrl?: string | null;
+      notes?: string | null;
+      priority?: boolean;
+    }) => {
+      validateSessionIds(data.sessionIds);
+      if (data.status && !FULFILLMENT_STATUSES.includes(data.status)) {
+        throw new Error("Invalid status");
+      }
+      for (const field of ["carrier", "trackingUrl", "notes"] as const) {
+        const value = data[field];
+        if (value != null && (typeof value !== "string" || value.length > 2000)) {
+          throw new Error(`Invalid ${field}`);
+        }
+      }
+      if (data.trackingUrl && !/^https?:\/\//i.test(data.trackingUrl)) {
+        throw new Error("Tracking link must start with http");
+      }
+      return data;
+    },
+  )
+  .handler(
+    async ({ data }): Promise<{ fulfillments: Record<string, Fulfillment> } | { error: string }> => {
+      try {
+        await assertAdminSession(data.token);
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+
+        const now = new Date().toISOString();
+        const base: Record<string, unknown> = {};
+        if (data.status) {
+          base["status"] = data.status;
+          if (data.status === "shipped") base["shipped_at"] = now;
+          if (data.status === "delivered") base["delivered_at"] = now;
+        }
+        if (data.carrier !== undefined) base["carrier"] = data.carrier || null;
+        if (data.trackingUrl !== undefined) base["tracking_url"] = data.trackingUrl || null;
+        if (data.notes !== undefined) base["notes"] = data.notes || null;
+        if (data.priority !== undefined) base["priority"] = data.priority;
+        if (!Object.keys(base).length) return { error: "Nothing to update" };
+
+        const rows = data.sessionIds.map((sessionId) => ({ session_id: sessionId, ...base }));
+        const { data: saved, error } = await supabaseAdmin
+          .from("order_fulfillment")
+          .upsert(rows as any, { onConflict: "session_id" })
+          .select("*");
+        if (error) return { error: error.message };
+
+        const fulfillments: Record<string, Fulfillment> = {};
+        for (const record of saved ?? []) {
+          fulfillments[(record as any).session_id] = rowFulfillment(record);
+        }
+        return { fulfillments };
+      } catch (error) {
+        return { error: error instanceof Error ? error.message : "Unable to save" };
+      }
+    },
+  );
+
+/** Delete fulfillment records, resetting those orders back to new. */
+export const deleteFulfillment = createServerFn({ method: "POST" })
+  .inputValidator((data: { token: string; sessionIds: string[] }) => {
+    validateSessionIds(data.sessionIds);
+    return data;
+  })
+  .handler(async ({ data }): Promise<{ ok: true } | { error: string }> => {
+    try {
+      await assertAdminSession(data.token);
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { error } = await supabaseAdmin
+        .from("order_fulfillment")
+        .delete()
+        .in("session_id", data.sessionIds);
+      if (error) return { error: error.message };
+      return { ok: true };
+    } catch (error) {
+      return { error: error instanceof Error ? error.message : "Unable to delete" };
+    }
+  });

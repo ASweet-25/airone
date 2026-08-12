@@ -42,6 +42,7 @@ export interface Product {
   perfectFor?: string[]; // Checklist rooms/use-cases
   spaces?: SpaceTag[]; // Where the system is best used
   recommendedSize?: string; // Fragrance refill bottle size a system takes
+  tankMl?: number; // Built-in scent tank capacity, in millilitres
   inspiration?: { line: string; caption: string; tint: string }; // Per-scent inspiration panel
   comingSoon?: boolean; // Show "Name coming soon" state
 }
@@ -179,6 +180,7 @@ export const products: Product[] = [
     family: [],
     spaces: ["Bedroom", "Bathroom", "Entryway"],
     recommendedSize: "8 oz",
+    tankMl: 400,
     intensity: 2,
     perfectFor: ["Bedrooms", "Studies", "Personal Spaces"],
     notes: { top: [], heart: [], base: [] },
@@ -200,6 +202,7 @@ export const products: Product[] = [
     family: [],
     spaces: ["Bedroom", "Entryway", "Lobby"],
     recommendedSize: "8 oz",
+    tankMl: 120,
     intensity: 3,
     perfectFor: ["Home Offices", "Studios", "Retail Counters"],
     notes: { top: [], heart: [], base: [] },
@@ -221,6 +224,7 @@ export const products: Product[] = [
     family: [],
     spaces: ["HVAC", "Bedroom", "Bathroom"],
     recommendedSize: "16 oz",
+    tankMl: 1000,
     intensity: 5,
     perfectFor: ["Whole-Home Scenting", "Residential HVAC"],
     notes: { top: [], heart: [], base: [] },
@@ -242,6 +246,7 @@ export const products: Product[] = [
     family: [],
     spaces: ["Lobby", "Entryway", "HVAC"],
     recommendedSize: "16 oz",
+    tankMl: 1000,
     intensity: 4,
     perfectFor: ["Grand Entryways", "Estates", "Hotel Lobbies"],
     notes: { top: [], heart: [], base: [] },

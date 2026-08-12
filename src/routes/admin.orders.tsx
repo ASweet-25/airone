@@ -1,14 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Download, Flag, RefreshCw } from "lucide-react";
+import { Download, Flag, RefreshCw, Trash2, X } from "lucide-react";
 import { OrderDetailDrawer } from "@/components/admin/OrderDetailDrawer";
 import {
   type AdminOrderRow,
   type FulfillmentStatus,
   adminLogin,
+  bulkUpdateFulfillment,
+  deleteFulfillment,
   listAdminOrders,
   updateFulfillment,
 } from "@/utils/admin-orders.functions";
+
 import {
   STATUS_CLASS,
   STATUS_LABEL,

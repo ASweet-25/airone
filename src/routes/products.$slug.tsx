@@ -120,6 +120,12 @@ function ProductPage() {
               <p className="text-smoke mt-4" style={{ fontSize: 14, lineHeight: 1.7 }}>
                 {product.description}
               </p>
+              {product.tankMl && (
+                <p className="text-ink mt-3" style={{ fontSize: 13 }}>
+                  Built-in scent tank: <span className="text-champagne">{product.tankMl} ml</span>
+                </p>
+              )}
+
               {product.profile && product.profile.length > 0 && (
                 <div className="mt-6 flex flex-wrap gap-2">
                   {product.profile.map((chip) => (

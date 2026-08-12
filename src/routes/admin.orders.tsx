@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Download, Flag, RefreshCw, Trash2, X } from "lucide-react";
+import { Archive, ArchiveRestore, Download, Flag, RefreshCw, Trash2, X } from "lucide-react";
+import { ManualOrders } from "@/components/admin/ManualOrders";
 import { OrderDetailDrawer } from "@/components/admin/OrderDetailDrawer";
 import {
   type AdminOrderRow,
@@ -34,13 +35,14 @@ export const Route = createFileRoute("/admin/orders")({
 
 const TOKEN_KEY = "airone_admin_token";
 
-type Tab = "open" | "shipped" | "all" | "refunded";
+type Tab = "open" | "shipped" | "all" | "refunded" | "archived";
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "open", label: "To fulfill" },
   { id: "shipped", label: "Shipped" },
   { id: "refunded", label: "Refunded" },
   { id: "all", label: "All" },
+  { id: "archived", label: "Archived" },
 ];
 
 const OPEN_STATUSES: FulfillmentStatus[] = ["new", "processing", "packed", "on_hold"];
@@ -188,6 +190,7 @@ function AdminOrdersPage() {
     carrier?: string | null;
     notes?: string | null;
     priority?: boolean;
+    archived?: boolean;
   }) {
     if (!token || !checked.length) return;
     setBulkBusy(true);
@@ -249,6 +252,8 @@ function AdminOrdersPage() {
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     let rows = orders.filter((order) => {
+      if (tab === "archived") return order.fulfillment.archived;
+      if (order.fulfillment.archived) return false;
       if (tab === "refunded") return order.refunded;
       if (tab === "shipped")
         return ["shipped", "delivered"].includes(order.fulfillment.status);
@@ -285,7 +290,10 @@ function AdminOrdersPage() {
     () =>
       orders.filter(
         (o) =>
-          o.paymentStatus === "paid" && !o.refunded && OPEN_STATUSES.includes(o.fulfillment.status),
+          o.paymentStatus === "paid" &&
+          !o.refunded &&
+          !o.fulfillment.archived &&
+          OPEN_STATUSES.includes(o.fulfillment.status),
       ).length,
     [orders],
   );
@@ -449,6 +457,22 @@ function AdminOrdersPage() {
           <button
             type="button"
             disabled={bulkBusy}
+            onClick={() => void applyBulk({ archived: true })}
+            className="flex items-center gap-1.5 border border-ash/50 px-3 py-1.5 text-xs uppercase tracking-[0.15em] text-ink disabled:opacity-40"
+          >
+            <Archive className="h-3.5 w-3.5" /> Archive
+          </button>
+          <button
+            type="button"
+            disabled={bulkBusy}
+            onClick={() => void applyBulk({ archived: false })}
+            className="flex items-center gap-1.5 border border-ash/50 px-3 py-1.5 text-xs uppercase tracking-[0.15em] text-smoke disabled:opacity-40"
+          >
+            <ArchiveRestore className="h-3.5 w-3.5" /> Restore
+          </button>
+          <button
+            type="button"
+            disabled={bulkBusy}
             onClick={() => void removeFulfillment()}
             className="flex items-center gap-1.5 border border-ember/40 px-3 py-1.5 text-xs uppercase tracking-[0.15em] text-ember disabled:opacity-40"
           >
@@ -582,6 +606,8 @@ function AdminOrdersPage() {
           </table>
         </div>
       )}
+
+      <ManualOrders token={token} />
 
       {selected && (
         <OrderDetailDrawer

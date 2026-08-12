@@ -50,8 +50,66 @@ export type Database = {
         }
         Relationships: []
       }
+      manual_orders: {
+        Row: {
+          amount_total: number
+          city: string | null
+          country: string | null
+          created_at: string
+          currency: string
+          email: string | null
+          id: string
+          items: string | null
+          line1: string | null
+          line2: string | null
+          name: string | null
+          notes: string | null
+          phone: string | null
+          postal_code: string | null
+          state: string | null
+          updated_at: string
+        }
+        Insert: {
+          amount_total?: number
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          currency?: string
+          email?: string | null
+          id?: string
+          items?: string | null
+          line1?: string | null
+          line2?: string | null
+          name?: string | null
+          notes?: string | null
+          phone?: string | null
+          postal_code?: string | null
+          state?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount_total?: number
+          city?: string | null
+          country?: string | null
+          created_at?: string
+          currency?: string
+          email?: string | null
+          id?: string
+          items?: string | null
+          line1?: string | null
+          line2?: string | null
+          name?: string | null
+          notes?: string | null
+          phone?: string | null
+          postal_code?: string | null
+          state?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       order_fulfillment: {
         Row: {
+          archived: boolean
           carrier: string | null
           created_at: string
           delivered_at: string | null
@@ -65,6 +123,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          archived?: boolean
           carrier?: string | null
           created_at?: string
           delivered_at?: string | null
@@ -78,6 +137,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          archived?: boolean
           carrier?: string | null
           created_at?: string
           delivered_at?: string | null

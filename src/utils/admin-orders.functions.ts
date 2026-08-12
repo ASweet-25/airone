@@ -40,6 +40,7 @@ export interface Fulfillment {
   trackingUrl: string | null;
   notes: string | null;
   priority: boolean;
+  archived: boolean;
   shippedAt: string | null;
   deliveredAt: string | null;
   updatedAt: string | null;
@@ -98,6 +99,7 @@ const DEFAULT_FULFILLMENT: Fulfillment = {
   trackingUrl: null,
   notes: null,
   priority: false,
+  archived: false,
   shippedAt: null,
   deliveredAt: null,
   updatedAt: null,
@@ -144,6 +146,7 @@ function rowFulfillment(record: any): Fulfillment {
     trackingUrl: record.tracking_url ?? null,
     notes: record.notes ?? null,
     priority: Boolean(record.priority),
+    archived: Boolean(record.archived),
     shippedAt: record.shipped_at ?? null,
     deliveredAt: record.delivered_at ?? null,
     updatedAt: record.updated_at ?? null,
@@ -349,6 +352,7 @@ export const updateFulfillment = createServerFn({ method: "POST" })
       trackingUrl?: string | null;
       notes?: string | null;
       priority?: boolean;
+      archived?: boolean;
     }) => {
       if (!ID_RE.test(data.sessionId)) throw new Error("Invalid order id");
       if (data.status && !FULFILLMENT_STATUSES.includes(data.status)) {
@@ -383,6 +387,7 @@ export const updateFulfillment = createServerFn({ method: "POST" })
       if (data.trackingUrl !== undefined) patch["tracking_url"] = data.trackingUrl || null;
       if (data.notes !== undefined) patch["notes"] = data.notes || null;
       if (data.priority !== undefined) patch["priority"] = data.priority;
+      if (data.archived !== undefined) patch["archived"] = data.archived;
 
       const { data: saved, error } = await supabaseAdmin
         .from("order_fulfillment")
@@ -454,6 +459,7 @@ export const bulkUpdateFulfillment = createServerFn({ method: "POST" })
       trackingUrl?: string | null;
       notes?: string | null;
       priority?: boolean;
+      archived?: boolean;
     }) => {
       validateSessionIds(data.sessionIds);
       if (data.status && !FULFILLMENT_STATUSES.includes(data.status)) {
@@ -488,6 +494,7 @@ export const bulkUpdateFulfillment = createServerFn({ method: "POST" })
         if (data.trackingUrl !== undefined) base["tracking_url"] = data.trackingUrl || null;
         if (data.notes !== undefined) base["notes"] = data.notes || null;
         if (data.priority !== undefined) base["priority"] = data.priority;
+        if (data.archived !== undefined) base["archived"] = data.archived;
         if (!Object.keys(base).length) return { error: "Nothing to update" };
 
         const rows = data.sessionIds.map((sessionId) => ({ session_id: sessionId, ...base }));
@@ -522,6 +529,199 @@ export const deleteFulfillment = createServerFn({ method: "POST" })
         .from("order_fulfillment")
         .delete()
         .in("session_id", data.sessionIds);
+      if (error) return { error: error.message };
+      return { ok: true };
+    } catch (error) {
+      return { error: error instanceof Error ? error.message : "Unable to delete" };
+    }
+  });
+
+export interface ManualOrder {
+  id: string;
+  email: string | null;
+  name: string | null;
+  phone: string | null;
+  line1: string | null;
+  line2: string | null;
+  city: string | null;
+  state: string | null;
+  postalCode: string | null;
+  country: string | null;
+  items: string | null;
+  amountTotal: number;
+  currency: string;
+  notes: string | null;
+  createdAt: string;
+}
+
+export interface ManualOrderInput {
+  email?: string | null;
+  name?: string | null;
+  phone?: string | null;
+  line1?: string | null;
+  line2?: string | null;
+  city?: string | null;
+  state?: string | null;
+  postalCode?: string | null;
+  country?: string | null;
+  items?: string | null;
+  amountTotal?: number;
+  currency?: string;
+  notes?: string | null;
+}
+
+const UUID_RE = /^[0-9a-fA-F-]{36}$/;
+
+const MANUAL_TEXT_FIELDS = [
+  "email",
+  "name",
+  "phone",
+  "line1",
+  "line2",
+  "city",
+  "state",
+  "postalCode",
+  "country",
+  "items",
+  "notes",
+] as const;
+
+const MANUAL_COLUMN: Record<string, string> = {
+  email: "email",
+  name: "name",
+  phone: "phone",
+  line1: "line1",
+  line2: "line2",
+  city: "city",
+  state: "state",
+  postalCode: "postal_code",
+  country: "country",
+  items: "items",
+  notes: "notes",
+};
+
+function validateManualInput(input: ManualOrderInput) {
+  for (const field of MANUAL_TEXT_FIELDS) {
+    const value = input[field];
+    if (value != null && (typeof value !== "string" || value.length > 2000)) {
+      throw new Error(`Invalid ${field}`);
+    }
+  }
+  if (
+    input.amountTotal != null &&
+    (!Number.isInteger(input.amountTotal) || input.amountTotal < 0 || input.amountTotal > 100000000)
+  ) {
+    throw new Error("Invalid amount");
+  }
+  if (input.currency != null && !/^[a-z]{3}$/i.test(input.currency)) throw new Error("Invalid currency");
+  return input;
+}
+
+function manualPatch(input: ManualOrderInput): Record<string, unknown> {
+  const patch: Record<string, unknown> = {};
+  for (const field of MANUAL_TEXT_FIELDS) {
+    if (input[field] !== undefined) patch[MANUAL_COLUMN[field]!] = input[field] || null;
+  }
+  if (input.amountTotal !== undefined) patch["amount_total"] = input.amountTotal;
+  if (input.currency !== undefined) patch["currency"] = (input.currency ?? "usd").toLowerCase();
+  return patch;
+}
+
+function toManualOrder(record: any): ManualOrder {
+  return {
+    id: record.id,
+    email: record.email ?? null,
+    name: record.name ?? null,
+    phone: record.phone ?? null,
+    line1: record.line1 ?? null,
+    line2: record.line2 ?? null,
+    city: record.city ?? null,
+    state: record.state ?? null,
+    postalCode: record.postal_code ?? null,
+    country: record.country ?? null,
+    items: record.items ?? null,
+    amountTotal: record.amount_total ?? 0,
+    currency: record.currency ?? "usd",
+    notes: record.notes ?? null,
+    createdAt: record.created_at,
+  };
+}
+
+/** Manual orders taken by phone, wholesale, or in person. */
+export const listManualOrders = createServerFn({ method: "POST" })
+  .inputValidator((data: { token: string }) => data)
+  .handler(async ({ data }): Promise<{ orders: ManualOrder[] } | { error: string }> => {
+    try {
+      await assertAdminSession(data.token);
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { data: rows, error } = await supabaseAdmin
+        .from("manual_orders")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .limit(200);
+      if (error) return { error: error.message };
+      return { orders: (rows ?? []).map(toManualOrder) };
+    } catch (error) {
+      return { error: error instanceof Error ? error.message : "Unable to load" };
+    }
+  });
+
+export const createManualOrder = createServerFn({ method: "POST" })
+  .inputValidator((data: { token: string; order: ManualOrderInput }) => {
+    validateManualInput(data.order ?? {});
+    return data;
+  })
+  .handler(async ({ data }): Promise<{ order: ManualOrder } | { error: string }> => {
+    try {
+      await assertAdminSession(data.token);
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { data: saved, error } = await supabaseAdmin
+        .from("manual_orders")
+        .insert(manualPatch(data.order) as any)
+        .select("*")
+        .single();
+      if (error) return { error: error.message };
+      return { order: toManualOrder(saved) };
+    } catch (error) {
+      return { error: error instanceof Error ? error.message : "Unable to create" };
+    }
+  });
+
+export const updateManualOrder = createServerFn({ method: "POST" })
+  .inputValidator((data: { token: string; id: string; order: ManualOrderInput }) => {
+    if (!UUID_RE.test(data.id)) throw new Error("Invalid order id");
+    validateManualInput(data.order ?? {});
+    return data;
+  })
+  .handler(async ({ data }): Promise<{ order: ManualOrder } | { error: string }> => {
+    try {
+      await assertAdminSession(data.token);
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const patch = manualPatch(data.order);
+      if (!Object.keys(patch).length) return { error: "Nothing to update" };
+      const { data: saved, error } = await supabaseAdmin
+        .from("manual_orders")
+        .update(patch as any)
+        .eq("id", data.id)
+        .select("*")
+        .single();
+      if (error) return { error: error.message };
+      return { order: toManualOrder(saved) };
+    } catch (error) {
+      return { error: error instanceof Error ? error.message : "Unable to save" };
+    }
+  });
+
+export const deleteManualOrder = createServerFn({ method: "POST" })
+  .inputValidator((data: { token: string; id: string }) => {
+    if (!UUID_RE.test(data.id)) throw new Error("Invalid order id");
+    return data;
+  })
+  .handler(async ({ data }): Promise<{ ok: true } | { error: string }> => {
+    try {
+      await assertAdminSession(data.token);
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { error } = await supabaseAdmin.from("manual_orders").delete().eq("id", data.id);
       if (error) return { error: error.message };
       return { ok: true };
     } catch (error) {

@@ -193,8 +193,8 @@ function ProductPage() {
 
                 {scent && (
                   <div className="mt-5">
-                    <p className="eyebrow mb-3">Refill Volume</p>
-                    <div className="space-y-2" role="radiogroup" aria-label="Refill volume">
+                    <p className="eyebrow mb-3">Scent Size</p>
+                    <div className="space-y-2" role="radiogroup" aria-label="Scent size">
 
                       {scent.product.sizes.map((s) => {
                         const active = scent.size.label === s.label;

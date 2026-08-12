@@ -154,7 +154,7 @@ function QuizPage() {
                 {match?.longDescription}
               </p>
               <p className="mt-4 text-ink" style={{ fontSize: 14 }}>
-                Recommended refill volume: <strong>{bottle}</strong>
+                Recommended scent size: <strong>{bottle}</strong>
 
               </p>
 

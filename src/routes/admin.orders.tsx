@@ -179,6 +179,72 @@ function AdminOrdersPage() {
     if ("error" in result) setError(result.error);
   }
 
+  function toggleChecked(id: string) {
+    setChecked((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  }
+
+  async function applyBulk(patch: {
+    status?: FulfillmentStatus;
+    carrier?: string | null;
+    notes?: string | null;
+    priority?: boolean;
+  }) {
+    if (!token || !checked.length) return;
+    setBulkBusy(true);
+    setError(null);
+    const result = await bulkUpdateFulfillment({
+      data: { token, sessionIds: checked, ...patch },
+    });
+    setBulkBusy(false);
+    if ("error" in result) {
+      setError(result.error);
+      return;
+    }
+    const map = result.fulfillments;
+    setOrders((prev) =>
+      prev.map((o) => (map[o.id] ? { ...o, fulfillment: map[o.id]! } : o)),
+    );
+    setBulkStatus("");
+    setBulkCarrier("");
+    setBulkNotes("");
+  }
+
+  async function removeFulfillment() {
+    if (!token || !checked.length) return;
+    if (!confirm(`Reset fulfillment for ${checked.length} order(s)? This clears status, tracking and notes.`))
+      return;
+    setBulkBusy(true);
+    setError(null);
+    const result = await deleteFulfillment({ data: { token, sessionIds: checked } });
+    setBulkBusy(false);
+    if ("error" in result) {
+      setError(result.error);
+      return;
+    }
+    setOrders((prev) =>
+      prev.map((o) =>
+        checked.includes(o.id)
+          ? {
+              ...o,
+              fulfillment: {
+                status: "new",
+                carrier: null,
+                trackingNumber: null,
+                trackingUrl: null,
+                notes: null,
+                priority: false,
+                shippedAt: null,
+                deliveredAt: null,
+                updatedAt: null,
+              },
+            }
+          : o,
+      ),
+    );
+    setChecked([]);
+  }
+
+
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     let rows = orders.filter((order) => {

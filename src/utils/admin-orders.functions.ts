@@ -40,6 +40,7 @@ export interface Fulfillment {
   trackingUrl: string | null;
   notes: string | null;
   priority: boolean;
+  archived: boolean;
   shippedAt: string | null;
   deliveredAt: string | null;
   updatedAt: string | null;
@@ -98,6 +99,7 @@ const DEFAULT_FULFILLMENT: Fulfillment = {
   trackingUrl: null,
   notes: null,
   priority: false,
+  archived: false,
   shippedAt: null,
   deliveredAt: null,
   updatedAt: null,
@@ -144,6 +146,7 @@ function rowFulfillment(record: any): Fulfillment {
     trackingUrl: record.tracking_url ?? null,
     notes: record.notes ?? null,
     priority: Boolean(record.priority),
+    archived: Boolean(record.archived),
     shippedAt: record.shipped_at ?? null,
     deliveredAt: record.delivered_at ?? null,
     updatedAt: record.updated_at ?? null,
@@ -349,6 +352,7 @@ export const updateFulfillment = createServerFn({ method: "POST" })
       trackingUrl?: string | null;
       notes?: string | null;
       priority?: boolean;
+      archived?: boolean;
     }) => {
       if (!ID_RE.test(data.sessionId)) throw new Error("Invalid order id");
       if (data.status && !FULFILLMENT_STATUSES.includes(data.status)) {
@@ -383,6 +387,7 @@ export const updateFulfillment = createServerFn({ method: "POST" })
       if (data.trackingUrl !== undefined) patch["tracking_url"] = data.trackingUrl || null;
       if (data.notes !== undefined) patch["notes"] = data.notes || null;
       if (data.priority !== undefined) patch["priority"] = data.priority;
+      if (data.archived !== undefined) patch["archived"] = data.archived;
 
       const { data: saved, error } = await supabaseAdmin
         .from("order_fulfillment")
@@ -454,6 +459,7 @@ export const bulkUpdateFulfillment = createServerFn({ method: "POST" })
       trackingUrl?: string | null;
       notes?: string | null;
       priority?: boolean;
+      archived?: boolean;
     }) => {
       validateSessionIds(data.sessionIds);
       if (data.status && !FULFILLMENT_STATUSES.includes(data.status)) {
@@ -488,6 +494,7 @@ export const bulkUpdateFulfillment = createServerFn({ method: "POST" })
         if (data.trackingUrl !== undefined) base["tracking_url"] = data.trackingUrl || null;
         if (data.notes !== undefined) base["notes"] = data.notes || null;
         if (data.priority !== undefined) base["priority"] = data.priority;
+        if (data.archived !== undefined) base["archived"] = data.archived;
         if (!Object.keys(base).length) return { error: "Nothing to update" };
 
         const rows = data.sessionIds.map((sessionId) => ({ session_id: sessionId, ...base }));

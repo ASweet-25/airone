@@ -233,6 +233,7 @@ function AdminOrdersPage() {
                 trackingUrl: null,
                 notes: null,
                 priority: false,
+                archived: false,
                 shippedAt: null,
                 deliveredAt: null,
                 updatedAt: null,

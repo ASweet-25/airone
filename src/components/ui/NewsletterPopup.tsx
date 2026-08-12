@@ -10,8 +10,8 @@ export function NewsletterPopup() {
   const [open, setOpen] = useState(false);
   const [done, setDone] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  // Never interrupt a payment in progress.
-  const suppressed = pathname.startsWith("/checkout") || pathname.startsWith("/cart");
+  // Never interrupt a payment or admin workflow in progress.
+  const suppressed = pathname.startsWith("/checkout") || pathname.startsWith("/cart") || pathname.startsWith("/admin");
 
   useEffect(() => {
     if (typeof window === "undefined") return;

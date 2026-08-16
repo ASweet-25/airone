@@ -25,7 +25,12 @@ export const Route = createFileRoute("/checkout/return")({
 
 interface Summary {
   email: string | null;
+  orderNumber: string | null;
+  amountTotal: number | null;
+  currency: string | null;
+  items: { description: string; quantity: number; amount: number }[];
 }
+
 
 function ReturnPage() {
   const { session_id: sessionId } = Route.useSearch();

@@ -77,21 +77,48 @@ function ReturnPage() {
         {error && <p className="text-ember" style={{ fontSize: 14 }}>{error}</p>}
 
         {summary && (
-          <p className="text-smoke" style={{ fontSize: 15, lineHeight: 1.8 }}>
-            Your order is confirmed{summary.email ? ` and a receipt is on its way to ${summary.email}` : ""}.
-            <br />
-            <span className="text-smoke" style={{ fontSize: 12 }}>
-              Order reference {sessionId?.slice(-10).toUpperCase()}
-            </span>
-          </p>
+          <>
+            <p className="text-smoke mb-10" style={{ fontSize: 15, lineHeight: 1.8 }}>
+              Your order is confirmed{summary.email ? ` and a receipt is on its way to ${summary.email}` : ""}.
+              <br />
+              <span className="text-ink" style={{ fontSize: 13 }}>
+                Order {summary.orderNumber ?? sessionId?.slice(-10).toUpperCase()}
+              </span>
+            </p>
+
+            {summary.items.length > 0 && (
+              <ul className="border-t border-ash mb-8 text-left">
+                {summary.items.map((item, idx) => (
+                  <li key={idx} className="flex justify-between gap-5 py-3 border-b border-ash">
+                    <span className="text-ink" style={{ fontSize: 14 }}>
+                      {item.description} × {item.quantity}
+                    </span>
+                    <span className="text-ink" style={{ fontSize: 14 }}>
+                      ${(item.amount / 100).toFixed(2)}
+                    </span>
+                  </li>
+                ))}
+                <li className="flex justify-between gap-5 py-3">
+                  <span className="eyebrow">Total paid</span>
+                  <span className="text-ink" style={{ fontSize: 14 }}>
+                    ${((summary.amountTotal ?? 0) / 100).toFixed(2)}
+                  </span>
+                </li>
+              </ul>
+            )}
+          </>
         )}
 
 
-        <div className="mt-12">
+        <div className="mt-12 flex flex-wrap justify-center gap-6">
+          <Link to="/orders" className="link-champagne text-ink" style={{ fontSize: 13 }}>
+            Track this order →
+          </Link>
           <Link to="/collections" className="link-champagne text-ink" style={{ fontSize: 13 }}>
             Continue browsing →
           </Link>
         </div>
+
       </section>
       <Footer />
     </div>

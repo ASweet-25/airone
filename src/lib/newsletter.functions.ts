@@ -14,5 +14,17 @@ export const notifySignup = createServerFn({ method: 'POST' })
       templateData: { email: data.email, source: data.source ?? 'site' },
       idempotencyKey: `signup-${data.email.toLowerCase()}`,
     })
+
+    // Welcome the subscriber.
+    try {
+      const { sendTemplateEmail } = await import('./email-templates/send-email')
+      await sendTemplateEmail('welcome', data.email, {
+        templateData: { email: data.email },
+        idempotencyKey: `welcome-${data.email.toLowerCase()}`,
+        replyTo: 'info@aironecollection.com',
+      })
+    } catch (e) {
+      console.error('Welcome email failed:', e)
+    }
     return { ok: true }
   })

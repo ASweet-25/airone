@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ProductCard } from "@/components/product/ProductCard";
 import { getProductsByCategory } from "@/lib/mock-data";
 import { SwipeRow } from "@/components/ui/SwipeRow";
+import { notifySignup } from "@/lib/newsletter.functions";
 
 export const Route = createFileRoute("/")({
   head: () => ({

@@ -186,15 +186,42 @@ export const getCheckoutSummary = createServerFn({ method: "POST" })
   .handler(async ({ data }): Promise<SummaryResult> => {
     try {
       const stripe = createStripeClient(data.environment);
-      const session = await stripe.checkout.sessions.retrieve(data.sessionId);
+      const session = await stripe.checkout.sessions.retrieve(data.sessionId, {
+        expand: ["line_items"],
+      });
       const email =
         session.customer_details?.email ?? (session.customer_email as string | null) ?? null;
+
+      const items = ((session as any).line_items?.data ?? []).map((li: any) => ({
+        description: li.description ?? "",
+        quantity: li.quantity ?? 1,
+        amount: li.amount_total ?? 0,
+      }));
+
+      // The webhook writes the durable order record (and its human-readable
+      // number). It may land a beat after the shopper returns, so a missing
+      // number is normal, not an error.
+      let orderNumber: string | null = null;
+      try {
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const { data: rows } = await supabaseAdmin
+          .from("guest_orders")
+          .select("order_number")
+          .eq("stripe_session_id", data.sessionId)
+          .limit(1);
+        orderNumber = (rows?.[0] as any)?.order_number ?? null;
+      } catch (e) {
+        console.error("Order number lookup failed:", e);
+      }
 
       return {
         email,
         amountTotal: session.amount_total ?? null,
         currency: session.currency ?? null,
+        orderNumber,
+        items,
       };
+
     } catch (error) {
       return { error: getStripeErrorMessage(error) };
     }

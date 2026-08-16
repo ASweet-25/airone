@@ -17,7 +17,7 @@ const Email = ({ orderNumber, customerName, carrier, trackingNumber, trackingUrl
       It&rsquo;s on the way{customerName ? `, ${customerName}` : ''}.
     </Heading>
     <Text style={styles.text}>
-      Order {orderNumber ?? ''} has left the studio{carrier ? ` with ${carrier}` : ''}. Give it a
+      Order {orderNumber ?? ''} is on its way{carrier ? ` with ${carrier}` : ''}. Give it a
       moment to appear with the carrier.
     </Text>
 

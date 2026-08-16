@@ -47,8 +47,8 @@ const Email = ({
   >
     <Heading style={styles.h1}>Thank you{customerName ? `, ${customerName}` : ''}.</Heading>
     <Text style={styles.text}>
-      Your order is confirmed and being prepared in the studio. We&rsquo;ll write again the moment
-      it ships.
+      Your order is confirmed and being prepared for shipment. We&rsquo;ll write again the moment it
+      leaves us.
     </Text>
 
     <Text style={styles.label}>Order number</Text>

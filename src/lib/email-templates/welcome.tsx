@@ -9,12 +9,12 @@ interface Props {
 }
 
 const Email = ({ siteUrl = 'https://aironecollection.com' }: Props) => (
-  <EmailLayout preview="Welcome to Aironé — music for the air." eyebrow="Welcome">
-    <Heading style={styles.h1}>Welcome to the air.</Heading>
+  <EmailLayout preview="Welcome to Aironé — the art of subtle luxury." eyebrow="Welcome">
+    <Heading style={styles.h1}>The art of subtle luxury.</Heading>
     <Text style={styles.text}>
-      Aironé composes scent the way a record composes sound — tracks, genres, and rooms tuned to a
-      mood. You&rsquo;re on the list for new fragrance releases, system drops, and quiet notes on
-      scenting a space. Nothing more.
+      Aironé makes signature fragrances and the diffusion systems engineered to carry them — from a
+      single room to a whole home. You&rsquo;re on the list for new releases, system launches, and
+      quiet notes on scenting a space. Nothing more.
     </Text>
 
     <Hr style={styles.hr} />
@@ -27,14 +27,12 @@ const Email = ({ siteUrl = 'https://aironecollection.com' }: Props) => (
 
     <Text style={styles.label}>Where to begin</Text>
     <Text style={styles.meta}>
-      The Signature Collection — Tracks I through IV, our boutique line.
+      The Signature Line — four fragrance refills, No. 1 through No. 4, in 8 oz and 16 oz.
       <br />
-      Essentials — everyday genres: House, Lofi, Soul, Noir, Ambient, Vinyl.
-      <br />
-      The System — diffusers scaled from a single room to an estate.
+      The System — Essential, Studio, Home, and Estate diffusers, scaled from one room to an estate.
     </Text>
     <Text style={styles.meta}>
-      Not sure yet? Take the scent quiz at {siteUrl}/scent-quiz.
+      Not sure where to start? Take the scent quiz at {siteUrl}/scent-quiz.
     </Text>
   </EmailLayout>
 )

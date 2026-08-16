@@ -395,6 +395,34 @@ export const updateFulfillment = createServerFn({ method: "POST" })
         .select("*")
         .single();
       if (error) return { error: error.message };
+
+      // Notify the customer when the order transitions to shipped.
+      if (data.status === "shipped") {
+        try {
+          const { data: order } = await supabaseAdmin
+            .from("guest_orders")
+            .select("email, customer_name, order_number")
+            .eq("stripe_session_id", data.sessionId)
+            .maybeSingle();
+          if (order?.email) {
+            const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
+            await sendTemplateEmail("shipping-notification", order.email, {
+              templateData: {
+                orderNumber: order.order_number ?? data.sessionId,
+                customerName: order.customer_name ?? null,
+                carrier: saved?.carrier ?? null,
+                trackingNumber: saved?.tracking_number ?? null,
+                trackingUrl: saved?.tracking_url ?? null,
+              },
+              idempotencyKey: `shipped-${data.sessionId}`,
+              replyTo: "info@aironecollection.com",
+            });
+          }
+        } catch (e) {
+          console.error("Shipping notification failed:", e);
+        }
+      }
+
       return { fulfillment: rowFulfillment(saved) };
     } catch (error) {
       return { error: error instanceof Error ? error.message : "Unable to save" };

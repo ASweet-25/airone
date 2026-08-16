@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRouterState } from "@tanstack/react-router";
 import { X } from "lucide-react";
+import { notifySignup } from "@/lib/newsletter.functions";
 
 const KEY = "airone-list-dismissed";
 

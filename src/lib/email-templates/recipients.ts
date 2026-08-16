@@ -5,5 +5,5 @@
  */
 export const TEAM_RECIPIENTS = [
   'info@aironecollection.com',
-  'a.sweet@precisonwebit.com',
+  'a.sweet@precisionwebit.com',
 ] as const

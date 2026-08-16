@@ -1,6 +1,9 @@
 import type { ComponentType } from 'react'
 import { template as orderNotification } from './order-notification'
 import { template as signupNotification } from './signup-notification'
+import { template as orderConfirmation } from './order-confirmation'
+import { template as shippingNotification } from './shipping-notification'
+import { template as welcome } from './welcome'
 
 export interface TemplateEntry {
   component: ComponentType<any>

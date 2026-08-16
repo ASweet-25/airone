@@ -193,7 +193,7 @@ export const EmailLayout = ({ preview, eyebrow, children, footerNote }: LayoutPr
       <Container style={styles.outer}>
         <Section style={styles.masthead}>
           <Text style={styles.wordmark}>Aironé</Text>
-          <Text style={styles.mastheadTag}>Music for the Air</Text>
+          <Text style={styles.mastheadTag}>The Art of Subtle Luxury</Text>
         </Section>
         <Hr style={styles.goldRule} />
         <Section style={styles.card}>

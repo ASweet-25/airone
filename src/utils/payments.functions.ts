@@ -17,8 +17,11 @@ type SummaryResult =
       email: string | null;
       amountTotal: number | null;
       currency: string | null;
+      orderNumber: string | null;
+      items: { description: string; quantity: number; amount: number }[];
     }
   | { error: string };
+
 
 
 const ID_RE = /^[a-zA-Z0-9_-]+$/;

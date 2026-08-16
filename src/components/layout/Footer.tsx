@@ -15,8 +15,10 @@ const COLS = [
       { label: "Our Story", to: "/story" },
       { label: "Journal", to: "/journal" },
       { label: "Scent Quiz", to: "/scent-quiz" },
+      { label: "Track Order", to: "/orders" },
     ],
   },
+
 ];
 
 export function Footer() {

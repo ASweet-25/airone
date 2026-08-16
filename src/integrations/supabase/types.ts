@@ -16,34 +16,76 @@ export type Database = {
     Tables: {
       guest_orders: {
         Row: {
+          amount_discount: number | null
+          amount_shipping: number | null
+          amount_subtotal: number | null
+          amount_tax: number | null
           amount_total: number | null
           created_at: string
           currency: string | null
+          customer_name: string | null
           email: string | null
           environment: string
           id: string
+          items: Json
+          order_number: string | null
+          phone: string | null
+          ship_city: string | null
+          ship_country: string | null
+          ship_line1: string | null
+          ship_line2: string | null
+          ship_postal_code: string | null
+          ship_state: string | null
           status: string
           stripe_customer_id: string | null
           stripe_session_id: string
         }
         Insert: {
+          amount_discount?: number | null
+          amount_shipping?: number | null
+          amount_subtotal?: number | null
+          amount_tax?: number | null
           amount_total?: number | null
           created_at?: string
           currency?: string | null
+          customer_name?: string | null
           email?: string | null
           environment?: string
           id?: string
+          items?: Json
+          order_number?: string | null
+          phone?: string | null
+          ship_city?: string | null
+          ship_country?: string | null
+          ship_line1?: string | null
+          ship_line2?: string | null
+          ship_postal_code?: string | null
+          ship_state?: string | null
           status?: string
           stripe_customer_id?: string | null
           stripe_session_id: string
         }
         Update: {
+          amount_discount?: number | null
+          amount_shipping?: number | null
+          amount_subtotal?: number | null
+          amount_tax?: number | null
           amount_total?: number | null
           created_at?: string
           currency?: string | null
+          customer_name?: string | null
           email?: string | null
           environment?: string
           id?: string
+          items?: Json
+          order_number?: string | null
+          phone?: string | null
+          ship_city?: string | null
+          ship_country?: string | null
+          ship_line1?: string | null
+          ship_line2?: string | null
+          ship_postal_code?: string | null
+          ship_state?: string | null
           status?: string
           stripe_customer_id?: string | null
           stripe_session_id?: string

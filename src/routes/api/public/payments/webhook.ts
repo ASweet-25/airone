@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
-import { type StripeEnv, verifyWebhook } from "@/lib/stripe.server";
+import { type StripeEnv, verifyWebhook, createStripeClient } from "@/lib/stripe.server";
 
 let _supabase: any = null;
 function getSupabase(): any {
@@ -14,22 +14,64 @@ function getSupabase(): any {
 }
 
 async function recordOrder(session: any, env: StripeEnv) {
+  // Re-read the session from Stripe with line items so the order record is
+  // self-contained: the dashboard and the customer lookup must not depend on
+  // a live Stripe round-trip.
+  let items: { description: string; quantity: number; amount: number }[] = [];
+  let full = session;
+  try {
+    const stripe = createStripeClient(env);
+    full = await stripe.checkout.sessions.retrieve(session.id, {
+      expand: ["line_items", "total_details"],
+    });
+    items = (full.line_items?.data ?? []).map((li: any) => ({
+      description: li.description ?? "",
+      quantity: li.quantity ?? 1,
+      amount: li.amount_total ?? 0,
+    }));
+  } catch (e) {
+    console.error("Could not expand session line items:", e);
+  }
+
+  const shipping = full.collected_information?.shipping_details ?? full.shipping_details ?? null;
+  const address = shipping?.address ?? full.customer_details?.address ?? {};
+
   await getSupabase()
     .from("guest_orders")
     .upsert(
       {
-        email: session.customer_details?.email ?? session.customer_email ?? null,
-        stripe_session_id: session.id,
+        email: full.customer_details?.email ?? full.customer_email ?? null,
+        customer_name: shipping?.name ?? full.customer_details?.name ?? null,
+        phone: full.customer_details?.phone ?? null,
+        stripe_session_id: full.id,
         stripe_customer_id:
-          typeof session.customer === "string" ? session.customer : (session.customer?.id ?? null),
-        amount_total: session.amount_total ?? null,
-        currency: session.currency ?? null,
-        status: session.payment_status === "unpaid" ? "pending" : "paid",
+          typeof full.customer === "string" ? full.customer : (full.customer?.id ?? null),
+        items,
+        ship_line1: address.line1 ?? null,
+        ship_line2: address.line2 ?? null,
+        ship_city: address.city ?? null,
+        ship_state: address.state ?? null,
+        ship_postal_code: address.postal_code ?? null,
+        ship_country: address.country ?? null,
+        amount_subtotal: full.amount_subtotal ?? null,
+        amount_shipping: full.total_details?.amount_shipping ?? null,
+        amount_discount: full.total_details?.amount_discount ?? null,
+        amount_tax: full.total_details?.amount_tax ?? null,
+        amount_total: full.amount_total ?? null,
+        currency: full.currency ?? null,
+        status: full.payment_status === "unpaid" ? "pending" : "paid",
         environment: env,
       },
       { onConflict: "stripe_session_id" },
     );
+
+  // Seed a fulfillment row so every paid order appears in the admin queue
+  // even before anyone touches it.
+  await getSupabase()
+    .from("order_fulfillment")
+    .upsert({ session_id: full.id }, { onConflict: "session_id", ignoreDuplicates: true });
 }
+
 
 async function handleWebhook(req: Request, env: StripeEnv) {
   const event = await verifyWebhook(req, env);

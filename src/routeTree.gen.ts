@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as StoryRouteImport } from './routes/story'
 import { Route as ScentQuizRouteImport } from './routes/scent-quiz'
 import { Route as SamplesRouteImport } from './routes/samples'
+import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
@@ -38,6 +39,11 @@ const ScentQuizRoute = ScentQuizRouteImport.update({
 const SamplesRoute = SamplesRouteImport.update({
   id: '/samples',
   path: '/samples',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OrdersRoute = OrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CartRoute = CartRouteImport.update({
@@ -105,6 +111,7 @@ const ApiPublicPaymentsWebhookRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cart': typeof CartRoute
+  '/orders': typeof OrdersRoute
   '/samples': typeof SamplesRoute
   '/scent-quiz': typeof ScentQuizRoute
   '/story': typeof StoryRoute
@@ -122,6 +129,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cart': typeof CartRoute
+  '/orders': typeof OrdersRoute
   '/samples': typeof SamplesRoute
   '/scent-quiz': typeof ScentQuizRoute
   '/story': typeof StoryRoute
@@ -140,6 +148,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/cart': typeof CartRoute
+  '/orders': typeof OrdersRoute
   '/samples': typeof SamplesRoute
   '/scent-quiz': typeof ScentQuizRoute
   '/story': typeof StoryRoute
@@ -159,6 +168,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/cart'
+    | '/orders'
     | '/samples'
     | '/scent-quiz'
     | '/story'
@@ -176,6 +186,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/cart'
+    | '/orders'
     | '/samples'
     | '/scent-quiz'
     | '/story'
@@ -193,6 +204,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/cart'
+    | '/orders'
     | '/samples'
     | '/scent-quiz'
     | '/story'
@@ -211,6 +223,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CartRoute: typeof CartRoute
+  OrdersRoute: typeof OrdersRoute
   SamplesRoute: typeof SamplesRoute
   ScentQuizRoute: typeof ScentQuizRoute
   StoryRoute: typeof StoryRoute
@@ -247,6 +260,13 @@ declare module '@tanstack/react-router' {
       path: '/samples'
       fullPath: '/samples'
       preLoaderRoute: typeof SamplesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/orders': {
+      id: '/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof OrdersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cart': {
@@ -339,6 +359,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CartRoute: CartRoute,
+  OrdersRoute: OrdersRoute,
   SamplesRoute: SamplesRoute,
   ScentQuizRoute: ScentQuizRoute,
   StoryRoute: StoryRoute,

@@ -1,0 +1,9 @@
+/**
+ * Every internal/team email notification goes to these addresses.
+ * a.sweet@precisonwebit.com is a temporary testing recipient — remove it
+ * when testing is finished.
+ */
+export const TEAM_RECIPIENTS = [
+  'info@aironecollection.com',
+  'a.sweet@precisonwebit.com',
+] as const

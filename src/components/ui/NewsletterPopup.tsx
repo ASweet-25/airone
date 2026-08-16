@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRouterState } from "@tanstack/react-router";
 import { X } from "lucide-react";
+import { notifySignup } from "@/lib/newsletter.functions";
 
 const KEY = "airone-list-dismissed";
 
@@ -83,7 +84,15 @@ export function NewsletterPopup() {
                   className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-end"
                   onSubmit={(e) => {
                     e.preventDefault();
+                    const email = new FormData(e.currentTarget).get("email");
                     setDone(true);
+                    if (typeof email === "string" && email) {
+                      void notifySignup({
+                        data: { email, source: "newsletter popup" },
+                      }).catch(() => {
+                        /* notification is best-effort */
+                      });
+                    }
                     try {
                       window.localStorage.setItem(KEY, "1");
                     } catch {
@@ -94,12 +103,14 @@ export function NewsletterPopup() {
                 >
                   <input
                     type="email"
+                    name="email"
                     required
                     placeholder="your email address"
                     aria-label="Email address"
                     className="h-12 flex-1 border-b border-bone/30 bg-transparent text-bone outline-none placeholder:text-bone/40 focus:border-champagne"
                     style={{ fontSize: 15 }}
                   />
+
                   <button
                     type="submit"
                     className="h-12 px-7 uppercase text-noir transition-all hover:brightness-110"

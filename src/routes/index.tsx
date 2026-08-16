@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { ProductCard } from "@/components/product/ProductCard";
 import { getProductsByCategory } from "@/lib/mock-data";
 import { SwipeRow } from "@/components/ui/SwipeRow";
+import { notifySignup } from "@/lib/newsletter.functions";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -248,9 +249,23 @@ function HomePage() {
             systems, restock alerts on Aironé No. 1–4, subscriber-only offers, and short notes on
             how to scent a space well. Unsubscribe in one click, any time. We never share your email.
           </p>
-          <form className="mt-10 lg:mt-12 flex flex-col sm:flex-row sm:items-end justify-center gap-5 sm:gap-6 max-w-[480px] mx-auto" onSubmit={(e) => e.preventDefault()}>
+          <form
+            className="mt-10 lg:mt-12 flex flex-col sm:flex-row sm:items-end justify-center gap-5 sm:gap-6 max-w-[480px] mx-auto"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const email = new FormData(e.currentTarget).get("email");
+              const form = e.currentTarget;
+              if (typeof email === "string" && email) {
+                void notifySignup({ data: { email, source: "homepage journal" } }).catch(() => {
+                  /* best-effort */
+                });
+              }
+              form.reset();
+            }}
+          >
             <input
               type="email"
+              name="email"
               required
               placeholder="your email address"
               aria-label="Email address"

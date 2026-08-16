@@ -36,7 +36,7 @@ async function recordOrder(session: any, env: StripeEnv) {
   const shipping = full.collected_information?.shipping_details ?? full.shipping_details ?? null;
   const address = shipping?.address ?? full.customer_details?.address ?? {};
 
-  await getSupabase()
+  const { data: saved } = await getSupabase()
     .from("guest_orders")
     .upsert(
       {
@@ -63,13 +63,35 @@ async function recordOrder(session: any, env: StripeEnv) {
         environment: env,
       },
       { onConflict: "stripe_session_id" },
-    );
+    )
+    .select()
+    .maybeSingle();
 
   // Seed a fulfillment row so every paid order appears in the admin queue
   // even before anyone touches it.
   await getSupabase()
     .from("order_fulfillment")
     .upsert({ session_id: full.id }, { onConflict: "session_id", ignoreDuplicates: true });
+
+  // Internal order alert to the team inbox(es).
+  try {
+    const { notifyTeam } = await import("@/lib/email-templates/notify-team");
+    await notifyTeam("order-notification", {
+      templateData: {
+        orderNumber: saved?.order_number ?? full.id,
+        customerName: shipping?.name ?? full.customer_details?.name ?? null,
+        email: full.customer_details?.email ?? full.customer_email ?? null,
+        phone: full.customer_details?.phone ?? null,
+        items,
+        total: full.amount_total ?? null,
+        currency: full.currency ?? "usd",
+        address,
+      },
+      idempotencyKey: `order-${full.id}`,
+    });
+  } catch (e) {
+    console.error("Order notification failed:", e);
+  }
 }
 
 

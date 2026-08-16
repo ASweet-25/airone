@@ -20,4 +20,7 @@ export interface TemplateEntry {
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'order-notification': orderNotification,
   'signup-notification': signupNotification,
+  'order-confirmation': orderConfirmation,
+  'shipping-notification': shippingNotification,
+  'welcome': welcome,
 }

@@ -92,6 +92,32 @@ async function recordOrder(session: any, env: StripeEnv) {
   } catch (e) {
     console.error("Order notification failed:", e);
   }
+
+  // Customer-facing order confirmation.
+  const customerEmail = full.customer_details?.email ?? full.customer_email ?? null;
+  if (customerEmail) {
+    try {
+      const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
+      await sendTemplateEmail("order-confirmation", customerEmail, {
+        templateData: {
+          orderNumber: saved?.order_number ?? full.id,
+          customerName: shipping?.name ?? full.customer_details?.name ?? null,
+          items,
+          subtotal: full.amount_subtotal ?? null,
+          shipping: full.total_details?.amount_shipping ?? null,
+          discount: full.total_details?.amount_discount ?? null,
+          tax: full.total_details?.amount_tax ?? null,
+          total: full.amount_total ?? null,
+          currency: full.currency ?? "usd",
+          address,
+        },
+        idempotencyKey: `order-confirmation-${full.id}`,
+        replyTo: "info@aironecollection.com",
+      });
+    } catch (e) {
+      console.error("Order confirmation email failed:", e);
+    }
+  }
 }
 
 

@@ -155,7 +155,7 @@ function AdminOrdersPage() {
     } finally {
       setLoading(false);
     }
-  }, [token]);
+  }, [token, env]);
 
   useEffect(() => {
     void load();
@@ -308,8 +308,25 @@ function AdminOrdersPage() {
         <div>
           <h1 className="font-serif text-2xl text-ink">Orders</h1>
           <p className="mt-1 text-xs uppercase tracking-[0.2em] text-ash">
-            Live from Stripe · {getAdminEnv()}
+            Live from Stripe · {env === "live" ? "Live payments" : "Test environment"}
           </p>
+          <div className="mt-3 inline-flex border border-ash/50">
+            {(["live", "sandbox"] as AdminStripeEnv[]).map((option) => (
+              <button
+                key={option}
+                type="button"
+                onClick={() => {
+                  setAdminEnv(option);
+                  setEnvState(option);
+                }}
+                className={`px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] ${
+                  env === option ? "bg-noir text-bone" : "text-ash"
+                }`}
+              >
+                {option === "live" ? "Live" : "Test"}
+              </button>
+            ))}
+          </div>
         </div>
         <div className="flex items-center gap-4">
           <button

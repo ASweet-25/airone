@@ -45,6 +45,7 @@ export interface Product {
   tankMl?: number; // Built-in scent tank capacity, in millilitres
   inspiration?: { line: string; caption: string; tint: string }; // Per-scent inspiration panel
   comingSoon?: boolean; // Show "Name coming soon" state
+  hidden?: boolean; // Excluded from collection grids (direct link only)
 }
 
 export const products: Product[] = [
@@ -259,6 +260,26 @@ export const products: Product[] = [
     image: diffJ316,
     gallery: [diffJ316],
   },
+  {
+    slug: "test-purchase",
+    name: "Test Purchase",
+    category: "tracks",
+    line: "signature",
+    type: "Checkout Test Product",
+    family: ["Citrus"],
+    intensity: 1,
+    perfectFor: ["Checkout Testing"],
+    notes: { top: ["Test"], heart: [], base: [] },
+    notesShort: "checkout · test",
+    description: "A $1 test product for checkout verification.",
+    longDescription:
+      "This product is used only for testing the checkout flow. No physical item will be shipped.",
+    price: 1,
+    sizes: [{ label: "8 oz", price: 1 }],
+    image: aironeNo1Asset.url,
+    gallery: [aironeNo1Asset.url],
+    hidden: true,
+  },
 ];
 
 /** Fragrance refill bottle sizes map to the systems they refill. */
@@ -274,13 +295,13 @@ export const getFragrancesForSystem = (slug: string) => {
   const sys = products.find((p) => p.slug === slug);
   const size = sys?.recommendedSize ?? "8 oz";
   return products
-    .filter((p) => p.category === "tracks")
+    .filter((p) => p.category === "tracks" && !p.hidden)
     .map((p) => ({ product: p, size: p.sizes.find((s) => s.label === size) ?? p.sizes[0] }));
 };
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 export const getProductsByCategory = (cat: ProductCategory) =>
-  products.filter((p) => p.category === cat);
+  products.filter((p) => p.category === cat && !p.hidden);
 
 export const journalArticles = [
   {

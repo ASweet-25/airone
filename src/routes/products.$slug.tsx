@@ -75,10 +75,10 @@ function ProductPage() {
   // Pairings adapt to the selection: a fragrance size suggests the systems it feeds,
   // a system suggests every fragrance in the bottle size it takes.
   const pairs = isSystem ? [] : getSystemsForSize(size.label);
-  const scentOptions = isSystem ? products.filter((p) => p.category === "tracks") : [];
+  const scentOptions = isSystem ? products.filter((p) => p.category === "tracks" && !p.hidden) : [];
 
   const cat = CATEGORY_META[product.category];
-  const siblings = products.filter((p) => p.category === product.category);
+  const siblings = products.filter((p) => p.category === product.category && !p.hidden);
   const idx = siblings.findIndex((p) => p.slug === product.slug);
   const prev = idx > 0 ? siblings[idx - 1] : null;
   const next = idx >= 0 && idx < siblings.length - 1 ? siblings[idx + 1] : null;

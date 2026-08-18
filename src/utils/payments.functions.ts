@@ -142,6 +142,19 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
               tax_behavior: "exclusive",
             },
           },
+          {
+            // Complimentary hand delivery inside Bell County, Texas.
+            shipping_rate_data: {
+              type: "fixed_amount",
+              display_name: `Free local delivery — ${LOCAL_DELIVERY_COUNTY}`,
+              fixed_amount: { amount: 0, currency: first.currency },
+              delivery_estimate: {
+                minimum: { unit: "business_day", value: 1 },
+                maximum: { unit: "business_day", value: 2 },
+              },
+              tax_behavior: "exclusive",
+            },
+          },
         ],
         phone_number_collection: { enabled: true },
         automatic_tax: { enabled: true },

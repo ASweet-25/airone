@@ -124,10 +124,11 @@ function AdminOrdersPage() {
   const [bulkCarrier, setBulkCarrier] = useState("");
   const [bulkNotes, setBulkNotes] = useState("");
   const [bulkBusy, setBulkBusy] = useState(false);
-
+  const [env, setEnvState] = useState<AdminStripeEnv>("live");
 
   useEffect(() => {
     setToken(sessionStorage.getItem(TOKEN_KEY));
+    setEnvState(getAdminEnv());
     setReady(true);
   }, []);
 
@@ -137,7 +138,7 @@ function AdminOrdersPage() {
     setError(null);
     try {
       const result = await listAdminOrders({
-        data: { token, environment: getAdminEnv(), limit: 100 },
+        data: { token, environment: env, limit: 100 },
       });
       if ("error" in result) {
         setError(result.error);

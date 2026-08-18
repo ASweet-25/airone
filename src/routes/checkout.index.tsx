@@ -4,7 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { useCart } from "@/lib/cart-context";
 import { cartToLines, unmappedItems } from "@/lib/price-map";
-import { shippingFor, FREE_SHIPPING_THRESHOLD } from "@/lib/commerce";
+import { shippingFor, FREE_SHIPPING_THRESHOLD, LOCAL_DELIVERY_COUNTY } from "@/lib/commerce";
 import { GuestCheckout } from "@/components/checkout/GuestCheckout";
 
 export const Route = createFileRoute("/checkout/")({
@@ -105,7 +105,10 @@ function CheckoutPage() {
                 Sales tax is calculated from your shipping address at payment.
                 {shipping > 0
                   ? ` Orders over $${FREE_SHIPPING_THRESHOLD} ship complimentary.`
-                  : ""}
+                  : ""}{" "}
+                Delivering to {LOCAL_DELIVERY_COUNTY}? Choose{" "}
+                <span className="text-champagne">Free local delivery</span> at payment — no
+                shipping charge, arriving in 1–2 business days.
               </p>
             </div>
 

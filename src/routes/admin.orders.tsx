@@ -20,7 +20,7 @@ import {
   money,
   ordersToCsv,
 } from "@/components/admin/fulfillment";
-import { getStripeEnvironment } from "@/lib/stripe";
+import { type AdminStripeEnv, getAdminEnv, setAdminEnv } from "@/lib/admin-env";
 
 export const Route = createFileRoute("/admin/orders")({
   head: () => ({
@@ -124,10 +124,11 @@ function AdminOrdersPage() {
   const [bulkCarrier, setBulkCarrier] = useState("");
   const [bulkNotes, setBulkNotes] = useState("");
   const [bulkBusy, setBulkBusy] = useState(false);
-
+  const [env, setEnvState] = useState<AdminStripeEnv>("live");
 
   useEffect(() => {
     setToken(sessionStorage.getItem(TOKEN_KEY));
+    setEnvState(getAdminEnv());
     setReady(true);
   }, []);
 
@@ -137,7 +138,7 @@ function AdminOrdersPage() {
     setError(null);
     try {
       const result = await listAdminOrders({
-        data: { token, environment: getStripeEnvironment(), limit: 100 },
+        data: { token, environment: env, limit: 100 },
       });
       if ("error" in result) {
         setError(result.error);
@@ -154,7 +155,7 @@ function AdminOrdersPage() {
     } finally {
       setLoading(false);
     }
-  }, [token]);
+  }, [token, env]);
 
   useEffect(() => {
     void load();
@@ -307,8 +308,25 @@ function AdminOrdersPage() {
         <div>
           <h1 className="font-serif text-2xl text-ink">Orders</h1>
           <p className="mt-1 text-xs uppercase tracking-[0.2em] text-ash">
-            Live from Stripe · {getStripeEnvironment()}
+            Live from Stripe · {env === "live" ? "Live payments" : "Test environment"}
           </p>
+          <div className="mt-3 inline-flex border border-ash/50">
+            {(["live", "sandbox"] as AdminStripeEnv[]).map((option) => (
+              <button
+                key={option}
+                type="button"
+                onClick={() => {
+                  setAdminEnv(option);
+                  setEnvState(option);
+                }}
+                className={`px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] ${
+                  env === option ? "bg-noir text-bone" : "text-ash"
+                }`}
+              >
+                {option === "live" ? "Live" : "Test"}
+              </button>
+            ))}
+          </div>
         </div>
         <div className="flex items-center gap-4">
           <button

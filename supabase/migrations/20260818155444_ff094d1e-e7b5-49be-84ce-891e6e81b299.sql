@@ -1,0 +1,1 @@
+DELETE FROM public.order_fulfillment; DELETE FROM public.guest_orders; DELETE FROM public.manual_orders;

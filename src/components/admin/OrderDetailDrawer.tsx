@@ -9,7 +9,7 @@ import {
   deleteFulfillment,
   updateFulfillment,
 } from "@/utils/admin-orders.functions";
-import { getStripeEnvironment } from "@/lib/stripe";
+import { getAdminEnv } from "@/lib/admin-env";
 import { CARRIERS, STATUS_LABEL, money, trackingLink } from "@/components/admin/fulfillment";
 
 function addressLines(address: AdminOrderDetail["shipping"]): string[] {
@@ -127,7 +127,7 @@ export function OrderDetailDrawer({
     let active = true;
     setOrder(null);
     setError(null);
-    getAdminOrder({ data: { token, sessionId, environment: getStripeEnvironment() } })
+    getAdminOrder({ data: { token, sessionId, environment: getAdminEnv() } })
       .then((result) => {
         if (!active) return;
         if ("error" in result) {
@@ -184,7 +184,7 @@ export function OrderDetailDrawer({
     const result = await refundAdminOrder({
       data: {
         token,
-        environment: getStripeEnvironment(),
+        environment: getAdminEnv(),
         paymentIntentId: order.paymentIntentId,
       },
     });

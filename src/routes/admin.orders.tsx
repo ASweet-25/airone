@@ -20,7 +20,7 @@ import {
   money,
   ordersToCsv,
 } from "@/components/admin/fulfillment";
-import { getStripeEnvironment } from "@/lib/stripe";
+import { getAdminEnv } from "@/lib/admin-env";
 
 export const Route = createFileRoute("/admin/orders")({
   head: () => ({
@@ -137,7 +137,7 @@ function AdminOrdersPage() {
     setError(null);
     try {
       const result = await listAdminOrders({
-        data: { token, environment: getStripeEnvironment(), limit: 100 },
+        data: { token, environment: getAdminEnv(), limit: 100 },
       });
       if ("error" in result) {
         setError(result.error);
@@ -307,7 +307,7 @@ function AdminOrdersPage() {
         <div>
           <h1 className="font-serif text-2xl text-ink">Orders</h1>
           <p className="mt-1 text-xs uppercase tracking-[0.2em] text-ash">
-            Live from Stripe · {getStripeEnvironment()}
+            Live from Stripe · {getAdminEnv()}
           </p>
         </div>
         <div className="flex items-center gap-4">

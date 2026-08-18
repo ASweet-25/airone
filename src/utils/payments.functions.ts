@@ -125,8 +125,41 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
 
       // Shipping: flat rate, free once the discounted order clears the threshold.
       const payableCents = Math.max(0, subtotalCents - discountCents);
-      const shippingCents =
+      const standardShippingCents =
         payableCents >= FREE_SHIPPING_THRESHOLD_CENTS ? 0 : FLAT_SHIPPING_CENTS;
+
+      // Free hand delivery is only offered when the shopper's ZIP is inside
+      // Bell County, TX — otherwise the option never reaches Stripe, so it
+      // cannot be selected by someone outside the zone.
+      const isLocal = data.postalCode ? isLocalDeliveryZip(data.postalCode) : false;
+      const shippingCents = isLocal ? 0 : standardShippingCents;
+
+      const standardOption = {
+        shipping_rate_data: {
+          type: "fixed_amount",
+          display_name:
+            standardShippingCents === 0 ? "Complimentary shipping" : "Standard shipping",
+          fixed_amount: { amount: standardShippingCents, currency: first.currency },
+          delivery_estimate: {
+            minimum: { unit: "business_day", value: 3 },
+            maximum: { unit: "business_day", value: 7 },
+          },
+          tax_behavior: "exclusive",
+        },
+      };
+
+      const localOption = {
+        shipping_rate_data: {
+          type: "fixed_amount",
+          display_name: `Free local delivery — ${LOCAL_DELIVERY_COUNTY}`,
+          fixed_amount: { amount: 0, currency: first.currency },
+          delivery_estimate: {
+            minimum: { unit: "business_day", value: 1 },
+            maximum: { unit: "business_day", value: 2 },
+          },
+          tax_behavior: "exclusive",
+        },
+      };
 
       const params: Record<string, unknown> = {
         line_items: resolved.map((r) => ({ price: r.price.id, quantity: r.quantity })),
@@ -135,36 +168,11 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
         return_url: data.returnUrl,
         billing_address_collection: "required",
         shipping_address_collection: {
-          allowed_countries: ["US", "CA", "GB", "AU", "IE", "FR", "DE", "IT", "ES", "NL"],
+          allowed_countries: isLocal
+            ? ["US"]
+            : ["US", "CA", "GB", "AU", "IE", "FR", "DE", "IT", "ES", "NL"],
         },
-        shipping_options: [
-          {
-            shipping_rate_data: {
-              type: "fixed_amount",
-              display_name:
-                shippingCents === 0 ? "Complimentary shipping" : "Standard shipping",
-              fixed_amount: { amount: shippingCents, currency: first.currency },
-              delivery_estimate: {
-                minimum: { unit: "business_day", value: 3 },
-                maximum: { unit: "business_day", value: 7 },
-              },
-              tax_behavior: "exclusive",
-            },
-          },
-          {
-            // Complimentary hand delivery inside Bell County, Texas.
-            shipping_rate_data: {
-              type: "fixed_amount",
-              display_name: `Free local delivery — ${LOCAL_DELIVERY_COUNTY}`,
-              fixed_amount: { amount: 0, currency: first.currency },
-              delivery_estimate: {
-                minimum: { unit: "business_day", value: 1 },
-                maximum: { unit: "business_day", value: 2 },
-              },
-              tax_behavior: "exclusive",
-            },
-          },
-        ],
+        shipping_options: isLocal ? [localOption, standardOption] : [standardOption],
         phone_number_collection: { enabled: true },
         automatic_tax: { enabled: true },
         ...(data.email ? { customer_email: data.email } : {}),
@@ -175,7 +183,10 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
           bulk_discount: bulkCents > 0 ? "true" : "false",
           bundle_scents: String(bundleCount),
           shipping_cents: String(shippingCents),
+          local_delivery: isLocal ? "true" : "false",
+          local_zip: isLocal ? data.postalCode!.trim().slice(0, 5) : "",
         },
+      };
       };
 
       let session;

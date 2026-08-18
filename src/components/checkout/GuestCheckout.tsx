@@ -7,15 +7,21 @@ import type { CheckoutLine } from "@/lib/price-map";
 interface Props {
   lines: CheckoutLine[];
   returnUrl: string;
+  postalCode?: string;
 }
 
-export function GuestCheckout({ lines, returnUrl }: Props) {
+export function GuestCheckout({ lines, returnUrl, postalCode }: Props) {
   const [error, setError] = useState<string | null>(null);
   const key = JSON.stringify(lines);
 
   const fetchClientSecret = useCallback(async (): Promise<string> => {
     const result = await createGuestCheckout({
-      data: { lines: JSON.parse(key), returnUrl, environment: getStripeEnvironment() },
+      data: {
+        lines: JSON.parse(key),
+        postalCode,
+        returnUrl,
+        environment: getStripeEnvironment(),
+      },
     });
     if ("error" in result) {
       setError(result.error);

@@ -49,11 +49,15 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
     (data: {
       lines: CheckoutLineInput[];
       email?: string;
+      postalCode?: string;
       returnUrl: string;
       environment: StripeEnv;
     }) => {
       if (!Array.isArray(data.lines) || data.lines.length === 0) {
         throw new Error("Your bag is empty");
+      }
+      if (data.postalCode && !/^\d{5}(-\d{4})?$/.test(data.postalCode.trim())) {
+        throw new Error("Enter a valid 5-digit ZIP code");
       }
       for (const line of data.lines) {
         if (!ID_RE.test(line.priceId)) throw new Error("Invalid priceId");

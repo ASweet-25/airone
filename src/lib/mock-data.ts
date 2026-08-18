@@ -45,6 +45,7 @@ export interface Product {
   tankMl?: number; // Built-in scent tank capacity, in millilitres
   inspiration?: { line: string; caption: string; tint: string }; // Per-scent inspiration panel
   comingSoon?: boolean; // Show "Name coming soon" state
+  hidden?: boolean; // Excluded from collection grids (direct link only)
 }
 
 export const products: Product[] = [

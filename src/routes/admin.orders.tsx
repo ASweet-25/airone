@@ -20,7 +20,7 @@ import {
   money,
   ordersToCsv,
 } from "@/components/admin/fulfillment";
-import { getAdminEnv } from "@/lib/admin-env";
+import { type AdminStripeEnv, getAdminEnv, setAdminEnv } from "@/lib/admin-env";
 
 export const Route = createFileRoute("/admin/orders")({
   head: () => ({

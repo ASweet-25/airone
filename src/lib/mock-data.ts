@@ -295,13 +295,13 @@ export const getFragrancesForSystem = (slug: string) => {
   const sys = products.find((p) => p.slug === slug);
   const size = sys?.recommendedSize ?? "8 oz";
   return products
-    .filter((p) => p.category === "tracks")
+    .filter((p) => p.category === "tracks" && !p.hidden)
     .map((p) => ({ product: p, size: p.sizes.find((s) => s.label === size) ?? p.sizes[0] }));
 };
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 export const getProductsByCategory = (cat: ProductCategory) =>
-  products.filter((p) => p.category === cat);
+  products.filter((p) => p.category === cat && !p.hidden);
 
 export const journalArticles = [
   {

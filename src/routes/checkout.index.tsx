@@ -26,9 +26,27 @@ function CheckoutPage() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
+  // ZIP is confirmed before Stripe loads so the free local-delivery rate is
+  // only ever created for addresses inside the Bell County zone.
+  const [zipInput, setZipInput] = useState("");
+  const [confirmedZip, setConfirmedZip] = useState<string | null>(null);
+  const [zipError, setZipError] = useState<string | null>(null);
+  const zipIsLocal = confirmedZip ? isLocalDeliveryZip(confirmedZip) : false;
+
   const lines = cartToLines(items);
   const unavailable = unmappedItems(items);
-  const shipping = shippingFor(total);
+  const shipping = zipIsLocal ? 0 : shippingFor(total);
+
+  const confirmZip = () => {
+    const zip = zipInput.trim();
+    if (!/^\d{5}(-\d{4})?$/.test(zip)) {
+      setZipError("Enter a valid 5-digit ZIP code.");
+      return;
+    }
+    setZipError(null);
+    setConfirmedZip(zip);
+  };
+
 
 
   return (

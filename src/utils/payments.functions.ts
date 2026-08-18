@@ -187,7 +187,6 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
           local_zip: isLocal ? data.postalCode!.trim().slice(0, 5) : "",
         },
       };
-      };
 
       let session;
       try {

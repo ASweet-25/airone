@@ -4,7 +4,12 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { useCart } from "@/lib/cart-context";
 import { cartToLines, unmappedItems } from "@/lib/price-map";
-import { shippingFor, FREE_SHIPPING_THRESHOLD, LOCAL_DELIVERY_COUNTY } from "@/lib/commerce";
+import {
+  shippingFor,
+  FREE_SHIPPING_THRESHOLD,
+  LOCAL_DELIVERY_COUNTY,
+  isLocalDeliveryZip,
+} from "@/lib/commerce";
 import { GuestCheckout } from "@/components/checkout/GuestCheckout";
 
 export const Route = createFileRoute("/checkout/")({
@@ -26,9 +31,27 @@ function CheckoutPage() {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
+  // ZIP is confirmed before Stripe loads so the free local-delivery rate is
+  // only ever created for addresses inside the Bell County zone.
+  const [zipInput, setZipInput] = useState("");
+  const [confirmedZip, setConfirmedZip] = useState<string | null>(null);
+  const [zipError, setZipError] = useState<string | null>(null);
+  const zipIsLocal = confirmedZip ? isLocalDeliveryZip(confirmedZip) : false;
+
   const lines = cartToLines(items);
   const unavailable = unmappedItems(items);
-  const shipping = shippingFor(total);
+  const shipping = zipIsLocal ? 0 : shippingFor(total);
+
+  const confirmZip = () => {
+    const zip = zipInput.trim();
+    if (!/^\d{5}(-\d{4})?$/.test(zip)) {
+      setZipError("Enter a valid 5-digit ZIP code.");
+      return;
+    }
+    setZipError(null);
+    setConfirmedZip(zip);
+  };
+
 
 
   return (
@@ -92,7 +115,11 @@ function CheckoutPage() {
                   className={shipping === 0 ? "text-champagne" : "text-ink"}
                   style={{ fontSize: 14 }}
                 >
-                  {shipping === 0 ? "Complimentary" : `$${shipping.toFixed(2)}`}
+                  {zipIsLocal
+                    ? "Free local delivery"
+                    : shipping === 0
+                      ? "Complimentary"
+                      : `$${shipping.toFixed(2)}`}
                 </span>
               </div>
               <div className="flex justify-between items-baseline pt-3 border-t border-ash">
@@ -106,9 +133,8 @@ function CheckoutPage() {
                 {shipping > 0
                   ? ` Orders over $${FREE_SHIPPING_THRESHOLD} ship complimentary.`
                   : ""}{" "}
-                Delivering to {LOCAL_DELIVERY_COUNTY}? Choose{" "}
-                <span className="text-champagne">Free local delivery</span> at payment — no
-                shipping charge, arriving in 1–2 business days.
+                Delivering to {LOCAL_DELIVERY_COUNTY}? Enter your ZIP below — free hand
+                delivery in 1–2 business days is applied automatically.
               </p>
             </div>
 
@@ -123,12 +149,79 @@ function CheckoutPage() {
               </div>
             )}
 
-            {mounted && unavailable.length === 0 && (
+            {mounted && unavailable.length === 0 && !confirmedZip && (
+              <div className="border border-ash px-6 py-8 mb-8">
+                <p className="eyebrow mb-3">Delivery ZIP code</p>
+                <p className="text-smoke mb-5" style={{ fontSize: 13, lineHeight: 1.7 }}>
+                  We use this to check whether your address qualifies for complimentary
+                  local delivery in {LOCAL_DELIVERY_COUNTY}.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <input
+                    value={zipInput}
+                    onChange={(e) => setZipInput(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") confirmZip();
+                    }}
+                    inputMode="numeric"
+                    maxLength={10}
+                    placeholder="76502"
+                    aria-label="Delivery ZIP code"
+                    className="border border-ash bg-transparent px-4 py-3 text-ink outline-none focus:border-champagne"
+                    style={{ fontSize: 14, width: 160 }}
+                  />
+                  <button
+                    type="button"
+                    onClick={confirmZip}
+                    className="bg-noir text-bone px-8 py-3 tracking-[0.18em] uppercase"
+                    style={{ fontSize: 11 }}
+                  >
+                    Continue
+                  </button>
+                </div>
+                {zipError && (
+                  <p className="text-ember mt-3" style={{ fontSize: 12 }}>
+                    {zipError}
+                  </p>
+                )}
+              </div>
+            )}
 
-              <GuestCheckout
-                lines={lines}
-                returnUrl={`${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}`}
-              />
+            {mounted && unavailable.length === 0 && confirmedZip && (
+              <>
+                <div className="flex flex-wrap items-center justify-between gap-3 border border-ash px-6 py-4 mb-6">
+                  <p className="text-ink" style={{ fontSize: 13, lineHeight: 1.7 }}>
+                    {zipIsLocal ? (
+                      <>
+                        <span className="text-champagne">Free local delivery</span> unlocked for{" "}
+                        {confirmedZip} — no shipping charge, 1–2 business days.
+                      </>
+                    ) : (
+                      <>
+                        Shipping to {confirmedZip} ·{" "}
+                        {shipping === 0
+                          ? "complimentary standard shipping"
+                          : `$${shipping.toFixed(2)} standard shipping`}
+                        , 3–7 business days.
+                      </>
+                    )}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmedZip(null)}
+                    className="link-champagne text-smoke uppercase tracking-[0.18em]"
+                    style={{ fontSize: 11 }}
+                  >
+                    Change ZIP
+                  </button>
+                </div>
+                <GuestCheckout
+                  key={confirmedZip}
+                  lines={lines}
+                  postalCode={confirmedZip}
+                  returnUrl={`${window.location.origin}/checkout/return?session_id={CHECKOUT_SESSION_ID}`}
+                />
+              </>
             )}
           </>
         )}

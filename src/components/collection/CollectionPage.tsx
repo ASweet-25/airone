@@ -31,7 +31,7 @@ export function CollectionPage({
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   const filtered = useMemo(() => {
-    let list = products;
+    let list = products.filter((p) => !p.hidden);
     if (activeFamilies.size > 0) {
       list = list.filter((p) =>
         (bySpace ? (p.spaces ?? []) : p.family).some((f) => activeFamilies.has(f)),

@@ -166,6 +166,10 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
         mode: "payment",
         ui_mode: "embedded_page",
         return_url: data.returnUrl,
+        // Keep every order in USD. Adaptive pricing was converting totals to
+        // the shopper's local currency (and surfacing EU-only payment methods)
+        // even for US shipping addresses.
+        adaptive_pricing: { enabled: false },
         billing_address_collection: "required",
         shipping_address_collection: {
           allowed_countries: isLocal

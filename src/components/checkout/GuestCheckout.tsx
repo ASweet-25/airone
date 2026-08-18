@@ -32,7 +32,7 @@ export function GuestCheckout({ lines, returnUrl, postalCode }: Props) {
       throw new Error("Checkout could not be started.");
     }
     return result.clientSecret;
-  }, [key, returnUrl]);
+  }, [key, returnUrl, postalCode]);
 
   const options = useMemo(() => ({ fetchClientSecret }), [fetchClientSecret]);
 

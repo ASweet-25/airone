@@ -4,6 +4,16 @@ import { Footer } from "@/components/layout/Footer";
 import { useCart } from "@/lib/cart-context";
 
 export const Route = createFileRoute("/cart")({
+  head: () => ({
+    meta: [
+      { title: "Your Bag — AIRONÉ" },
+      { name: "description", content: "Review your AIRONÉ bag — signature fragrance refills and scent systems. Save 15% on three or more items." },
+      { property: "og:title", content: "Your Bag — AIRONÉ" },
+      { property: "og:description", content: "Review your AIRONÉ bag before checkout. Save 15% on three or more items." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: () => {
     const { items, subtotal, bulkEligible, discount, bundleDiscount, bundleCount, total, count } = useCart();
 

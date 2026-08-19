@@ -132,7 +132,6 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
       // Bell County, TX — otherwise the option never reaches Stripe, so it
       // cannot be selected by someone outside the zone.
       const isLocal = data.postalCode ? isLocalDeliveryZip(data.postalCode) : false;
-      const shippingCents = isLocal ? 0 : standardShippingCents;
 
       const standardOption = {
         shipping_rate_data: {

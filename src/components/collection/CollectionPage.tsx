@@ -57,23 +57,41 @@ export function CollectionPage({
       <Breadcrumbs items={[{ label: breadcrumbLabel ?? title.replace(/\.$/, "") }]} />
       <EditorialHeader eyebrow={eyebrow} title={title} description={description} />
 
-      <section className="py-16 lg:py-24">
-        <div className="mx-auto max-w-[1280px] px-6 lg:px-10 grid lg:grid-cols-[220px_1fr] gap-8 lg:gap-16">
-          <div className="lg:hidden">
-            <button
-              onClick={() => setFiltersOpen((v) => !v)}
-              className="flex w-full items-center justify-between border-y border-ash py-4 text-ink uppercase"
-              style={{ fontSize: 11, letterSpacing: "0.18em" }}
-              aria-expanded={filtersOpen}
-            >
-              <span>
-                Filter{activeFamilies.size > 0 ? ` (${activeFamilies.size})` : ""}
-              </span>
-              <span className={`transition-transform duration-300 ${filtersOpen ? "rotate-180" : ""}`}>⌄</span>
-            </button>
-          </div>
+      {/* Mobile: sticky, swipeable facet chips */}
+      <div className="sticky top-16 z-30 border-b border-ash bg-bone/95 backdrop-blur-md lg:hidden">
+        <div className="no-scrollbar flex gap-2 overflow-x-auto px-6 py-3">
+          <button
+            onClick={() => setActiveFamilies(new Set())}
+            className={`shrink-0 rounded-full border px-4 py-2 uppercase transition-colors ${
+              activeFamilies.size === 0
+                ? "border-champagne bg-champagne text-bone"
+                : "border-ash text-smoke"
+            }`}
+            style={{ fontSize: 10, letterSpacing: "0.16em" }}
+          >
+            All
+          </button>
+          {facetOptions.map((f) => {
+            const on = activeFamilies.has(f);
+            return (
+              <button
+                key={f}
+                onClick={() => toggle(f)}
+                className={`shrink-0 rounded-full border px-4 py-2 uppercase transition-colors ${
+                  on ? "border-champagne bg-champagne text-bone" : "border-ash text-smoke"
+                }`}
+                style={{ fontSize: 10, letterSpacing: "0.16em" }}
+              >
+                {f}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
-          <aside className={`space-y-10 ${filtersOpen ? "block" : "hidden"} lg:block`}>
+      <section className="py-10 lg:py-24">
+        <div className="mx-auto max-w-[1280px] px-6 lg:px-10 grid lg:grid-cols-[220px_1fr] gap-8 lg:gap-16">
+          <aside className="hidden space-y-10 lg:block">
             <div>
               <p className="eyebrow mb-5">{facetLabel}</p>
               <ul className="space-y-3">
@@ -107,8 +125,8 @@ export function CollectionPage({
           </aside>
 
           <div className="min-w-0">
-            <div className="flex items-center justify-between gap-4 mb-8 lg:mb-10 border-b border-ash pb-5">
-              <p className="text-smoke shrink-0" style={{ fontSize: 13 }}>
+            <div className="flex items-center justify-between gap-4 mb-6 lg:mb-10 border-b border-ash pb-4 lg:pb-5">
+              <p className="text-smoke shrink-0" style={{ fontSize: 12 }}>
                 {filtered.length} {filtered.length === 1 ? "product" : "products"}
               </p>
               <select
@@ -123,6 +141,7 @@ export function CollectionPage({
                 <option value="loved">Best loved</option>
               </select>
             </div>
+
 
             {filtered.length === 0 ? (
               <p className="text-smoke py-20 text-center">Nothing matches that filter.</p>

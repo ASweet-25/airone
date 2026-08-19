@@ -233,8 +233,9 @@ export const products: Product[] = [
     description: "High performance HVAC scent system for the whole home.",
     longDescription:
       "Connects directly to residential HVAC ductwork for uniform diffusion across the entire home — up to 8,000 sq ft. The built-in scent tank holds 1,000 ml.",
-    price: 349,
-    sizes: [{ label: "Home", price: 349 }],
+    price: 299,
+    sizes: [{ label: "Home", price: 299 }],
+
     image: diffJh333l,
     gallery: [diffJh333l],
   },
@@ -255,8 +256,9 @@ export const products: Product[] = [
     description: "Floor-standing aroma tower for estates and grand entryways.",
     longDescription:
       "A floor-standing tower built for estates, hotel lobbies, showrooms, and grand entryways. Coverage up to 3,000 sq ft. The built-in scent tank holds 1,000 ml.",
-    price: 299,
-    sizes: [{ label: "Estate", price: 299 }],
+    price: 349,
+    sizes: [{ label: "Estate", price: 349 }],
+
     image: diffJ316,
     gallery: [diffJ316],
   },

@@ -28,19 +28,19 @@ export function EditorialHeader({
       <div className="hairline-gold absolute top-0 left-0 right-0" />
       <div className="hairline-gold absolute bottom-0 left-0 right-0" />
 
-      <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10 py-28 lg:py-44">
+      <div className="relative mx-auto max-w-[1280px] px-6 lg:px-10 py-14 sm:py-20 lg:py-44">
         {eyebrow && (
           <p
-            className="eyebrow mb-8 flex items-center gap-3"
+            className="eyebrow mb-4 flex items-center gap-3 lg:mb-8"
             style={{ color: "var(--champagne-light)" }}
           >
-            <span className="inline-block w-8 h-px bg-champagne" />
+            <span className="inline-block w-6 h-px bg-champagne lg:w-8" />
             {eyebrow}
           </p>
         )}
         <h1
-          className="font-display leading-[1.08] shimmer-gold max-w-full"
-          style={{ fontSize: "clamp(44px, 7.5vw, 96px)", color: "var(--champagne-light)" }}
+          className="font-display leading-[1.05] shimmer-gold max-w-full"
+          style={{ fontSize: "clamp(38px, 9vw, 96px)", color: "var(--champagne-light)" }}
         >
           {title.split(/(\s+)/).map((chunk, i, arr) => {
             const isLastWord = i === arr.length - 1 && chunk.trim().length > 0;
@@ -53,14 +53,15 @@ export function EditorialHeader({
         </h1>
         {description && (
           <p
-            className="mt-10 text-bone/70 max-w-[520px]"
-            style={{ fontSize: 16, lineHeight: 1.75 }}
+            className="mt-5 text-bone/70 max-w-[520px] lg:mt-10"
+            style={{ fontSize: 15, lineHeight: 1.65 }}
           >
             {description}
           </p>
         )}
-        {children && <div className="mt-10">{children}</div>}
+        {children && <div className="mt-7 lg:mt-10">{children}</div>}
       </div>
+
     </section>
   );
 }

@@ -67,10 +67,11 @@ export function Header({ transparentOnTop = false }: { transparentOnTop?: boolea
       <header
         className={cn(
           "sticky top-0 z-40 transition-colors duration-500",
-          scrolled ? "bg-bone" : "bg-transparent",
+          scrolled ? "bg-bone/95 backdrop-blur-md border-b border-ash/70 lg:border-b-0" : "bg-transparent",
         )}
       >
-        <div className="mx-auto max-w-[1280px] px-6 lg:px-10 h-20 grid grid-cols-3 items-center">
+        <div className="mx-auto max-w-[1280px] px-6 lg:px-10 h-16 lg:h-20 grid grid-cols-3 items-center">
+
           <div className="flex items-center justify-start">
             <button
               className="lg:hidden text-ink"

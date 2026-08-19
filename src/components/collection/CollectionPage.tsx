@@ -28,7 +28,7 @@ export function CollectionPage({
   const facetOptions: readonly string[] = bySpace ? SPACE_TAGS : FAMILIES;
   const [activeFamilies, setActiveFamilies] = useState<Set<string>>(new Set());
   const [sort, setSort] = useState("new");
-  const [filtersOpen, setFiltersOpen] = useState(false);
+  
 
   const filtered = useMemo(() => {
     let list = products.filter((p) => !p.hidden);

@@ -40,7 +40,7 @@ function CheckoutPage() {
 
   const lines = cartToLines(items);
   const unavailable = unmappedItems(items);
-  const shipping = zipIsLocal ? 0 : shippingFor(total);
+  const shipping = shippingFor(total);
 
   const confirmZip = () => {
     const zip = zipInput.trim();

@@ -260,26 +260,6 @@ export const products: Product[] = [
     image: diffJ316,
     gallery: [diffJ316],
   },
-  {
-    slug: "test-purchase",
-    name: "Test Purchase",
-    category: "tracks",
-    line: "signature",
-    type: "Checkout Test Product",
-    family: ["Citrus"],
-    intensity: 1,
-    perfectFor: ["Checkout Testing"],
-    notes: { top: ["Test"], heart: [], base: [] },
-    notesShort: "checkout · test",
-    description: "A $1 test product for checkout verification.",
-    longDescription:
-      "This product is used only for testing the checkout flow. No physical item will be shipped.",
-    price: 1,
-    sizes: [{ label: "8 oz", price: 1 }],
-    image: aironeNo1Asset.url,
-    gallery: [aironeNo1Asset.url],
-    hidden: true,
-  },
 ];
 
 /** Fragrance refill bottle sizes map to the systems they refill. */

@@ -115,11 +115,7 @@ function CheckoutPage() {
                   className={shipping === 0 ? "text-champagne" : "text-ink"}
                   style={{ fontSize: 14 }}
                 >
-                  {zipIsLocal
-                    ? "Free local delivery"
-                    : shipping === 0
-                      ? "Complimentary"
-                      : `$${shipping.toFixed(2)}`}
+                  {shipping === 0 ? "Complimentary" : `$${shipping.toFixed(2)}`}
                 </span>
               </div>
               <div className="flex justify-between items-baseline pt-3 border-t border-ash">

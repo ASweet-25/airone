@@ -185,7 +185,7 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
           guest: "true",
           bulk_discount: bulkCents > 0 ? "true" : "false",
           bundle_scents: String(bundleCount),
-          shipping_cents: String(shippingCents),
+          shipping_cents: String(standardShippingCents),
           local_delivery: isLocal ? "true" : "false",
           local_zip: isLocal ? data.postalCode!.trim().slice(0, 5) : "",
         },

@@ -5,8 +5,6 @@ import type { CartItem } from "@/lib/cart-context";
  * for this store. Everything is a one-time purchase.
  */
 export function priceIdFor(slug: string, size: string): string | null {
-  if (slug === "test-purchase") return "dummy_test_once";
-
   const base = slug.replace(/-/g, "_");
 
   if (size === "8 oz") return `${base}_8oz_once`;

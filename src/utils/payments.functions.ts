@@ -111,10 +111,12 @@ export const createGuestCheckout = createServerFn({ method: "POST" })
       if (discountCents > 0) {
         const labels = [
           bulkCents > 0 ? "15% bulk" : null,
-          bundleCount > 0 ? `$10 × ${bundleCount} scent bundle` : null,
+          bundleCount > 0 ? `${bundleCount} bundle` : null,
         ].filter(Boolean);
+        // Stripe caps coupon names at 40 characters.
+        const couponName = `Savings: ${labels.join(" + ")}`.slice(0, 40);
         const coupon = await stripe.coupons.create({
-          name: `Aironé savings — ${labels.join(" + ")}`,
+          name: couponName,
           amount_off: discountCents,
           currency: first.currency,
           duration: "once",

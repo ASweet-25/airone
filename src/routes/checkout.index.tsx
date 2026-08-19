@@ -40,7 +40,7 @@ function CheckoutPage() {
 
   const lines = cartToLines(items);
   const unavailable = unmappedItems(items);
-  const shipping = zipIsLocal ? 0 : shippingFor(total);
+  const shipping = shippingFor(total);
 
   const confirmZip = () => {
     const zip = zipInput.trim();
@@ -115,11 +115,7 @@ function CheckoutPage() {
                   className={shipping === 0 ? "text-champagne" : "text-ink"}
                   style={{ fontSize: 14 }}
                 >
-                  {zipIsLocal
-                    ? "Free local delivery"
-                    : shipping === 0
-                      ? "Complimentary"
-                      : `$${shipping.toFixed(2)}`}
+                  {shipping === 0 ? "Complimentary" : `$${shipping.toFixed(2)}`}
                 </span>
               </div>
               <div className="flex justify-between items-baseline pt-3 border-t border-ash">
@@ -133,8 +129,8 @@ function CheckoutPage() {
                 {shipping > 0
                   ? ` Orders over $${FREE_SHIPPING_THRESHOLD} ship complimentary.`
                   : ""}{" "}
-                Delivering to {LOCAL_DELIVERY_COUNTY}? Enter your ZIP below — free hand
-                delivery in 1–2 business days is applied automatically.
+                Delivering to {LOCAL_DELIVERY_COUNTY}? Enter your ZIP below — you can
+                choose free hand delivery in 1–2 business days at payment.
               </p>
             </div>
 
@@ -193,8 +189,12 @@ function CheckoutPage() {
                   <p className="text-ink" style={{ fontSize: 13, lineHeight: 1.7 }}>
                     {zipIsLocal ? (
                       <>
-                        <span className="text-champagne">Free local delivery</span> unlocked for{" "}
-                        {confirmedZip} — no shipping charge, 1–2 business days.
+                        <span className="text-champagne">Free local delivery</span> available for{" "}
+                        {confirmedZip} — select it at payment for 1–2 business days, or ship{" "}
+                        {shipping === 0
+                          ? "complimentary standard"
+                          : `standard for $${shipping.toFixed(2)}`}
+                        , 3–7 business days.
                       </>
                     ) : (
                       <>

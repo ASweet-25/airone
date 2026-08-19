@@ -5,7 +5,7 @@
  */
 
 /** Flat standard shipping fee, in dollars. */
-export const FLAT_SHIPPING = 9.95;
+export const FLAT_SHIPPING = 10;
 
 /** Orders at or above this payable amount ship free. */
 export const FREE_SHIPPING_THRESHOLD = 150;

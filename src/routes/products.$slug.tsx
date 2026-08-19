@@ -258,7 +258,7 @@ function ProductPage() {
 
             ) : (
               <div>
-                <p className="eyebrow mb-4">Refill Size</p>
+                <p className="eyebrow mb-4">Scent Size</p>
                 <div className="flex flex-wrap gap-2">
                   {product.sizes.map((s) => {
                     const active = s.label === size.label;
@@ -322,7 +322,7 @@ function ProductPage() {
               <div className="border-t border-ash">
                 {[
                   { id: "notes", label: "Notes" },
-                  { id: "sizing", label: "Which refill size?" },
+                  { id: "sizing", label: "Which scent size?" },
                 ].map((acc) => {
                   const open = openAccordion === acc.id;
                   return (

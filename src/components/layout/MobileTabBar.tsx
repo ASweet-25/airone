@@ -29,15 +29,17 @@ export function MobileTabBar() {
               key={t.label}
               to={t.to}
               className={cn(
-                "flex flex-col items-center gap-1 py-3 transition-colors",
+                "relative flex flex-col items-center gap-1 py-3 transition-colors",
                 active ? "text-champagne" : "text-smoke",
               )}
             >
+              {active && <span className="absolute inset-x-6 top-0 h-px bg-champagne" />}
               <Icon size={18} strokeWidth={1.25} />
               <span style={{ fontSize: 9, letterSpacing: "0.18em" }} className="uppercase">
                 {t.label}
               </span>
             </Link>
+
           );
         })}
         <button

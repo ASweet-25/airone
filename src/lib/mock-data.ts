@@ -45,6 +45,7 @@ export interface Product {
   tankMl?: number; // Built-in scent tank capacity, in millilitres
   inspiration?: { line: string; caption: string; tint: string }; // Per-scent inspiration panel
   comingSoon?: boolean; // Show "Name coming soon" state
+  preOrder?: boolean; // Out of stock, purchasable now as a pre-order
   hidden?: boolean; // Excluded from collection grids (direct link only)
 }
 
@@ -183,6 +184,7 @@ export const products: Product[] = [
     recommendedSize: "8 oz",
     tankMl: 400,
     intensity: 2,
+    preOrder: true,
     perfectFor: ["Bedrooms", "Studies", "Personal Spaces"],
     notes: { top: [], heart: [], base: [] },
     notesShort: "compact · waterless · personal",
@@ -227,6 +229,7 @@ export const products: Product[] = [
     recommendedSize: "16 oz",
     tankMl: 1000,
     intensity: 5,
+    preOrder: true,
     perfectFor: ["Whole-Home Scenting", "Residential HVAC"],
     notes: { top: [], heart: [], base: [] },
     notesShort: "HVAC · whole-home · high performance",
@@ -280,6 +283,17 @@ export const getFragrancesForSystem = (slug: string) => {
     .filter((p) => p.category === "tracks" && !p.hidden)
     .map((p) => ({ product: p, size: p.sizes.find((s) => s.label === size) ?? p.sizes[0] }));
 };
+
+/** Products that are sold out but purchasable now as a pre-order. */
+export const PRE_ORDER_SLUGS = products.filter((p) => p.preOrder).map((p) => p.slug);
+
+/** Copy shown wherever a pre-order item appears. */
+export const PRE_ORDER_NOTE =
+  "Pre-order — paid today, ships as soon as it is back in stock.";
+
+/** Matches a Stripe line description back to a pre-order product name. */
+export const isPreOrderDescription = (description: string) =>
+  products.some((p) => p.preOrder && description.toLowerCase().includes(p.name.toLowerCase()));
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 export const getProductsByCategory = (cat: ProductCategory) =>

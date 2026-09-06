@@ -10,6 +10,11 @@ export function ProductCard({ product }: { product: Product }) {
       className="group block bg-ivory relative transition-all duration-500 hover:shadow-elevated"
     >
       <div className="aspect-square overflow-hidden flex items-center justify-center p-[4%] relative" style={{ background: "radial-gradient(ellipse at 50% 60%, var(--ivory) 0%, var(--bone) 100%)" }}>
+        {product.preOrder && (
+          <span className="absolute left-3 top-3 z-10 border border-champagne bg-ivory/80 px-2 py-1 uppercase text-champagne backdrop-blur-sm" style={{ fontSize: 9, letterSpacing: "0.2em" }}>
+            Pre-order
+          </span>
+        )}
         <div className="absolute inset-x-8 bottom-6 h-2 rounded-full opacity-30 blur-md transition-opacity duration-500 group-hover:opacity-60" style={{ background: "var(--gradient-gold)" }} />
         {product.category === "diffusers" || product.image?.startsWith("/__l5e/") ? (
           <img src={product.image} alt={product.name} loading="lazy" className="w-full h-full object-contain transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]" />

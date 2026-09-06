@@ -11,6 +11,7 @@ import {
   isLocalDeliveryZip,
 } from "@/lib/commerce";
 import { GuestCheckout } from "@/components/checkout/GuestCheckout";
+import { PRE_ORDER_NOTE } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/checkout/")({
   head: () => ({
@@ -85,6 +86,11 @@ function CheckoutPage() {
                 >
                   <span className="text-ink" style={{ fontSize: 14 }}>
                     {i.product.name} · {i.size} × {i.quantity}
+                    {i.product.preOrder && (
+                      <span className="ml-2 text-champagne uppercase" style={{ fontSize: 10, letterSpacing: "0.18em" }}>
+                        Pre-order
+                      </span>
+                    )}
                   </span>
                   <span className="text-ink" style={{ fontSize: 14 }}>
                     ${(i.price * i.quantity).toFixed(2).replace(/\.00$/, "")}
@@ -133,6 +139,15 @@ function CheckoutPage() {
                 choose free hand delivery in 1–2 business days at payment.
               </p>
             </div>
+
+            {items.some((i) => i.product.preOrder) && (
+              <div className="border border-champagne/60 bg-champagne/5 px-6 py-5 mb-8">
+                <p className="eyebrow mb-2">Pre-order</p>
+                <p className="text-ink" style={{ fontSize: 13, lineHeight: 1.7 }}>
+                  {PRE_ORDER_NOTE} Everything else in your bag ships right away.
+                </p>
+              </div>
+            )}
 
             {unavailable.length > 0 && (
               <div className="border border-ember/60 bg-ember/10 px-6 py-6 mb-8">

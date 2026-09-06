@@ -13,6 +13,7 @@ import {
   type ProductCategory,
 } from "@/lib/mock-data";
 import { useCart, BUNDLE_DISCOUNT } from "@/lib/cart-context";
+import { PRE_ORDER_NOTE } from "@/lib/mock-data";
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { SwipeRow } from "@/components/ui/SwipeRow";
 
@@ -112,6 +113,11 @@ function ProductPage() {
               <h1 className="font-display text-ink leading-[1.02]" style={{ fontSize: "clamp(40px, 5vw, 56px)" }}>
                 {product.name}
               </h1>
+              {product.preOrder && (
+                <p className="mt-4 inline-block px-3 py-1 border border-champagne text-champagne uppercase" style={{ fontSize: 10, letterSpacing: "0.22em" }}>
+                  Sold out — available for pre-order
+                </p>
+              )}
               {product.comingSoon && (
                 <p className="mt-4 inline-block px-3 py-1 border border-champagne text-champagne uppercase" style={{ fontSize: 10, letterSpacing: "0.22em" }}>
                   Name coming soon
@@ -311,8 +317,13 @@ function ProductPage() {
               className="w-full h-14 bg-ink text-bone hover:bg-ember transition-colors uppercase"
               style={{ fontSize: 12, letterSpacing: "0.2em" }}
             >
-              Add to bag{scent ? ` · $${(finalPrice + scent.size.price - BUNDLE_DISCOUNT) * qty}` : ""}
+              {product.preOrder ? "Pre-order" : "Add to bag"}{scent ? ` · $${(finalPrice + scent.size.price - BUNDLE_DISCOUNT) * qty}` : ""}
             </button>
+            {product.preOrder && (
+              <p className="text-champagne text-center" style={{ fontSize: 12, lineHeight: 1.7 }}>
+                {PRE_ORDER_NOTE}
+              </p>
+            )}
             <p className="text-smoke text-center" style={{ fontSize: 12 }}>
               Free shipping over $150 · Returns within 30 days
             </p>
@@ -523,7 +534,7 @@ function ProductPage() {
             className="h-12 shrink-0 bg-ink px-6 uppercase text-bone transition-colors hover:bg-ember"
             style={{ fontSize: 11, letterSpacing: "0.2em" }}
           >
-            Add to bag
+            {product.preOrder ? "Pre-order" : "Add to bag"}
           </button>
         </div>
       </div>

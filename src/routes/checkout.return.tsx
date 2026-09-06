@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { useCart } from "@/lib/cart-context";
 import { getStripeEnvironment } from "@/lib/stripe";
 import { getCheckoutSummary } from "@/utils/payments.functions";
+import { isPreOrderDescription, PRE_ORDER_NOTE } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/checkout/return")({
   validateSearch: (search: Record<string, unknown>): { session_id?: string } => ({
@@ -92,6 +93,11 @@ function ReturnPage() {
                   <li key={idx} className="flex justify-between gap-5 py-3 border-b border-ash">
                     <span className="text-ink" style={{ fontSize: 14 }}>
                       {item.description} × {item.quantity}
+                      {isPreOrderDescription(item.description) && (
+                        <span className="ml-2 text-champagne uppercase" style={{ fontSize: 10, letterSpacing: "0.18em" }}>
+                          Pre-order
+                        </span>
+                      )}
                     </span>
                     <span className="text-ink" style={{ fontSize: 14 }}>
                       ${(item.amount / 100).toFixed(2)}
@@ -105,6 +111,11 @@ function ReturnPage() {
                   </span>
                 </li>
               </ul>
+            )}
+            {summary.items.some((i) => isPreOrderDescription(i.description)) && (
+              <p className="text-champagne text-left" style={{ fontSize: 13, lineHeight: 1.7 }}>
+                {PRE_ORDER_NOTE}
+              </p>
             )}
           </>
         )}

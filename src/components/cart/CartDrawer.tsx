@@ -2,11 +2,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useCart } from "@/lib/cart-context";
+import { PRE_ORDER_NOTE } from "@/lib/mock-data";
 
 import { FREE_SHIPPING_THRESHOLD as FREE_SHIP_THRESHOLD } from "@/lib/commerce";
 
 export function CartDrawer() {
   const { isOpen, close, items, removeItem, updateQty, subtotal, bulkEligible, discount, bundleDiscount, bundleCount, total, count } = useCart();
+  const hasPreOrder = items.some((i) => i.product.preOrder);
   const remaining = Math.max(0, FREE_SHIP_THRESHOLD - subtotal);
   const progress = Math.min(100, (subtotal / FREE_SHIP_THRESHOLD) * 100);
 
@@ -85,6 +87,11 @@ export function CartDrawer() {
                             <p className="text-smoke mt-0.5" style={{ fontSize: 12 }}>
                               {item.size}
                             </p>
+                            {item.product.preOrder && (
+                              <p className="text-champagne mt-1 uppercase" style={{ fontSize: 10, letterSpacing: "0.18em" }}>
+                                Pre-order
+                              </p>
+                            )}
                           </div>
                           <p className="text-ink" style={{ fontSize: 14 }}>
                             ${(item.price * item.quantity).toFixed(0)}
@@ -116,6 +123,11 @@ export function CartDrawer() {
             </div>
 
             <div className="px-8 py-6 border-t border-ash bg-bone">
+              {hasPreOrder && (
+                <p className="text-champagne mb-3" style={{ fontSize: 12, lineHeight: 1.6 }}>
+                  {PRE_ORDER_NOTE}
+                </p>
+              )}
               <p className="text-smoke mb-4" style={{ fontSize: 12, lineHeight: 1.6 }}>
                 {bulkEligible
                   ? "15% bulk discount applied to your whole order."

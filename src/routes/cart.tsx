@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { useCart } from "@/lib/cart-context";
+import { PRE_ORDER_NOTE } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
@@ -43,6 +44,9 @@ export const Route = createFileRoute("/cart")({
                       <div>
                       <p className="font-display text-2xl">{i.product.name}</p>
                       <p className="text-smoke" style={{ fontSize: 13 }}>{i.size} × {i.quantity}</p>
+                      {i.product.preOrder && (
+                        <p className="text-champagne mt-1 uppercase" style={{ fontSize: 10, letterSpacing: "0.18em" }}>Pre-order</p>
+                      )}
                       </div>
                     </div>
                     <p className="text-ink">${(i.price * i.quantity).toFixed(0)}</p>
@@ -76,6 +80,11 @@ export const Route = createFileRoute("/cart")({
                   ? "15% off your entire purchase is applied at checkout."
                   : `Add ${3 - count} more item${3 - count === 1 ? "" : "s"} to save 15% on your entire purchase.`}
               </p>
+              {items.some((i) => i.product.preOrder) && (
+                <p className="mt-3 text-champagne" style={{ fontSize: 12, lineHeight: 1.7 }}>
+                  {PRE_ORDER_NOTE}
+                </p>
+              )}
               <Link
                 to="/checkout"
                 className="mt-10 flex h-14 w-full items-center justify-center bg-ink uppercase text-bone transition-colors hover:bg-ember"

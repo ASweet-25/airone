@@ -11,6 +11,7 @@ import {
 } from "@/utils/admin-orders.functions";
 import { getAdminEnv } from "@/lib/admin-env";
 import { CARRIERS, STATUS_LABEL, money, trackingLink } from "@/components/admin/fulfillment";
+import { isPreOrderDescription } from "@/lib/mock-data";
 
 function addressLines(address: AdminOrderDetail["shipping"]): string[] {
   if (!address) return [];
@@ -392,6 +393,11 @@ export function OrderDetailDrawer({
                   <li key={`${item.description}-${index}`} className="flex justify-between gap-4">
                     <span className="text-ink">
                       {item.quantity} × {item.description}
+                      {isPreOrderDescription(item.description ?? "") && (
+                        <span className="ml-2 text-[10px] uppercase tracking-[0.18em] text-champagne">
+                          Pre-order
+                        </span>
+                      )}
                     </span>
                     <span className="tabular-nums text-smoke">
                       {money(item.amount, order.currency)}

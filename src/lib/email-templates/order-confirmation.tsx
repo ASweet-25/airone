@@ -9,6 +9,12 @@ interface Item {
   amount?: number
 }
 
+/** Sold-out systems that customers may still buy as a pre-order. */
+const PRE_ORDER_NAMES = ['aironé essential', 'airone essential', 'aironé home', 'airone home']
+
+const isPreOrder = (description?: string) =>
+  !!description && PRE_ORDER_NAMES.some((n) => description.toLowerCase().includes(n))
+
 interface Props {
   orderNumber?: string
   customerName?: string
@@ -61,6 +67,7 @@ const Email = ({
       {items.map((item, i) => (
         <Text key={i} style={styles.lineItem}>
           {item.quantity ?? 1} × {item.description ?? 'Item'} — {money(item.amount, currency)}
+          {isPreOrder(item.description) ? ' (pre-order)' : ''}
         </Text>
       ))}
       <Hr style={styles.hairline} />
@@ -78,6 +85,17 @@ const Email = ({
       )}
       <Text style={styles.total}>Total {money(total, currency)}</Text>
     </Section>
+
+    {items.some((item) => isPreOrder(item.description)) && (
+      <>
+        <Hr style={styles.hr} />
+        <Text style={styles.label}>Pre-order</Text>
+        <Text style={styles.meta}>
+          One or more items in this order are currently sold out and reserved for you as a
+          pre-order. They are paid in full today and ship as soon as stock arrives.
+        </Text>
+      </>
+    )}
 
     {address?.line1 && (
       <>

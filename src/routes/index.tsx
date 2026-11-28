@@ -14,6 +14,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Shop Aironé Signature fragrance refills No. 1–4 and the diffusion systems — Essential, Studio, Home, and Estate — engineered to carry them." },
       { property: "og:title", content: "AIRONÉ — Signature Fragrance & Scent Systems" },
       { property: "og:description", content: "Signature fragrances and the diffusion systems engineered to carry them." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: HomePage,

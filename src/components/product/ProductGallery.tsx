@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import { IconPlaceholder } from "@/components/product/IconPlaceholder";
 import type { ProductCategory } from "@/lib/mock-data";
+import { ScentBackdrop } from "@/components/product/ScentBackdrop";
+import { Button } from "@/components/ui/button";
 
 /**
  * PDP gallery. Swipeable, snap-scrolling carousel with dots on mobile;
@@ -11,11 +13,15 @@ export function ProductGallery({
   name,
   category,
   useImages,
+  slug,
+  notesShort,
 }: {
   gallery: string[];
   name: string;
   category: ProductCategory;
   useImages: boolean;
+  slug: string;
+  notesShort: string;
 }) {
   const [active, setActive] = useState(0);
   const scroller = useRef<HTMLDivElement | null>(null);
@@ -35,15 +41,15 @@ export function ProductGallery({
 
   const Frame = ({ src, eager }: { src: string; eager: boolean }) => (
     <div
-      className="relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-ivory p-[3%]"
-      style={{ background: "radial-gradient(ellipse at 50% 60%, var(--ivory) 0%, var(--bone) 100%)" }}
+      className="product-frame relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-ivory p-[3%]"
     >
+      {category === "tracks" && <ScentBackdrop slug={slug} notesShort={notesShort} />}
       {useImages || src?.startsWith("/__l5e/") ? (
         <img
           src={src}
           alt={name}
           loading={eager ? "eager" : "lazy"}
-          className="h-full w-full object-contain"
+          className={`h-full w-full object-contain ${category === "tracks" ? "scent-bottle" : ""}`}
         />
       ) : (
         <IconPlaceholder kind={category} size={160} />
@@ -69,14 +75,16 @@ export function ProductGallery({
         {gallery.length > 1 && (
           <div className="mt-4 flex items-center justify-center gap-2">
             {gallery.map((_, i) => (
-              <button
+              <Button
+                variant="ghost"
                 key={i}
                 onClick={() => goTo(i)}
                 aria-label={`View image ${i + 1}`}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  i === active ? "w-6 bg-champagne" : "w-1.5 bg-ash"
-                }`}
-              />
+                aria-pressed={i === active}
+                className="h-10 w-10 p-0"
+              >
+                <span className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? "w-6 bg-champagne" : "w-1.5 bg-ash"}`} />
+              </Button>
             ))}
           </div>
         )}

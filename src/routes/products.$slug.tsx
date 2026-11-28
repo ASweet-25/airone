@@ -36,6 +36,8 @@ export const Route = createFileRoute("/products/$slug")({
             { name: "description", content: loaderData.description },
             { property: "og:title", content: `${loaderData.name} — AIRONÉ` },
             { property: "og:description", content: loaderData.description },
+            { property: "og:type", content: "product" },
+            { name: "twitter:card", content: "summary_large_image" },
           ],
 
         }
@@ -55,7 +57,7 @@ export const Route = createFileRoute("/products/$slug")({
   ),
   errorComponent: ({ error }) => (
     <div className="bg-bone min-h-screen flex items-center justify-center">
-      <p className="text-smoke">{error.message}</p>
+      <p className="text-smoke">{error instanceof Error ? error.message : "Unable to load this product."}</p>
     </div>
   ),
   component: ProductPage,
@@ -102,6 +104,8 @@ function ProductPage() {
             name={product.name}
             category={product.category}
             useImages={isSystem}
+            slug={product.slug}
+            notesShort={product.notesShort}
           />
 
 

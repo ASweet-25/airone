@@ -4,6 +4,18 @@ import { Footer } from "@/components/layout/Footer";
 import { EditorialHeader } from "@/components/layout/EditorialHeader";
 
 export const Route = createFileRoute("/journal/$slug")({
+  head: ({ params }) => {
+    const title = params.slug.replace(/-/g, " ").replace(/\b\w/g, (c: string) => c.toUpperCase());
+    const description = `${title}: an AIRONÉ journal study of scent, composition, and restraint.`;
+    return { meta: [
+      { title: `${title} — AIRONÉ Journal` },
+      { name: "description", content: description },
+      { property: "og:title", content: `${title} — AIRONÉ Journal` },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] };
+  },
   component: () => {
     const { slug } = Route.useParams();
     const title = slug.replace(/-/g, " ").replace(/\b\w/g, (c: string) => c.toUpperCase());

@@ -7,6 +7,10 @@ export const Route = createFileRoute("/collections/")({
     meta: [
       { title: "All Collections — AIRONÉ" },
       { name: "description", content: "Signature fragrances and the diffusion systems engineered to carry them — the full house." },
+      { property: "og:title", content: "All Collections — AIRONÉ" },
+      { property: "og:description", content: "Explore AIRONÉ signature fragrances and diffusion systems." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

@@ -7,6 +7,10 @@ export const Route = createFileRoute("/collections/diffusers")({
     meta: [
       { title: "The System — Aironé Diffusers" },
       { name: "description", content: "The system behind the atmosphere. Four diffusion systems — Essential, Studio, Home, and Estate." },
+      { property: "og:title", content: "The System — Aironé Diffusers" },
+      { property: "og:description", content: "Four AIRONÉ diffusion systems — Essential, Studio, Home, and Estate." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

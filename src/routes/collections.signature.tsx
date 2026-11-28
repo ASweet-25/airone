@@ -9,6 +9,8 @@ export const Route = createFileRoute("/collections/signature")({
       { name: "description", content: "Four signature fragrance refills for the Aironé system — Modern Luxury, Timeless Woods, Lasting Impression, Coastal Retreat." },
       { property: "og:title", content: "Aironé Signature — Fragrance No. 1 – No. 4" },
       { property: "og:description", content: "Four signature fragrances for the home. Composed, restrained, unforgettable." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (

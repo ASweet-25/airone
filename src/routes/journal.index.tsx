@@ -10,6 +10,10 @@ export const Route = createFileRoute("/journal/")({
     meta: [
       { title: "Journal — AIRONÉ" },
       { name: "description", content: "Letters on scent, materials, and quiet rooms." },
+      { property: "og:title", content: "Journal — AIRONÉ" },
+      { property: "og:description", content: "Letters on scent, materials, and quiet rooms from AIRONÉ." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => (
